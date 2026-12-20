@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"
+authors:
+  - given-names: "Roland"
+    family-names: "Toth"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 kernel-verified partial results and exact upstream reductions for Erdős Problem #699
+  at index i = 3: off-four rows (n >= 30, ¬ 4 ∣ n), the central band 10000*(n - 2j)^6 <= n^5
+  (n >= 1,000,002), the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) (t >= 7)
+  together with its congruence branches t = 3x + 1 and t = 3x + 3, and exact logical reductions
+  Original ↔ Large ∧ Remainder and Large ↔ HighRemainder matching
+  google-deepmind/formal-conjectures commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35.
+  The full Erdős-Szekeres conjecture erdos_699 remains open.
+keywords:
+  - Erdős problems
+  - Erdős #699
+  - Lean 4
+  - binomial coefficients
+  - greatest common divisor
+  - number theory

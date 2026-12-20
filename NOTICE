@@ -1,0 +1,23 @@
+Erdős Problem #699 — Lean 4 Index-3 Covered Families and Exact Upstream Reductions
+Copyright 2026 Roland Toth
+
+Original code and Lean 4 proofs in this repository are licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+Pinned.lean contains verbatim proposition statements (`Original` and `Large`, matching
+`Erdos699.erdos_699` and `Erdos699.erdos_699.variants.of_sq_lt`) extracted from
+google-deepmind/formal-conjectures:
+
+  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean
+  (identical file blob to commit 052e41081fc7cd924311c33dbde51b56b2d6dd40)
+  Original file SHA-256: 3e3907f66fd0b70a94e6ae91858700b72703e9f28fb7e6faa135a6a177219e6d
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Modifications: imports narrowed to `Mathlib.Data.Nat.Choose.Basic` and
+`Mathlib.Data.Nat.Prime.Basic`; propositions bound as `def Original : Prop` and
+`def Large : Prop` under `namespace Farm699` without `sorry` declarations;
+other statements omitted. The proposition bodies of `erdos_699` and
+`erdos_699.variants.of_sq_lt` are preserved verbatim.

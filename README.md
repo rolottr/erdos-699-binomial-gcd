@@ -1,0 +1,135 @@
+# Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699
+
+**Version 0.1.0.** The full Erdős–Szekeres conjecture of [Erdős Problem #699](https://www.erdosproblems.com/699) (`Erdos699.erdos_699`, asking whether every $1 \le i < j \le n/2$ admits a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$) and its strict strengthening (`Erdos699.erdos_szekeres_strengthening`) remain **open**. The large-$n$ regime $j^2 < n$ (`Erdos699.erdos_699.variants.of_sq_lt`) is already known classically (Erdős–Szekeres 1978) and formalized in Lean 4 (`Paulee314/erdos699-lean`, `PALOMAR-2026-10-27-000020`).
+
+This repository proves and formalizes in Lean 4 (5 kernel-replayed modules, 7 original theorems + 4 upstream bridge results, standard axioms only) explicit covered families at index $i = 3$ together with exact logical reductions wired byte-for-byte against [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean):
+
+1. **Central band at $i = 3$ (`Farm699.center`, `Farm699.centerAll`):** for every $n \ge 1{,}000{,}002$ and $3 < j \le \lfloor n/2 \rfloor$ satisfying $10000\,(n - 2j)^6 \le n^5$ (width $\asymp n^{5/6}$ around the center $n/2$), there exists a prime $p \ge 3$ dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
+2. **Rational cubic family at $i = 3$ (`Farm699.familyAll`, `Farm699.family`, `Farm699.familyThree`):** for every $t \ge 7$, $3 < j \le \lfloor n/2 \rfloor$ with $8n + 9t = t^3 + 16$ and $24j = t(t-1)(t+5)$, there exists a prime $p \ge 3$ dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$ (with $t \equiv 2 \pmod 3$ empty by modular arithmetic, $t = 3x + 3$ resolved directly by $p = 3$, and $t = 3x + 1$ resolved by showing $n \equiv 1 \pmod 9$ cannot be a power of $2$).
+3. **Off-four rows at $i = 3$ (`Farm699.offFour`):** for every $n \ge 30$ with $4 \nmid n$ and $3 < j \le \lfloor n/2 \rfloor$, there exists a prime $p \ge 3$ dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
+4. **Exact upstream reductions (`Farm699.exact_reduction`, `Farm699.variant_reduction`, `Farm699.covered_case`, `Farm699.goal_bridge`, `Farm699.split`):** proves `Original ↔ Large ∧ Remainder` and `Large ↔ HighRemainder`, isolating the remaining $n \le j^2$ and uncovered $(n, i, j)$ cases directly against the verbatim upstream propositions `Original` (`Erdos699.erdos_699`) and `Large` (`Erdos699.erdos_699.variants.of_sq_lt`).
+
+**Author:** Roland Toth ([@rolottr](https://github.com/rolottr))  
+**Upstream propositions:** `Original` (`Erdos699.erdos_699`) and `Large` (`Erdos699.erdos_699.variants.of_sq_lt`) extracted verbatim from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean) at commit `ecc6eb8fff91580c0a16ad135adae1d1323b2c35` (identical file blob to commit `052e41081fc7cd924311c33dbde51b56b2d6dd40`, SHA-256 `3e3907f66fd0b70a94e6ae91858700b72703e9f28fb7e6faa135a6a177219e6d`)  
+**Prior work note (checked 20 December 2026):** Erdős–Szekeres (1978) posed Problem #699 and proved the $j^2 < n$ region (`erdos_699.variants.of_sq_lt`, formalized in Lean 4 in `Paulee314/erdos699-lean` / `PALOMAR-2026-10-27-000020`). Several 2026 public works address other partial regimes of #699, including $i = 3$ divisibility restrictions ($4 \nmid n$ in `Beltran12138/erdos-699-i3` and `manebimus/erdos-699-i3`; $32 \nmid n$ for $2j + 2 \le n$ and near-central bands for $i \ge 24$ in `dionyziuz/erdos699-palomar` / `PALOMAR-2026-12-14-000063`), power-of-two factor bounds (`arshad3e/erdos-699-index-3`), and computational sweeps (see **Prior work** below). No earlier public Lean 4 formalization settling this $i = 3$ central band ($10000\,(n - 2j)^6 \le n^5$), the rational cubic family (`familyAll` / `family` / `familyThree`), and the exact upstream bridge reductions (`exact_reduction`, `variant_reduction`) was found on 20 December 2026 in the sources checked.
+
+## The problem
+
+[Erdős Problem #699](https://www.erdosproblems.com/699) (Erdős–Szekeres 1978; Guy, *Unsolved Problems in Number Theory*, B31) asks:
+
+> For every $n, i, j \in \mathbb{N}$ with $1 \le i < j \le \lfloor n/2 \rfloor$, does there always exist a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$?
+
+In [`FormalConjectures/ErdosProblems/699.lean`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean), the open conjecture and its solved $j^2 < n$ variant are stated as:
+
+```lean
+-- @[category research open, question, AMS 11]
+theorem erdos_699 :
+    ∀ n i j : ℕ,
+      1 ≤ i →
+      i < j →
+      j ≤ n / 2 →
+      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)
+
+-- @[category research solved, AMS 11]
+theorem erdos_699.variants.of_sq_lt :
+    ∀ n i j : ℕ,
+      1 ≤ i →
+      i < j →
+      j ≤ n / 2 →
+      j ^ 2 < n →
+      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)
+```
+
+`Pinned.lean` binds these two propositions verbatim as `Farm699.Original` and `Farm699.Large`. Neither `Original` nor `Large` is claimed as a standalone proved theorem here: `Original` remains open, while `Large` (`erdos_699.variants.of_sq_lt`) is already known from Erdős–Szekeres (1978) and formalized in `PALOMAR-2026-10-27-000020`.
+
+## What is Lean 4 kernel-verified
+
+All 5 local modules (`Pinned`, `Witnesses`, `Family699`, `Center699`, `Bridge`) compile cleanly under Lean `v4.34.1` / Mathlib `v4.34.1`, pass `leanchecker` kernel replay, and pass out-of-band axiom auditing with zero `sorry`, zero `admit`, zero `native_decide`, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+### Summary of proved theorems
+
+| Theorem | Module | Statement summary |
+|---|---|---|
+| `Farm699.family` | `Family699` | For $x \ge 2$, $8n + 9(3x+1) = (3x+1)^3 + 16$, $24j = (3x+1)(3x)(3x+6)$, $\exists p \ge 3$ prime dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$. |
+| `Farm699.familyThree` | `Family699` | For $n \ge 3$, $j \ge 3$, $8(n-2) = (3x+3)(3x)(3x+6)$, $24j = (3x+3)(3x+2)(3x+8)$, $3 \mid \gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$. |
+| `Farm699.familyAll` | `Family699` | For $t \ge 7$, $3 < j \le \lfloor n/2 \rfloor$, $8n + 9t = t^3 + 16$, $24j = t(t-1)(t+5)$, $\exists p \ge 3$ prime dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$. |
+| `Farm699.center` | `Center699` | For $n \ge 1{,}000{,}002$, $3 < j \le \lfloor n/2 \rfloor$, $4 \mid n$, $10000\,(n - 2j)^6 \le n^5$, $\exists p \ge 3$ prime dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$. |
+| `Farm699.offFour` | `Center699` | For $n \ge 30$, $3 < j \le \lfloor n/2 \rfloor$, $4 \nmid n$, $\exists p \ge 3$ prime dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$. |
+| `Farm699.centerAll` | `Center699` | Unconditional $i = 3$ central band: removes the $4 \mid n$ hypothesis from `center` using `offFour`. |
+| `Farm699.split` | `Witnesses` | Combines `Region (n ≤ j^2)` and `Region (j^2 < n)` into `Original`. |
+| `Farm699.goal_bridge` | `Bridge` | `Goal n i j ↔ Common n i j` (conjunction of divisibilities iff divisibility of `Nat.gcd`). |
+| `Farm699.covered_case` | `Bridge` | For all $3 < j \le \lfloor n/2 \rfloor$ with `Covered n j`, `Common n 3 j` holds. |
+| `Farm699.exact_reduction` | `Bridge` | `Original ↔ Large ∧ Remainder` (isolating remaining $n \le j^2$ uncovered cases). |
+| `Farm699.variant_reduction` | `Bridge` | `Large ↔ HighRemainder` (removing covered $i = 3$ cases from the $j^2 < n$ region). |
+
+### Proof overview
+
+- **Off-four rows (`Center699.lean`, `Farm699.offFour`):** If no odd prime divides $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$, then every odd factor $m \mid 3\binom{n}{3}$ with $m \mid L\binom{n}{j}$ must divide $3L$ (`extract`). For $n = 2m$ with $m$ odd ($4 \nmid n$), applying this to $m$ and $n - 1$ forces $6j = cn$ with $1 \le c \le 3$ and an integer $x$ satisfying $(n - 1)x = 3c(6 - c) \in (0, 27]$, impossible for $n \ge 30$. For odd $n$, applying `extract` to $n$ and $n - 2$ forces $(n - 2)x = 8$, impossible for $n \ge 30$.
+- **Central band at $i = 3$ (`Center699.lean`, `Farm699.center`, `Farm699.centerAll`):** For $4 \mid n$ and $S = n - 2 = 2t$ ($t$ odd), applying `extract` to $n - 1$ and $(n - 1)t$ at both $j$ and $n - j$ produces integers $l, a, b$, from which $X = 3(n + 1 - 4j) + 4l$, $Y = 2(b - a) - 9(n - 2j)$, $Z = 3dY - X(X - 9)$, and $W = 3Y^2 - (X - 12)Z$ (with $d = n - 2j$) satisfy the exact algebraic identity
+  $$S^2 W = (X - 9)^2(X + 3) + 36\,S(X - 9),$$
+  with $X \ne 9$ by congruence modulo $4$, $Z > -36$, and hence $W \ne 0$. The band hypothesis $10000\,d^6 \le n^5$ gives $10 X^3 \le S^2$ and $72 X \le S$, ruling out both $W \le -1$ and $W \ge 1$ for $n \ge 1{,}000{,}002$. Combining with `offFour` yields `centerAll` without any congruence assumption on $n$.
+- **Rational cubic family (`Family699.lean`, `Farm699.family`, `Farm699.familyThree`, `Farm699.familyAll`):** Along the cubic $8n + 9t = t^3 + 16$, $24j = t(t-1)(t+5)$ ($t \ge 7$):
+  - $t \equiv 2 \pmod 3$ has no solution because $t(t-1)(t+5)$ is not divisible by $3$;
+  - $t = 3x + 3$ (`familyThree`) satisfies an explicit cofactor identity $1728\,n(n-1)\binom{j}{3} = \binom{n}{3} F$ with $3 \nmid F$, forcing $3 \mid \gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$;
+  - $t = 3x + 1$ (`family`) has $n \equiv 1 \pmod 9$ and $(3x)^3 < 8n < (3x + 1)^3$, which rules out $n = 2^h$ (since $2^h \equiv 1 \pmod 9 \implies 6 \mid h$, making $8n$ a perfect cube); any odd prime $p \mid n$ satisfies $p \ne 3$ and $p \nmid j$ via the polynomial identity $(t^2 + 7t + 8)n = 3(t^2 + 3t - 8)j + 16$, hence $p \mid \gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
+- **Exact upstream bridge (`Bridge.lean`, `Witnesses.lean`, `Pinned.lean`):** `Covered n j` collects the five covered $i = 3$ clauses (note that under $3 < j \le \lfloor n/2 \rfloor$, all $\mathbb{N}$-subtractions in `Covered` are strictly non-truncating), `covered_case` closes every covered $(n, 3, j)$, and `exact_reduction` / `variant_reduction` establish exact equivalences against the verbatim upstream propositions `Original` and `Large`.
+
+### Non-vacuity witnesses
+
+Every family is inhabited by infinitely many admissible pairs (with $3 < j \le \lfloor n/2 \rfloor$):
+
+- `offFour`: $(n, j) = (30, 4)$ ($4 \nmid 30$, $3 < 4 \le 15$).
+- `center` / `centerAll`: $(n, j) = (1{,}000{,}004, 500{,}002)$ and $(1{,}000{,}004, 500{,}001)$ ($4 \mid n$), and $(1{,}000{,}002, 500{,}001)$ ($4 \nmid n$).
+- `family` ($t = 3x + 1$): $x = 2 \implies (n, j) = (37, 21)$ (smallest `family` witness, prime $p = 37$); $x = 4 \implies (n, j) = (262, 117)$ ($3 < 117 \le 131$); $x = 5 \implies (n, j) = (496, 210)$ ($4 \mid 496$).
+- `familyThree` ($t = 3x + 3$): $x = 2 \implies (n, j) = (83, 42)$ (smallest `familyThree` witness); $x = 4 \implies (n, j) = (407, 175)$ (smallest with $3 < j \le \lfloor n/2 \rfloor$).
+- `familyAll`: smallest witness with $3 < j \le \lfloor n/2 \rfloor$ is $t = 13$, giving $(n, j) = (262, 117)$.
+
+## Prior work
+
+Literature and public repository check performed on **20 December 2026** (listed neutrally; no correctness claims are made about third-party preprints or repositories):
+
+- **P. Erdős and G. Szekeres (1978),** *Some number theoretic problems on binomial coefficients*, Austral. Math. Soc. Gaz. **5**, 97–99 (and R. K. Guy, *Unsolved Problems in Number Theory*, Problem B31). Poses Problem #699, proves the inequality $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr) \ge \binom{n}{i}/\binom{j}{i} \ge (n/j)^i$ (giving the $j^2 < n$ regime), and poses the strict $p > i$ strengthening.
+- **`google-deepmind/formal-conjectures`** ([`FormalConjectures/ErdosProblems/699.lean`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean)). Formalizes `sylvester_schur` (solved), `erdos_699` (open), `erdos_699.variants.of_sq_lt` (solved, linked to `PALOMAR-2026-10-27-000020`), and `erdos_szekeres_strengthening` (open). We extract `Original` and `Large` verbatim in `Pinned.lean`.
+- **`Paulee314/erdos699-lean` & `Paulee314/erdos699`** (P. Lee, Oct–Dec 2026; [`PALOMAR-2026-10-27-000020`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1), [Zenodo 25306667](https://zenodo.org/records/25306667), [Zenodo 25396614](https://zenodo.org/records/25396614)). Lean 4 formalization of `erdos_699.variants.of_sq_lt` ($j^2 < n$), an $i = 3$ bound $n < 2 + 2.621\,j^{4/3}$ (`Erdos699I3.i3_bound`), an $i \ge 4$ reduction, and exhaustive computational searches.
+- **`dionyziuz/erdos699-palomar`** (E. Jongsma, Dec 2026; [`PALOMAR-2026-12-14-000063`](https://data.palomar-registry.org/entries/PALOMAR-2026-12-14-000063-v1.json)). Lean 4 + Mathlib formalization of 15 partial theorems, including $1 \le i \le 2$, $2j \le n \le 2j + 1$, near-central $(n - 2j + i)^{36} < n - i + 1$ and Farey neighborhoods for $i \ge 24$, sub-power and PNT regimes, and $i = 3$ eliminations including $32 \nmid n$ for $2j + 2 \le n$ (which strengthens $4 \nmid n$ on $2j + 2 \le n$; our `offFour` gives an independent self-contained Lean 4 proof of $4 \nmid n$ for all $3 < j \le \lfloor n/2 \rfloor$, $n \ge 30$, while our `centerAll` gives an $n^{5/6}$ central band specifically at $i = 3$).
+- **`Beltran12138/erdos-699-i3`** (Nov 2026) and **`manebimus/erdos-699-i3`** (Dec 2026). Study $i = 3$ counterexamples, noting $4 \mid n$ and power-of-two factor constraints (with partial Lean local lemmas in `Beltran12138` and computational searches).
+- **`arshad3e/erdos-699-index-3`** (A. Shaik, Dec 2026; [Zenodo 25439464](https://zenodo.org/records/25439464), `formal-conjectures` issue `#10903`). Lean 4 formalization of `erdos_699_three_shape` (requiring a power of $2$ dividing $n$, $n-1$, or $n-2$ of size $\gtrsim 0.877\,(n-1)^{3/4}$) and an $i = 3$ computational search to $10^{24}$.
+- **`kingsgold/erdos-699-binomial-gcd`** (Z. Li, Dec 2026; [Zenodo 25365175](https://zenodo.org/records/25365175)). Exhaustive search to $2 \times 10^{10}$, strict-variant witnesses, and standalone Lean 4 packages.
+- **`zpx320/erdos-699`** (Dec 2026) and **`plasma-ai/erdos`** (Sep–Oct 2026). Index-3 cubic analyses, computational searches, and rational-$abc$ finiteness manuscripts.
+- **Additional 2026 notes and submissions:** L. Price ($j \le 3i/2$ and $n = 2j$) and van Doorn–Rocca (index reductions) recorded on [`erdosproblems.com/699`](https://www.erdosproblems.com/699); reader submissions [`6nyjh5`](https://erdosproblemaday.com/submission/6nyjh5) (A. Menauges) and [`exam9v`](https://erdosproblemaday.com/submission/exam9v) (J. Agustin) on `erdosproblemaday.com`; `dcanter64/erdos-699`, `AIignment/erdos-699-general-proof`, `zaidwhy/erdos-swing`, `conglu1997/erdos_699_rust`; OEIS [`A399402`](https://oeis.org/A399402) (strict $p > i$ exceptions).
+
+## How to verify
+
+Requires [elan](https://github.com/leanprover/elan) (toolchain pinned in `lean-toolchain`: `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`) and Python 3:
+
+```sh
+./verify.sh
+```
+
+`verify.sh` fetches the prebuilt Mathlib cache when `.lake/packages/mathlib/.lake/build` is not already present, exports `LEAN_NUM_THREADS=1`, and runs `scripts/lean_gate.py`, which performs:
+
+1. Heuristic source scan across all 5 local `.lean` files (`Pinned.lean`, `Witnesses.lean`, `Family699.lean`, `Center699.lean`, `Bridge.lean`) and `lakefile.toml` (checking for `sorry`, `admit`, `native_decide`, `axiom`, metaprogramming, and disallowed compiler options).
+2. `lake build Pinned Witnesses Family699 Center699 Bridge`.
+3. `lake-manifest.json` pinned-revision verification.
+4. Kernel replay of all 5 local modules via `leanchecker`.
+5. Out-of-band axiom audit via `scripts/lean/GateAudit.lean` (loading built `.olean` files as data) on all 11 theorems (`Farm699.family`, `Farm699.familyThree`, `Farm699.familyAll`, `Farm699.center`, `Farm699.offFour`, `Farm699.centerAll`, `Farm699.split`, `Farm699.goal_bridge`, `Farm699.covered_case`, `Farm699.exact_reduction`, `Farm699.variant_reduction`), confirming only `propext`, `Classical.choice`, and `Quot.sound`.
+
+GitHub Actions CI (`.github/workflows/verify.yml`) runs `bash verify.sh` on every push, tag, and pull request. `verify.sh` and `scripts/lean_gate.py` live inside this repository; an independent verifier can run its own copy of the audit scripts against the Lean sources.
+
+## AI involvement
+
+- **Proof discovery and Lean 4 formalization:** Codex (`gpt-6.3-astra`).
+- **Independent blind mathematical review:** cross-family AI referee review (no objection found).
+- **Independent blind Lean statement audit:** cross-family AI statement check against upstream `FormalConjectures/ErdosProblems/699.lean` (pass, zero critical or major issues).
+- **Human review and publication:** Roland Toth reviewed the result, prior-work record, and release packaging and authorized publication.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff).
+
+## License
+
+Original code and Lean 4 proofs in this repository are licensed under the [Apache License, Version 2.0](LICENSE) (`Copyright 2026 Roland Toth`).  
+`Pinned.lean` contains verbatim proposition statements from `google-deepmind/formal-conjectures` licensed under the Apache License, Version 2.0; see [`NOTICE`](NOTICE) for full attribution.
+
+Contact: open an issue in this repository.
