@@ -1,5 +1,10 @@
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+
+@[expose] public section
+
 namespace Farm699
 -- FormalConjectures/ErdosProblems/699.lean at 052e41081fc7cd924311c33dbde51b56b2d6dd40
 def Original : Prop :=
@@ -18,3 +23,5 @@ def Large : Prop :=
 
 
 end Farm699
+
+end

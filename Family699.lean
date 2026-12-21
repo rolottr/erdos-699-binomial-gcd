@@ -1,16 +1,20 @@
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 namespace Farm699
 
-private theorem powers (h : ℕ) : 2^h % 9 = (2:ℕ)^(h%6)%9 := by
+theorem powers (h : ℕ) : 2^h % 9 = (2:ℕ)^(h%6)%9 := by
   induction h using Nat.strong_induction_on with
-  | h h ih =>
+  | ind h ih =>
     by_cases sm : h < 6
     · rw [Nat.mod_eq_of_lt sm]
     have e : h = h-6+6 := by omega
@@ -19,7 +23,7 @@ private theorem powers (h : ℕ) : 2^h % 9 = (2:ℕ)^(h%6)%9 := by
       _ = 2^(h-6) % 9 := by rw [pow_add, Nat.mul_mod]; norm_num
       _ = _ := by rw [ih (h-6) (by omega), show (h-6)%6 = h%6 by omega]
 
-private theorem noPower {n t : ℕ} (hm : n % 9 = 1)
+theorem noPower {n t : ℕ} (hm : n % 9 = 1)
     (lo : t^3 < 8*n) (hi : 8*n < (t+1)^3) (h : ℕ) : n ≠ 2^h := by
   intro he
   rw [he, powers] at hm
@@ -35,7 +39,7 @@ private theorem noPower {n t : ℕ} (hm : n % 9 = 1)
   · exact (not_lt_of_ge (Nat.pow_le_pow_left a 3)) lo
   · exact (not_lt_of_ge (Nat.pow_le_pow_left (by omega : t+1 ≤ 2*2^(2*(h/6))) 3)) hi
 
-private theorem transfer {p n j : ℕ} (hp : p.Prime) (hn : p ∣ n)
+theorem transfer {p n j : ℕ} (hp : p.Prime) (hn : p ∣ n)
     (hj : ¬ p ∣ j) : p ∣ n.choose j := by
   cases n with
   | zero => cases j with
@@ -50,7 +54,7 @@ private theorem transfer {p n j : ℕ} (hp : p.Prime) (hn : p ∣ n)
       exact (hp.dvd_mul.mp d).resolve_right hj
 
 /-- At t = 3x+1, the row is congruent to 1 mod 9 and cannot be a power of two. -/
-theorem family (n j x : ℕ) (hx : 2 ≤ x)
+theorem family_thm (n j x : ℕ) (hx : 2 ≤ x)
     (hn : 8*n + 9*(3*x+1) = (3*x+1)^3 + 16)
     (hj : 24*j = (3*x+1)*(3*x)*(3*x+6)) :
     ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
@@ -97,14 +101,14 @@ theorem family (n j x : ℕ) (hx : 2 ≤ x)
     exact p2 (((Nat.dvd_prime Nat.prime_two).mp (hp.dvd_of_dvd_pow d3)).resolve_left hp.ne_one)
   exact ⟨p,hp,by have := hp.two_le; omega,Nat.dvd_gcd (transfer hp dn p3) (transfer hp dn pj)⟩
 
-private theorem three (n : ℕ) :
+theorem three (n : ℕ) :
     6 * n.choose 3 = n*(n-1)*(n-2) := by
   rw [show (6:ℕ) = Nat.factorial 3 by decide, ← Nat.descFactorial_eq_factorial_mul_choose]
   simp [Nat.descFactorial]
   ring
 
 /-- At t = 3x+3, the common prime 3 itself works. -/
-theorem familyThree (n j x : ℕ) (hn0 : 3 ≤ n) (hj0 : 3 ≤ j)
+theorem familyThree_thm (n j x : ℕ) (hn0 : 3 ≤ n) (hj0 : 3 ≤ j)
     (hn : 8*(n-2) = (3*x+3)*(3*x)*(3*x+6))
     (hj : 24*j = (3*x+3)*(3*x+2)*(3*x+8)) :
     3 ∣ Nat.gcd (n.choose 3) (n.choose j) := by
@@ -152,7 +156,7 @@ theorem familyThree (n j x : ℕ) (hn0 : 3 ≤ n) (hj0 : 3 ≤ j)
 
 
 /-- The rational cubic (29) from the index survey, in the coordinate t=2y-3. -/
-theorem familyAll (n j t : ℕ) (ht : 7 ≤ t) (hj0 : 3 < j) (hn0 : j ≤ n/2)
+theorem familyAll_thm (n j t : ℕ) (ht : 7 ≤ t) (hj0 : 3 < j) (hn0 : j ≤ n/2)
     (hn : 8*n + 9*t = t^3 + 16)
     (hj : 24*j = t*(t-1)*(t+5)) :
     ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
@@ -164,7 +168,7 @@ theorem familyAll (n j t : ℕ) (ht : 7 ≤ t) (hj0 : 3 < j) (hn0 : j ≤ n/2)
         · exact .inr (.inl ⟨t/3, by omega⟩)
         · exact .inr (.inr ⟨t/3, by omega⟩)) with ⟨x,rfl⟩ | ⟨x,rfl⟩ | ⟨x,rfl⟩
   · rw [show 3*x+3-1 = 3*x+2 by omega] at hj
-    refine ⟨3,Nat.prime_three,le_rfl,familyThree n j x (by omega) (by omega) ?_ ?_⟩
+    refine ⟨3,Nat.prime_three,le_rfl,familyThree_thm n j x (by omega) (by omega) ?_ ?_⟩
     · have h : 8*(n-2) + 16 = 8*n := by omega
       nlinarith
     · nlinarith
@@ -172,6 +176,8 @@ theorem familyAll (n j t : ℕ) (ht : 7 ≤ t) (hj0 : 3 < j) (hn0 : j ≤ n/2)
     ring_nf at hj
     omega
   · rw [show 3*x+1-1 = 3*x by omega] at hj
-    exact family n j x (by omega) hn (by nlinarith)
+    exact family_thm n j x (by omega) hn (by nlinarith)
 
 end Farm699
+
+end

@@ -1,15 +1,19 @@
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Zify
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace Farm699
 set_option maxHeartbeats 1600000
 
-private theorem closeCenter (S d X Y : ℤ)
+theorem closeCenter (S d X Y : ℤ)
     (hs : 1000000 ≤ S) (he : ∃ t : ℤ, S = 4*t+2)
     (hd : ∃ t : ℤ, d = 2*t)
     (hx : (S+1)*X = 3*(d^2-1))
@@ -63,7 +67,7 @@ private theorem closeCenter (S d X Y : ℤ)
     have u : (X-9)^2*(X+3) ≤ X^3 + 300 := by nlinarith [sq_nonneg (X-1)]
     nlinarith only [g,u,key,bound,mul_le_mul_of_nonneg_left xs sp.le,sq_nonneg S,hs,mul_le_mul_of_nonneg_left hs sp.le]
 
-private theorem extract {m n j L : ℕ} (hm : ¬2 ∣ m) (hm3 : m ∣ 3*n.choose 3)
+theorem extract {m n j L : ℕ} (hm : ¬2 ∣ m) (hm3 : m ∣ 3*n.choose 3)
     (hj : m ∣ L*n.choose j)
     (bad : ¬∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
     m ∣ 3*L := by
@@ -80,29 +84,29 @@ private theorem extract {m n j L : ℕ} (hm : ¬2 ∣ m) (hm3 : m ∣ 3*n.choose
   · rw [mul_assoc]
     exact dvd_mul_of_dvd_right hj 3
 
-private theorem eq3 (n : ℕ) : 6*n.choose 3 = n*(n-1)*(n-2) := by
+theorem eq3 (n : ℕ) : 6*n.choose 3 = n*(n-1)*(n-2) := by
   rw [show (6:ℕ) = Nat.factorial 3 by decide, ← Nat.descFactorial_eq_factorial_mul_choose]
   simp [Nat.descFactorial]
   ring
 
-private theorem eq2 (n : ℕ) : 2*n.choose 2 = n*(n-1) := by
+theorem eq2 (n : ℕ) : 2*n.choose 2 = n*(n-1) := by
   change Nat.factorial 2 * n.choose 2 = _
   rw [← Nat.descFactorial_eq_factorial_mul_choose]
   simp [Nat.descFactorial]
   ring
 
-private theorem getThree {n j Q : ℕ} (h : 3 ≤ j) (hq : Q ∣ 3*n.choose 3) :
+theorem getThree {n j Q : ℕ} (h : 3 ≤ j) (hq : Q ∣ 3*n.choose 3) :
     Q ∣ j*(j-1)*(j-2)*n.choose j := by
   rw [← eq3, mul_assoc, mul_comm (j.choose 3), Nat.choose_mul h]
   rw [show (6:ℕ) = 2*3 by decide, ← mul_assoc, mul_assoc 2 3]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hq 2) _
 
-private theorem getTwo {n j : ℕ} (h : 2 ≤ j) :
+theorem getTwo {n j : ℕ} (h : 2 ≤ j) :
     n-1 ∣ j*(j-1)*n.choose j := by
   rw [← eq2, mul_assoc, mul_comm (j.choose 2), Nat.choose_mul h, ← mul_assoc, eq2]
   exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
 
-private theorem forInt (n j t l a b : ℤ)
+theorem forInt (n j t l a b : ℤ)
     (hn : 1000002 ≤ n) (h4 : ∃ c : ℤ, n=4*c) (ht : n-2=2*t)
     (hl : 3*(j*(j-1))=(n-1)*l)
     (ha : 3*(j*(j-1)*(j-2))=(n-1)*t*a)
@@ -122,7 +126,7 @@ private theorem forInt (n j t l a b : ℤ)
     ⟨2*c-j,by omega⟩ hx hy (by rw [sub_add_cancel]; exact gap)
 
 /-- At index 3 near the center, all sufficiently large multiples of four work. -/
-theorem center (n j : ℕ) (hn : 1000002 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
+theorem center_thm (n j : ℕ) (hn : 1000002 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
     (h4 : 4 ∣ n) (gap : 10000*(n-2*j)^6 ≤ n^5) :
     ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
   by_contra bad
@@ -155,21 +159,21 @@ theorem center (n j : ℕ) (hn : 1000002 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
     rw [eq]
     exact_mod_cast gap
 
-private theorem getOne {n j : ℕ} (h : 1 ≤ j) :
+theorem getOne {n j : ℕ} (h : 1 ≤ j) :
     n ∣ j*n.choose j := by
   have t := Nat.choose_mul (n:=n) h
   rw [Nat.choose_one_right, Nat.choose_one_right] at t
   rw [mul_comm, t]
   exact dvd_mul_right _ _
 
-private theorem tiny (x m : ℤ) (hm : 27 < m) (h1 : 0 < m*x) (h2 : m*x ≤ 27) : False := by
+theorem tiny (x m : ℤ) (hm : 27 < m) (h1 : 0 < m*x) (h2 : m*x ≤ 27) : False := by
   have hx : 1 ≤ x := by
     by_contra! h
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (by omega : 0 ≤ m) (by omega : x ≤ 0)]
   nlinarith
 
 /-- All large rows outside the multiples of four, with no restriction on the gap. -/
-theorem offFour (n j : ℕ) (hn : 30 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
+theorem offFour_thm (n j : ℕ) (hn : 30 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
     (h4 : ¬4 ∣ n) :
     ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
   by_contra bad
@@ -227,11 +231,13 @@ theorem offFour (n j : ℕ) (hn : 30 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
     exact tiny x (n-2) (by omega) (by omega) (by omega)
 
 /-- Near the center for all sufficiently large n. -/
-theorem centerAll (n j : ℕ) (hn : 1000002 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
+theorem centerAll_thm (n j : ℕ) (hn : 1000002 ≤ n) (hj : 3 < j) (h2 : j ≤ n/2)
     (gap : 10000*(n-2*j)^6 ≤ n^5) :
     ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
   by_cases h4 : 4 ∣ n
-  · exact center n j hn hj h2 h4 gap
-  · exact offFour n j (by omega) hj h2 h4
+  · exact center_thm n j hn hj h2 h4 gap
+  · exact offFour_thm n j (by omega) hj h2 h4
 
 end Farm699
+
+end

@@ -1,0 +1,368 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
+  description: >-
+    Erdős Problem #699 asks whether for all 1 ≤ i < j ≤ n/2 there is a prime p ≥ i dividing both
+    binomial coefficients (n choose i) and (n choose j); in Lean the statement is Farm699.Original,
+    the proposition erdos_699 of google-deepmind/formal-conjectures at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken word for word. The conjecture is open and is
+    not claimed. This entry proves in Lean 4 eleven partial results at index i = 3 and states them
+    for comparison: every row n ≥ 30 with 4 not dividing n (Farm699.offFour); the central band
+    10000 (n - 2j)^6 ≤ n^5 for every n ≥ 1000002 (Farm699.centerAll, and Farm699.center under
+    4 | n); the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) for t ≥ 7
+    (Farm699.familyAll, with the branches Farm699.family at t = 3x + 1 and Farm699.familyThree at
+    t = 3x + 3); and the exact reductions Farm699.exact_reduction (Original iff Large and
+    Remainder) and Farm699.variant_reduction (Large iff HighRemainder), in which Covered collects
+    the covered pairs (n, j), Farm699.covered_case closes them at index 3, Farm699.goal_bridge is
+    the equivalence between a prime p ≥ i dividing both coefficients and a prime p ≥ i dividing
+    their gcd, and Farm699.split combines the two regions n ≤ j^2 and j^2 < n.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A05", "68V20"]
+
+sources:
+  - title: "Index-3 covered families and exact upstream reductions for Erdős Problem #699: the proof formalized in this repository"
+    type: "original-proof"
+    relationship: "other"
+    location: "README.md, Center699.lean, Family699.lean, Witnesses.lean, Bridge.lean, Challenge.lean, Solution.lean"
+    note: >-
+      The informal account is the README; the Lean proofs are in Center699.lean, Family699.lean,
+      Witnesses.lean and Bridge.lean, with the eleven compared theorems declared in Solution.lean
+      over their backing theorems. Off-four rows: if no odd prime divides the gcd, every odd
+      factor m of 3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract),
+      which for n = 2m with m odd forces 6j = cn with 1 ≤ c ≤ 3 and an integer x with
+      (n - 1) x = 3c(6 - c), impossible for n ≥ 30, and for odd n forces (n - 2) x = 8.
+      Central band: for 4 | n the same extraction at j and at n - j produces integers l, a, b
+      and from them X, Y, Z, W with the identity S^2 W = (X - 9)^2 (X + 3) + 36 S (X - 9), where
+      S = n - 2; W ≠ 0 and the band hypothesis gives 10 X^3 ≤ S^2 and 72 X ≤ S, a contradiction
+      for n ≥ 1000002. Cubic family: n ≡ 1 (mod 9) at t = 3x + 1 is not a power of two, and an
+      odd prime factor of n does not divide j; at t = 3x + 3 an explicit cofactor identity gives
+      3. The reductions are elementary. The argument is ours and is not taken from the sources
+      listed below. The results are partial results for one open problem: the conjecture
+      erdos_699 is not proved, and neither is its variant erdos_699.variants.of_sq_lt, which is
+      already known classically. The README records that no earlier public Lean 4 formalization
+      of this i = 3 central band, this cubic family or these exact reductions was found on
+      20 December 2026 in the sources it lists (erdosproblems.com, google-deepmind/formal-conjectures,
+      the Palomar Registry, GitHub, Zenodo and OEIS); two of those repositories record the
+      restriction 4 ∤ n at i = 3 with partial Lean lemmas, and this entry's proof of it is
+      independent and self-contained. This was not a full literature search, so novelty beyond
+      these sources is not established, and none of the third-party repositories was checked by us.
+  - title: "Erdős Problem #699"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "George Szekeres"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/699"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statement of the open problem and the page's overview of known partial results.
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/699.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the propositions Farm699.Original (erdos_699) and Farm699.Large
+      (erdos_699.variants.of_sq_lt), pinned at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35
+      (file SHA-256 3e3907f66fd0b70a94e6ae91858700b72703e9f28fb7e6faa135a6a177219e6d),
+      reproduced word for word in Pinned.lean and repeated in Challenge.lean. The open statements
+      erdos_699 and erdos_szekeres_strengthening are not claimed, and the repository does not
+      import formal-conjectures.
+  - title: "Some number theoretic problems on binomial coefficients"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+      - name: "George Szekeres"
+        role: "author"
+    type: "paper"
+    location: "https://www.erdosproblems.com/bibs/ErSz78"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      P. Erdős and G. Szekeres, Austral. Math. Soc. Gaz. 5 (1978), 97-99. Poses Problem #699 and
+      proves the gcd lower bound that gives the region j^2 < n; the results of this entry are not
+      from this paper.
+  - title: "Erdős Problem 699 in Lean: every counterexample has n ≤ j²"
+    contributors:
+      - name: "P. Lee"
+        role: "author"
+    type: "other"
+    location: "https://github.com/Paulee314/erdos699-lean"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lean 4 formalization of erdos_699.variants.of_sq_lt, registered as
+      PALOMAR-2026-10-27-000020. The proposition it proves is Farm699.Large here; this entry
+      does not re-prove it and does not import it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean"
+    relationship: "builds-on"
+    note: >-
+      The propositions erdos_699 and erdos_699.variants.of_sq_lt are reproduced word for word as
+      Farm699.Original and Farm699.Large and not imported. The open statement erdos_699 stays
+      open; the reductions Farm699.exact_reduction and Farm699.variant_reduction are stated
+      with the reproduced propositions, not with the FormalConjectures environment.
+  - id: "https://github.com/Paulee314/erdos699-lean"
+    relationship: "independent"
+    note: >-
+      Lean 4 proof of erdos_699.variants.of_sq_lt (PALOMAR-2026-10-27-000020). Independent of
+      this entry; not imported and not checked by us.
+  - id: "https://github.com/dionyziuz/erdos699-palomar"
+    relationship: "independent"
+    note: >-
+      Lean 4 partial theorems for Erdős Problem #699 (PALOMAR-2026-12-14-000063), including i = 3
+      eliminations. Independent of this entry; not imported and not checked by us.
+
+status:
+  scope: >-
+    Eleven compared theorems, stated in Challenge.lean and proved in Solution.lean from backing
+    theorems of the project files: Farm699.family (family_thm), Farm699.familyThree
+    (familyThree_thm), Farm699.familyAll (familyAll_thm), Farm699.center (center_thm),
+    Farm699.offFour (offFour_thm), Farm699.centerAll (centerAll_thm), Farm699.split (split_thm),
+    Farm699.goal_bridge (goal_bridge_thm), Farm699.covered_case (covered_case_thm),
+    Farm699.exact_reduction (exact_reduction_thm) and Farm699.variant_reduction
+    (variant_reduction_thm). Zero sorry in Solution.lean and in every file it imports, zero
+    native_decide, standard axioms only; the eleven sorry in Challenge.lean are the deliberate
+    statement holes. Thirteen further lemmas of the proof files are not part of the Comparator
+    configuration. The result is a partial result for one open problem: the i = 3 cases named
+    above and two exact reductions. The conjecture erdos_699 (Farm699.Original) is not proved;
+    what remains after the reductions is Farm699.Remainder, every triple with n ≤ j^2 outside the
+    covered pairs at index 3, and Farm699.HighRemainder; the large-n variant
+    erdos_699.variants.of_sq_lt (Farm699.Large) is not re-proved; the strict strengthening
+    erdos_szekeres_strengthening is not addressed; and no bound is claimed to be optimal.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex (gpt-6.3-astra)", "Gemini", "GLM 5.4"]
+      framework: "Agent-written Lean 4 formalization set up and supervised by the author"
+      tool_setup: >-
+        AI agents wrote the mathematical argument, the Lean 4 proofs and the Python verification
+        scripts, with local lake builds, leanchecker kernel replay and the out-of-band axiom audit
+        (scripts/lean_gate.py and scripts/lean/GateAudit.lean); independent blind reviews by other
+        agents are recorded below. A GLM 5.4 session (version 0.2.0) ported the project from Lean
+        and Mathlib v4.34.1 to v4.37.0 and to the module system, added the Challenge/Solution pair,
+        comparator.json, the preflight workflow and this file. The kernel checks, not the agents,
+        are what the results rest on.
+      prompting_notes: >-
+        The proof was produced by an agent working from the problem statement under the author's
+        supervision; the author decided on publication. The Lean proofs and the scripts were
+        written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and of the five files it imports are checked by Lean's
+    kernel. The match of the upstream propositions is a word-for-word text comparison of
+    Pinned.lean and Challenge.lean against the pinned file (SHA-256 digest in NOTICE), not a Lean
+    proof; the statement identity between Challenge.lean, Solution.lean and the backing theorems
+    is a text comparison made by scripts/check_statements.py.
+
+fidelity:
+  divergences: >-
+    The entry proves partial results at index i = 3 and two exact reductions, not the conjecture
+    erdos_699, which stays open, and it does not re-prove erdos_699.variants.of_sq_lt, which is
+    known classically. The propositions erdos_699 and erdos_699.variants.of_sq_lt are reproduced
+    word for word from FormalConjectures/ErdosProblems/699.lean at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35; the repository does not bridge them to the
+    FormalConjectures environment in Lean, and the alignment with them is through the exact
+    equivalences Farm699.exact_reduction and Farm699.variant_reduction and the split
+    Farm699.split. The project definitions Goal, Region, Covered, Common, Remainder and
+    HighRemainder are restated in Challenge.lean rather than imported; the text is identical to
+    Witnesses.lean and Bridge.lean. The constants 30, 1000002 and 10000 are those the proofs give
+    and are not claimed to be sharp.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent cross-model blind mathematical review"
+    - "Independent cross-model blind Lean statement audit"
+    - "Nicolas Fernando Martini"
+  notes: >-
+    Blind mathematical review (no objection found) and a blind Lean statement audit (pass, zero
+    critical or major issues) are recorded for version 0.1.0. The mechanical checks are lake
+    build, leanchecker kernel replay of every local module, the out-of-band axiom audit of the
+    audited declarations and of the eleven public theorems (scripts/lean_gate.py), the
+    Challenge/Solution statement identity (scripts/check_statements.py) and the Comparator on
+    the eleven named theorems. The author reviewed the result and authorized publication. The
+    version 0.2.0 port to Lean v4.37.0 and the Challenge/Solution pair were checked by the same
+    mechanical gate; no separate agent statement check was made of them. No human expert has
+    reviewed the Lean source.
+
+alignment:
+  namespace: "Farm699"
+  statements:
+    - source: "For x >= 2, 8n + 9(3x+1) = (3x+1)^3 + 16 and 24j = (3x+1)*3x*(3x+6): a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.family"
+      module: "Solution"
+      status: "proved"
+      note: "Applies family_thm (Family699.lean)."
+    - source: "For n >= 3, j >= 3, 8(n-2) = (3x+3)*3x*(3x+6) and 24j = (3x+3)(3x+2)(3x+8): 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.familyThree"
+      module: "Solution"
+      status: "proved"
+      note: "Applies familyThree_thm (Family699.lean)."
+    - source: "For t >= 7, 3 < j <= n/2, 8n + 9t = t^3 + 16 and 24j = t(t-1)(t+5): a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.familyAll"
+      module: "Solution"
+      status: "proved"
+      note: "Applies familyAll_thm (Family699.lean)."
+    - source: "For n >= 1000002, 3 < j <= n/2, 4 divides n and 10000(n-2j)^6 <= n^5: a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.center"
+      module: "Solution"
+      status: "proved"
+      note: "Applies center_thm (Center699.lean)."
+    - source: "For n >= 30, 3 < j <= n/2 and 4 does not divide n: a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.offFour"
+      module: "Solution"
+      status: "proved"
+      note: "Applies offFour_thm (Center699.lean)."
+    - source: "For n >= 1000002, 3 < j <= n/2 and 10000(n-2j)^6 <= n^5: a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.centerAll"
+      module: "Solution"
+      status: "proved"
+      note: "Applies centerAll_thm (Center699.lean)."
+    - source: "Region holds on n <= j^2 and on j^2 < n: for all 1 <= i < j <= n/2 a prime p >= i divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.split"
+      module: "Solution"
+      status: "proved"
+      note: "Applies split_thm (Witnesses.lean)."
+    - source: "A prime p >= i divides both (n choose i) and (n choose j) iff a prime p >= i divides their gcd"
+      lean: "Farm699.goal_bridge"
+      module: "Solution"
+      status: "proved"
+      note: "Applies goal_bridge_thm (Bridge.lean)."
+    - source: "For 3 < j <= n/2 with Covered n j: Common n 3 j"
+      lean: "Farm699.covered_case"
+      module: "Solution"
+      status: "proved"
+      note: "Applies covered_case_thm (Bridge.lean)."
+    - source: "Original iff Large and Remainder"
+      lean: "Farm699.exact_reduction"
+      module: "Solution"
+      status: "proved"
+      note: "Applies exact_reduction_thm (Bridge.lean)."
+    - source: "Large iff HighRemainder"
+      lean: "Farm699.variant_reduction"
+      module: "Solution"
+      status: "proved"
+      note: "Applies variant_reduction_thm (Bridge.lean)."
+    - source: "Backing theorem of Farm699.family"
+      lean: "Farm699.family_thm"
+      module: "Family699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.familyThree"
+      lean: "Farm699.familyThree_thm"
+      module: "Family699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.familyAll"
+      lean: "Farm699.familyAll_thm"
+      module: "Family699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.center"
+      lean: "Farm699.center_thm"
+      module: "Center699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.offFour"
+      lean: "Farm699.offFour_thm"
+      module: "Center699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.centerAll"
+      lean: "Farm699.centerAll_thm"
+      module: "Center699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.split"
+      lean: "Farm699.split_thm"
+      module: "Witnesses"
+      status: "proved"
+    - source: "Backing theorem of Farm699.goal_bridge"
+      lean: "Farm699.goal_bridge_thm"
+      module: "Bridge"
+      status: "proved"
+    - source: "Backing theorem of Farm699.covered_case"
+      lean: "Farm699.covered_case_thm"
+      module: "Bridge"
+      status: "proved"
+    - source: "Backing theorem of Farm699.exact_reduction"
+      lean: "Farm699.exact_reduction_thm"
+      module: "Bridge"
+      status: "proved"
+    - source: "Backing theorem of Farm699.variant_reduction"
+      lean: "Farm699.variant_reduction_thm"
+      module: "Bridge"
+      status: "proved"
+    - source: "2^h mod 9 = 2^(h mod 6) mod 9"
+      lean: "Farm699.powers"
+      module: "Family699"
+      status: "proved"
+    - source: "If n = 1 mod 9 and t^3 < 8n < (t+1)^3 then n is not a power of two"
+      lean: "Farm699.noPower"
+      module: "Family699"
+      status: "proved"
+    - source: "A prime dividing n but not j divides n choose j"
+      lean: "Farm699.transfer"
+      module: "Family699"
+      status: "proved"
+    - source: "6 (n choose 3) = n(n-1)(n-2)"
+      lean: "Farm699.three"
+      module: "Family699"
+      status: "proved"
+    - source: "Central-band contradiction: S^2 W = (X-9)^2 (X+3) + 36 S (X-9) with the band hypothesis is impossible for S >= 1000000"
+      lean: "Farm699.closeCenter"
+      module: "Center699"
+      status: "proved"
+    - source: "If no odd prime divides gcd (n choose 3) (n choose j), m odd, m divides 3(n choose 3) and m divides L (n choose j), then m divides 3L"
+      lean: "Farm699.extract"
+      module: "Center699"
+      status: "proved"
+    - source: "6 (n choose 3) = n(n-1)(n-2)"
+      lean: "Farm699.eq3"
+      module: "Center699"
+      status: "proved"
+    - source: "2 (n choose 2) = n(n-1)"
+      lean: "Farm699.eq2"
+      module: "Center699"
+      status: "proved"
+    - source: "For 3 <= j and Q dividing 3(n choose 3), Q divides j(j-1)(j-2)(n choose j)"
+      lean: "Farm699.getThree"
+      module: "Center699"
+      status: "proved"
+    - source: "For 2 <= j, n-1 divides j(j-1)(n choose j)"
+      lean: "Farm699.getTwo"
+      module: "Center699"
+      status: "proved"
+    - source: "Integer form of the central-band contradiction"
+      lean: "Farm699.forInt"
+      module: "Center699"
+      status: "proved"
+    - source: "For 1 <= j, n divides j (n choose j)"
+      lean: "Farm699.getOne"
+      module: "Center699"
+      status: "proved"
+    - source: "For m > 27 there is no integer x with 0 < mx <= 27"
+      lean: "Farm699.tiny"
+      module: "Center699"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, the maintainers of
+  erdosproblems.com, and the authors of the prior work cited above.

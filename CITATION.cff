@@ -2,13 +2,14 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
 type: software
-version: "0.1.0"
-date-released: "2026-12-20"
+version: "0.2.0"
+date-released: "2026-12-21"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"
 authors:
-  - given-names: "Roland"
-    family-names: "Toth"
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
     alias: "rolottr"
 abstract: >-
   Lean 4 kernel-verified partial results and exact upstream reductions for Erdős Problem #699

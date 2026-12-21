@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Farm699.family",
+    "Farm699.familyThree",
+    "Farm699.familyAll",
+    "Farm699.center",
+    "Farm699.offFour",
+    "Farm699.centerAll",
+    "Farm699.split",
+    "Farm699.goal_bridge",
+    "Farm699.covered_case",
+    "Farm699.exact_reduction",
+    "Farm699.variant_reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

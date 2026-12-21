@@ -1,5 +1,5 @@
 Erdős Problem #699 — Lean 4 Index-3 Covered Families and Exact Upstream Reductions
-Copyright 2026 Roland Toth
+Copyright 2026 Nicolas Fernando Martini
 
 Original code and Lean 4 proofs in this repository are licensed under the
 Apache License, Version 2.0 (see LICENSE).
@@ -21,3 +21,8 @@ Modifications: imports narrowed to `Mathlib.Data.Nat.Choose.Basic` and
 `def Large : Prop` under `namespace Farm699` without `sorry` declarations;
 other statements omitted. The proposition bodies of `erdos_699` and
 `erdos_699.variants.of_sq_lt` are preserved verbatim.
+
+Modifications in 0.2.0: the `module` header, the `public import` lines and the
+`@[expose] public section` ... `end` wrapper of Lean's module system were added to
+`Pinned.lean`. The proposition bodies are unchanged. `Challenge.lean` repeats the two
+propositions word for word, so that it depends on Mathlib only.
