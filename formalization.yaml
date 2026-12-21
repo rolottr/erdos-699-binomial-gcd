@@ -54,7 +54,10 @@ sources:
       20 December 2026 in the sources it lists (erdosproblems.com, google-deepmind/formal-conjectures,
       the Palomar Registry, GitHub, Zenodo and OEIS); two of those repositories record the
       restriction 4 ∤ n at i = 3 with partial Lean lemmas, and this entry's proof of it is
-      independent and self-contained. This was not a full literature search, so novelty beyond
+      separate and self-contained. A complete Lean 4 theorem for 32 ∤ n with 2j + 2 ≤ n, which
+      implies the restriction 4 ∤ n, was registered by E. Jongsma on 14 December 2026
+      (PALOMAR-2026-12-14-000063); the README compares the index-3 results of Jongsma, Lee and
+      Shaik with this entry. This was not a full literature search, so novelty beyond
       these sources is not established, and none of the third-party repositories was checked by us.
   - title: "Erdős Problem #699"
     contributors:
@@ -127,7 +130,8 @@ related_formalizations:
     relationship: "independent"
     note: >-
       Lean 4 partial theorems for Erdős Problem #699 (PALOMAR-2026-12-14-000063), including i = 3
-      eliminations. Independent of this entry; not imported and not checked by us.
+      theorems (32 ∤ n with 2j + 2 ≤ n, and the boundary 2j ≤ n ≤ 2j + 1) that imply this entry's
+      Farm699.offFour; the proof of offFour here is a separate one. Not imported and not checked by us.
 
 status:
   scope: >-
