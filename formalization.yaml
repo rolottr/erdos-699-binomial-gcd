@@ -9,27 +9,38 @@ project:
     the proposition erdos_699 of google-deepmind/formal-conjectures at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken word for word. The conjecture is open and is
     not claimed. This entry proves in Lean 4 twenty-four partial results and states them for
-    comparison. Eleven date from versions 0.1.0 and 0.2.0 and concern index i = 3: every row
-    n ≥ 30 with 4 not dividing n (Farm699.offFour); the central band
-    10000 (n - 2j)^6 ≤ n^5 for every n ≥ 1000002 (Farm699.centerAll, and Farm699.center under
-    4 | n); the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) for t ≥ 7
-    (Farm699.familyAll, with the branches Farm699.family at t = 3x + 1 and Farm699.familyThree at
-    t = 3x + 3); and the exact reductions Farm699.exact_reduction (Original iff Large and
-    Remainder) and Farm699.variant_reduction (Large iff HighRemainder), in which Covered collects
-    the covered pairs (n, j), Farm699.covered_case closes them at index 3, Farm699.goal_bridge is
-    the equivalence between a prime p ≥ i dividing both coefficients and a prime p ≥ i dividing
-    their gcd, and Farm699.split combines the two regions n ≤ j^2 and j^2 < n. The thirteen
-    theorems of version 0.3.0 are, for every index i, the identity C(n,i) ∣ C(n,j) C(j,i)
-    (Farm699.shape_dvd), its coprime-divisor corollary (Farm699.coprime_dvd_choose), the
-    large-divisor family (Farm699.large_divisor_family, with a prime ≥ ℓ, and
-    Farm699.strict_large_divisor, with a prime > i), the prime-power family
-    (Farm699.prime_power_family), the Lucas witness (Farm699.lucas_witness) and the radical and
-    squarefree families (Farm699.radical_family, Farm699.squarefree_family), the last four giving
-    a prime > i; and at index 3, each with a prime ≥ 3, the three-power rows n = 3^b + 1
+    comparison. Eleven date from versions 0.1.0 and 0.2.0 and comprise seven index-3 results and
+    four upstream bridge results: every row n ≥ 30 with 4 not dividing n (Farm699.offFour, a
+    separate proof of a previously covered case implied by E. Jongsma's published Lean 4 theorems
+    PALOMAR-2026-12-14-000063); the central band 10000 (n - 2j)^6 ≤ n^5 for every n ≥ 1000002
+    (Farm699.centerAll, and Farm699.center under 4 | n); the rational cubic family
+    8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) for t ≥ 7 (Farm699.familyAll, with the branches
+    Farm699.family at t = 3x + 1 and Farm699.familyThree at t = 3x + 3); and the exact reductions
+    Farm699.exact_reduction (Original iff Large and Remainder) and Farm699.variant_reduction
+    (Large iff HighRemainder), in which Covered collects the covered pairs (n, j),
+    Farm699.covered_case closes them at index 3, Farm699.goal_bridge is the equivalence between
+    a prime p ≥ i dividing both coefficients and a prime p ≥ i dividing their gcd, and
+    Farm699.split combines the two regions n ≤ j^2 and j^2 < n. The thirteen theorems of version
+    0.3.0 are, for every index i, the classical binomial divisibility identity
+    C(n,i) ∣ C(n,j) C(j,i) (Farm699.shape_dvd), its coprime-divisor corollary
+    (Farm699.coprime_dvd_choose), the full-row large-divisor criteria (Farm699.large_divisor_family,
+    with a prime ≥ ℓ, and Farm699.strict_large_divisor, with a prime > i), the full-row prime-power
+    criterion (Farm699.prime_power_family), the full-row squarefree criterion
+    (Farm699.squarefree_family), and two pair-level criteria giving a prime > i: the Lucas witness
+    (Farm699.lucas_witness, depending on j mod p) and the squarefree-divisor criterion
+    (Farm699.radical_family, requiring j < m). Because Lean sets Nat.choose n k = 0 for k > n (and
+    m ∣ 0 at n = 0), those two unrestricted pair-level lemmas also admit out-of-range inputs
+    (n = 0 in Farm699.radical_family and j > n in Farm699.lucas_witness); when applying them to
+    Erdős Problem #699, the intended in-range hypotheses are 0 < n and 1 ≤ i < j ≤ n/2 (with
+    j < m for Farm699.radical_family, and in particular j ≤ n for Farm699.lucas_witness). At
+    index 3, each giving a prime ≥ 3, version 0.3.0 proves the three-power rows n = 3^b + 1
     (Farm699.three_power_row), the prime-power rows n - 1 = p^c with n ≥ 10
-    (Farm699.prime_power_row), the odd-part criterion (Farm699.odd_part_row), the off-sixteen
-    rows 4 ∣ n, 16 ∤ n (Farm699.off_sixteen) and their combination with the earlier covered cases
-    (Farm699.covered_more).
+    (Farm699.prime_power_row), the off-sixteen rows 4 ∣ n, 16 ∤ n (Farm699.off_sixteen, a separate
+    proof of a case implied by Jongsma's theorems), Farm699.covered_more (which combines the
+    earlier covered cases of Covered with specifically the off-sixteen and prime-power rows), and
+    separately the general odd-part criterion Farm699.odd_part_row (which is not part of
+    CoveredMore; e.g. at n = 22, j = 4 the odd part of C(22,3) is 385 > 165 = C(11,3) while
+    CoveredMore 22 4 does not hold).
   authors:
     - "Nicolas Fernando Martini"
   responsible_maintainers:
@@ -64,18 +75,20 @@ sources:
     relationship: "other"
     note: >-
       Not a prior publication: this entry records, as the registry's provenance rules require for a
-      source-based record, which results of the formalization are not an independent proof of a cited
-      source. These are the 22 compared theorems other than Farm699.offFour and Farm699.off_sixteen:
+      source-based record, the 20 compared theorems that are neither independent proofs of
+      Jongsma's theorems (Farm699.offFour, Farm699.off_sixteen) nor direct restatements/corollaries
+      of the cited classical sources (Farm699.shape_dvd from Erdős–Szekeres 1978 and
+      Farm699.lucas_witness from Lucas 1878 via Mathlib, both credited under adapts below):
       the index-3 covered families Farm699.family, Farm699.familyThree, Farm699.familyAll,
       Farm699.center and Farm699.centerAll; the exact reductions Farm699.split, Farm699.goal_bridge,
       Farm699.covered_case, Farm699.exact_reduction and Farm699.variant_reduction against the upstream
-      propositions; the uniform families for every index Farm699.shape_dvd (the classical binomial
-      identity, stated in Mathlib as Nat.choose_mul), Farm699.coprime_dvd_choose,
+      propositions; the uniform criteria for every index Farm699.coprime_dvd_choose,
       Farm699.large_divisor_family, Farm699.strict_large_divisor, Farm699.prime_power_family,
-      Farm699.lucas_witness (a direct corollary of the theorem of Lucas as formalized in Mathlib),
-      Farm699.radical_family and Farm699.squarefree_family; and the rows at index 3
+      Farm699.radical_family and Farm699.squarefree_family (the divisibility-comparison criteria
+      adapting the binomial identity of Erdős–Szekeres 1978); and the index-3 rows
       Farm699.three_power_row, Farm699.prime_power_row, Farm699.odd_part_row and
-      Farm699.covered_more. The informal account is the README; the Lean proofs are in the files named
+      Farm699.covered_more (which combines Covered with off_sixteen and prime_power_row only,
+      separate from odd_part_row). The informal account is the README; the Lean proofs are in the files named
       in the location field, with the 24 compared theorems declared in Solution.lean over their
       backing theorems. Off-four rows: if no odd prime divides the gcd, every odd factor m of
       3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract), which for
@@ -142,25 +155,30 @@ sources:
         role: "author"
     type: "paper"
     location: "https://www.erdosproblems.com/bibs/ErSz78"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      P. Erdős and G. Szekeres, Austral. Math. Soc. Gaz. 5 (1978), 97-99. Poses Problem #699 and
-      its strict strengthening, and proves the gcd lower bound that gives the region j^2 < n
-      (Farm699.Large here, which this entry does not re-prove) using the classical binomial
-      identity restated as Farm699.shape_dvd; the results of this entry are not from this paper.
+      P. Erdős and G. Szekeres, Austral. Math. Soc. Gaz. 5 (1978), 97-99. Farm699.shape_dvd
+      restates the classical binomial divisibility identity C(n,i) ∣ C(n,j) C(j,i) used in this
+      paper (proved via Mathlib's Nat.choose_mul), and Farm699.coprime_dvd_choose,
+      Farm699.large_divisor_family, Farm699.strict_large_divisor and Farm699.prime_power_family
+      adapt that divisibility-and-comparison method to uniform sufficient conditions. For the
+      remaining theorems (including the open conjecture erdos_699 and its j^2 < n variant
+      Farm699.Large, which this entry does not re-prove), this paper supplies problem context only.
   - title: "Théorie des fonctions numériques simplement périodiques"
     contributors:
       - name: "Édouard Lucas"
         role: "author"
     type: "paper"
     location: "American Journal of Mathematics 1 (1878), 184-240"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       E. Lucas, Amer. J. Math. 1 (1878), 184-240: the congruence of binomial coefficients modulo
-      a prime known as Lucas' theorem. Farm699.lucas_witness is a direct corollary, used here
-      through Mathlib's formalization (Choose.choose_modEq_choose_mod_mul_choose_div_nat).
+      a prime known as Lucas' theorem. Farm699.lucas_witness derives a direct prime-divisor witness
+      corollary from Lucas' theorem using Mathlib's formalization
+      (Choose.choose_modEq_choose_mod_mul_choose_div_nat). For the remaining 23 compared theorems,
+      Lucas (1878) is background context only.
   - title: "Erdős Problem 699 in Lean: every counterexample has n ≤ j²"
     contributors:
       - name: "P. Lee"
@@ -214,16 +232,24 @@ status:
     sorry in Solution.lean and in every file it imports, zero native_decide, standard axioms
     only; the 24 sorry in Challenge.lean are the deliberate statement holes. Further lemmas of
     the proof files are not part of the Comparator configuration. The result is a partial result
-    for one open problem: uniform sufficient-condition families for every index, the i = 3 cases
-    named above and two exact reductions. The off-sixteen rows are implied by the published Lean
-    theorems of E. Jongsma (PALOMAR-2026-12-14-000063) and are included only as an instance of
-    the odd-part criterion. The conjecture erdos_699 (Farm699.Original) is not proved;
-    what remains after the reductions is Farm699.Remainder, every triple with n ≤ j^2 outside the
-    covered pairs at index 3, and Farm699.HighRemainder; the large-n variant
+    for one open problem: uniform full-row and pair-level sufficient-condition criteria for every
+    index, the i = 3 cases named above and two exact reductions. Both Farm699.offFour and
+    Farm699.off_sixteen are separate, self-contained proofs of cases implied by the published Lean
+    theorems of E. Jongsma (PALOMAR-2026-12-14-000063); Farm699.off_sixteen is included as an
+    instance of the odd-part criterion, and Farm699.covered_more adds only off_sixteen and
+    prime_power_row (not the general odd_part_row criterion) to Covered. Because Lean defines
+    Nat.choose n k = 0 when k > n (and m ∣ 0 at n = 0), the unrestricted pair-level lemmas
+    Farm699.radical_family and Farm699.lucas_witness also admit out-of-range inputs (n = 0 in
+    radical_family; j > n in lucas_witness); when applying them to Erdős Problem #699, the
+    intended in-range hypotheses are 0 < n and 1 ≤ i < j ≤ n/2 (with j < m for radical_family,
+    and in particular j ≤ n for lucas_witness). The conjecture erdos_699 (Farm699.Original) is not
+    proved; what remains after the reductions is Farm699.Remainder, every triple with n ≤ j^2
+    outside the covered pairs at index 3, and Farm699.HighRemainder; the large-n variant
     erdos_699.variants.of_sq_lt (Farm699.Large) is not re-proved; the strict strengthening
     erdos_szekeres_strengthening remains open and is not proved (though strict_large_divisor,
-    prime_power_family, lucas_witness, radical_family and squarefree_family give a prime p > i
-    on their respective rows); and no bound is claimed to be optimal.
+    prime_power_family and squarefree_family give a prime p > i across their covered rows, and
+    lucas_witness and radical_family give a prime p > i for their covered pairs in range); and no
+    bound is claimed to be optimal.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -271,8 +297,14 @@ fidelity:
     equivalences Farm699.exact_reduction and Farm699.variant_reduction and the split
     Farm699.split. The project definitions Goal, Region, Covered, Common, Remainder and
     HighRemainder and CoveredMore are restated in Challenge.lean rather than imported; the text
-    is identical to Witnesses.lean, Bridge.lean and I3Families.lean. The constants 8, 10, 30,
-    1000002 and 10000 are those the proofs give and are not claimed to be sharp.
+    is identical to Witnesses.lean, Bridge.lean and I3Families.lean. In Lean/Mathlib, Nat.choose
+    n k = 0 for k > n and m ∣ 0 at n = 0; consequently, the unrestricted lemmas
+    Farm699.radical_family and Farm699.lucas_witness hold even for n = 0 (radical_family, where
+    both binomial coefficients are 0) and for j > n (lucas_witness, where C(n,j) = 0 so the gcd
+    reduces to C(n,i)). For Erdős Problem #699 applications, both lemmas are used under the
+    in-range hypotheses 0 < n and 1 ≤ i < j ≤ n/2 (with j < m for radical_family, and j ≤ n for
+    lucas_witness). The constants 8, 10, 30, 1000002 and 10000 are those the proofs give and are
+    not claimed to be sharp.
 
 review:
   status: "agent-reviewed"
@@ -299,7 +331,15 @@ review:
     independent Gemini v2 rechecks then passed both the proof-blind statement check (MATCH /
     NON-VACUOUS, 24/24) and the blind adversarial review (NO OBJECTION FOUND, reproducing all
     Gate-0 verifier digests on the frozen release tree, with scrubbed copies archived under
-    docs/reviews/). No human expert has reviewed the Lean source.
+    docs/reviews/). Version 0.3.1 is a metadata- and documentation-only revision addressing
+    Palomar Registry editorial review of v0.3.0 (submission 97kh45mbn487, which passed mechanical
+    verification with zero Lean proof errors): it documents Lean's zero convention and the
+    in-range Erdős #699 application hypotheses for Farm699.radical_family (0 < n, 1 ≤ i < j ≤ n/2,
+    j < m) and Farm699.lucas_witness (1 ≤ i < j ≤ n/2, j ≤ n), distinguishes full-row from
+    pair-level criteria, clarifies Farm699.offFour and Farm699.covered_more vs. odd_part_row, and
+    updates the Erdős–Szekeres and Lucas source relationships to adapts; every Lean source file,
+    comparator.json, lake-manifest.json, lean-toolchain, verify.sh and scripts/ file is
+    byte-identical to v0.3.0 (47a4802a). No human expert has reviewed the Lean source.
 
 alignment:
   namespace: "Farm699"
@@ -328,7 +368,7 @@ alignment:
       lean: "Farm699.offFour"
       module: "Solution"
       status: "proved"
-      note: "Applies offFour_thm (Center699.lean)."
+      note: "Applies offFour_thm (Center699.lean); separate proof of a case implied by the published theorems of E. Jongsma (PALOMAR-2026-12-14-000063)."
     - source: "For n >= 1000002, 3 < j <= n/2 and 10000(n-2j)^6 <= n^5: a prime p >= 3 divides gcd (n choose 3) (n choose j)"
       lean: "Farm699.centerAll"
       module: "Solution"
@@ -363,7 +403,7 @@ alignment:
       lean: "Farm699.shape_dvd"
       module: "Solution"
       status: "proved"
-      note: "Applies shape_dvd_thm (Uniform.lean)."
+      note: "Applies shape_dvd_thm (Uniform.lean); restates the classical binomial divisibility identity used by Erdős and Szekeres (1978) via Mathlib's Nat.choose_mul."
     - source: "If u divides (n choose i) and u is coprime to gcd (n choose i) (n choose j), then u divides (j choose i)"
       lean: "Farm699.coprime_dvd_choose"
       module: "Solution"
@@ -384,19 +424,31 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Applies prime_power_family_thm (Uniform.lean)."
-    - source: "If p is prime, n % p = k, k < i < p and k < j % p, then p divides gcd (n choose i) (n choose j)"
+    - source: "If p is prime, n % p = k, k < i < p and k < j % p, then p divides gcd (n choose i) (n choose j) (unrestricted pair-level lemma; apply with 1 <= i < j <= n/2 for Erdos #699)"
       lean: "Farm699.lucas_witness"
       module: "Solution"
       status: "proved"
-      note: "Applies lucas_witness_thm (Uniform.lean)."
-    - source: "If m is squarefree, m divides n, every prime of m exceeds i and i < j < m, then a prime p > i divides gcd (n choose i) (n choose j)"
+      note: >-
+        Applies lucas_witness_thm (Uniform.lean), a direct corollary of Lucas' theorem via Mathlib.
+        This is a pair-level criterion (depending on j % p), not a full-row condition on n alone.
+        Because Lean defines Nat.choose n j = 0 for j > n, the unrestricted statement also allows
+        j > n (for example n = 5, i = 2, j = 6, p = 5, k = 0, where C(5,6) = 0 and gcd(10,0) = 10
+        only tests divisibility of C(n,i)). When applying Farm699.lucas_witness to Erdős Problem
+        #699, the intended in-range hypotheses are 1 <= i < j <= n/2 (in particular 0 < n and
+        j <= n).
+    - source: "If m is squarefree, m divides n, every prime of m exceeds i and i < j < m, then a prime p > i divides gcd (n choose i) (n choose j) (unrestricted pair-level lemma; apply with 0 < n and 1 <= i < j <= n/2, j < m for Erdos #699)"
       lean: "Farm699.radical_family"
       module: "Solution"
       status: "proved"
       note: >-
-        Applies radical_family_thm (Uniform.lean). Proper squarefree divisors m < n of
-        non-squarefree n are covered; the first statement of this theorem (m > n/2) forced m = n
-        and was replaced before publication.
+        Applies radical_family_thm (Uniform.lean). This is a pair-level criterion requiring j < m
+        (proper squarefree divisors m < n of non-squarefree n are covered, e.g. n = 12, m = 6,
+        i = 1, 2 <= j <= 5; at n = 10, i = 3, m = 5 it covers j = 4 while j = 5 has gcd 12 with no
+        prime > 3). Because Lean sets m ∣ 0 and Nat.choose 0 k = 0 for k >= 1, the unrestricted
+        statement also holds vacuously at n = 0 (e.g. n = 0, i = 1, j = 2, m = 3, where
+        C(0,1) = C(0,2) = 0). When applying Farm699.radical_family to Erdős Problem #699, the
+        intended in-range hypotheses are 0 < n and 1 <= i < j <= n/2 with j < m. The first draft
+        statement (m > n/2) forced m = n and was replaced before v0.3.0 publication.
     - source: "If n is squarefree and no prime <= i divides n, then a prime p > i divides gcd (n choose i) (n choose j)"
       lean: "Farm699.squarefree_family"
       module: "Solution"
@@ -422,11 +474,14 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Applies off_sixteen_thm (I3Families.lean); implied by the published theorems of E. Jongsma."
-    - source: "For 3 < j <= n/2 with CoveredMore n j: Common n 3 j"
+    - source: "For 3 < j <= n/2 with CoveredMore n j (Covered plus off_sixteen and prime_power_row): Common n 3 j"
       lean: "Farm699.covered_more"
       module: "Solution"
       status: "proved"
-      note: "Applies covered_more_thm (I3Families.lean)."
+      note: >-
+        Applies covered_more_thm (I3Families.lean). Combines Covered with specifically off_sixteen
+        and prime_power_row; the general odd_part_row criterion is separate (e.g. at n = 22, j = 4
+        the odd part of C(22,3) is 385 > 165 = C(11,3) while CoveredMore 22 4 does not hold).
     - source: "Backing theorem of Farm699.family"
       lean: "Farm699.family_thm"
       module: "Family699"
