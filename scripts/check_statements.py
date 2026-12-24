@@ -16,11 +16,18 @@ ROOT = Path(__file__).resolve().parent.parent
 BACKING = {"family": "Family699.lean", "familyThree": "Family699.lean", "familyAll": "Family699.lean",
            "center": "Center699.lean", "offFour": "Center699.lean", "centerAll": "Center699.lean",
            "split": "Witnesses.lean", "goal_bridge": "Bridge.lean", "covered_case": "Bridge.lean",
-           "exact_reduction": "Bridge.lean", "variant_reduction": "Bridge.lean"}
+           "exact_reduction": "Bridge.lean", "variant_reduction": "Bridge.lean",
+           "shape_dvd": "Uniform.lean", "coprime_dvd_choose": "Uniform.lean",
+           "large_divisor_family": "Uniform.lean", "strict_large_divisor": "Uniform.lean",
+           "prime_power_family": "Uniform.lean", "lucas_witness": "Uniform.lean",
+           "radical_family": "Uniform.lean", "squarefree_family": "Uniform.lean",
+           "three_power_row": "I3Families.lean", "prime_power_row": "I3Families.lean",
+           "odd_part_row": "I3Families.lean", "off_sixteen": "I3Families.lean",
+           "covered_more": "I3Families.lean"}
 # definition -> source file
 DEFINITIONS = {"Original": "Pinned.lean", "Large": "Pinned.lean", "Goal": "Witnesses.lean", "Region": "Witnesses.lean",
                "Covered": "Bridge.lean", "Common": "Bridge.lean", "Remainder": "Bridge.lean",
-               "HighRemainder": "Bridge.lean"}
+               "HighRemainder": "Bridge.lean", "CoveredMore": "I3Families.lean"}
 
 
 def norm(s):
@@ -65,7 +72,7 @@ def prefix_before(text, decl_pattern):
 def check(challenge_text, solution_text, root=ROOT):
     challenge = strip_docs(challenge_text)
 
-    # 1. the two pinned upstream propositions and the six project definitions the statements reach:
+    # 1. the two pinned upstream propositions and the nine project definitions the statements reach:
     #    Challenge.lean == source file
     for name, source in DEFINITIONS.items():
         src = strip_docs((root / source).read_text(encoding="utf-8"))

@@ -1,19 +1,26 @@
 module
 
 public import Bridge
+public import I3Families
+public import Uniform
 
 /-!
-# Solution: Erdős Problem #699 — covered families at index $i = 3$ and exact upstream reductions
+# Solution: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
-Proves the eleven theorems stated in `Challenge.lean`. Each proof applies a backing theorem of the
-project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
+Proves the twenty-four theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
+the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
 `center_thm`, `offFour_thm` and `centerAll_thm` (`Center699.lean`), `split_thm` (`Witnesses.lean`),
-and `goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
-(`Bridge.lean`), over the definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region`
-(`Witnesses.lean`), `Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`). The
+`goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
+(`Bridge.lean`), `shape_dvd_thm`, `coprime_dvd_choose_thm`, `large_divisor_family_thm`,
+`strict_large_divisor_thm`, `prime_power_family_thm`, `lucas_witness_thm`, `radical_family_thm` and
+`squarefree_family_thm` (`Uniform.lean`), and `three_power_row_thm`, `prime_power_row_thm`,
+`odd_part_row_thm`, `off_sixteen_thm` and `covered_more_thm` (`I3Families.lean`), over the
+definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region` (`Witnesses.lean`),
+`Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`) and `CoveredMore`
+(`I3Families.lean`). The
 statements are the same as in `Challenge.lean`, and the definitions they mention are those of the
 files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in this
-file or in anything it imports, and the eleven theorems depend only on `propext`,
+file or in anything it imports, and the twenty-four theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -85,6 +92,78 @@ theorem exact_reduction : Original ↔ Large ∧ Remainder :=
 /-- Proved from `variant_reduction_thm` (`Bridge.lean`); the statement is that of `Challenge.lean`. -/
 theorem variant_reduction : Large ↔ HighRemainder :=
   variant_reduction_thm
+
+/-- Proved from `shape_dvd_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem shape_dvd (n i j : ℕ) (hij : i ≤ j) : n.choose i ∣ n.choose j * j.choose i :=
+  shape_dvd_thm n i j hij
+
+/-- Proved from `coprime_dvd_choose_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem coprime_dvd_choose {n i j u : ℕ} (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hc : Nat.Coprime u (Nat.gcd (n.choose i) (n.choose j))) : u ∣ j.choose i :=
+  coprime_dvd_choose_thm hij hu hc
+
+/-- Proved from `large_divisor_family_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem large_divisor_family (n i j u ℓ : ℕ) (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hpr : ∀ q, Nat.Prime q → q ∣ u → ℓ ≤ q) (hlt : (n / 2).choose i < u) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ ℓ ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  large_divisor_family_thm n i j u ℓ hij hu hpr hlt hj
+
+/-- Proved from `strict_large_divisor_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem strict_large_divisor (n i j u : ℕ) (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hpr : ∀ q, Nat.Prime q → q ∣ u → i < q) (hlt : (n / 2).choose i < u) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  strict_large_divisor_thm n i j u hij hu hpr hlt hj
+
+/-- Proved from `prime_power_family_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem prime_power_family (n i j k p c : ℕ) (hij : i < j) (hj : j ≤ n / 2)
+    (hk : k < i) (hpn : n - k = p ^ c) (hp : p.Prime) (hip : i < p) (hc : 0 < c) :
+    ∃ q : ℕ, q.Prime ∧ i < q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  prime_power_family_thm n i j k p c hij hj hk hpn hp hip hc
+
+/-- Proved from `lucas_witness_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem lucas_witness (n i j k p : ℕ) (hp : p.Prime) (hip : i < p) (hk : k < i)
+    (hn : n % p = k) (hj : k < j % p) : p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  lucas_witness_thm n i j k p hp hip hk hn hj
+
+/-- Proved from `radical_family_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem radical_family (n i j m : ℕ) (hi : 1 ≤ i) (hij : i < j)
+    (hm : Squarefree m) (hmn : m ∣ n) (hpr : ∀ q, Nat.Prime q → q ∣ m → i < q)
+    (hjm : j < m) : ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  radical_family_thm n i j m hi hij hm hmn hpr hjm
+
+/-- Proved from `squarefree_family_thm` (`Uniform.lean`); the statement is that of `Challenge.lean`. -/
+theorem squarefree_family (n i j : ℕ) (hi : 1 ≤ i) (hij : i < j) (hj : j ≤ n / 2)
+    (hsq : Squarefree n) (hpr : ∀ q, Nat.Prime q → q ∣ n → i < q) :
+    ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  squarefree_family_thm n i j hi hij hj hsq hpr
+
+/-- Proved from `three_power_row_thm` (`I3Families.lean`); the statement is that of `Challenge.lean`. -/
+theorem three_power_row (b j : ℕ) (hb : 0 < b) (hj : 4 ≤ j) (hj2 : j ≤ (3 ^ b + 1) / 2) :
+    3 ∣ Nat.gcd ((3 ^ b + 1).choose 3) ((3 ^ b + 1).choose j) :=
+  three_power_row_thm b j hb hj hj2
+
+/-- Proved from `prime_power_row_thm` (`I3Families.lean`); the statement is that of `Challenge.lean`. -/
+theorem prime_power_row (n j p c : ℕ) (hn : 10 ≤ n) (hp : p.Prime) (hc : 0 < c)
+    (hpm : n - 1 = p ^ c) (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  prime_power_row_thm n j p c hn hp hc hpm hj hj2
+
+/-- Proved from `odd_part_row_thm` (`I3Families.lean`); the statement is that of `Challenge.lean`. -/
+theorem odd_part_row (n j k u : ℕ) (hu : u * 2 ^ k = n.choose 3) (hodd : Odd u)
+    (hlt : (n / 2).choose 3 < u) (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  odd_part_row_thm n j k u hu hodd hlt hj hj2
+
+/-- Proved from `off_sixteen_thm` (`I3Families.lean`); the statement is that of `Challenge.lean`. -/
+theorem off_sixteen (n j : ℕ) (hn : 8 ≤ n) (h4 : 4 ∣ n) (h16 : ¬ 16 ∣ n)
+    (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  off_sixteen_thm n j hn h4 h16 hj hj2
+
+/-- Proved from `covered_more_thm` (`I3Families.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_more (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2)
+    (hc : CoveredMore n j) : Common n 3 j :=
+  covered_more_thm n j hj hn hc
 
 end Farm699
 

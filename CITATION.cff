@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
+title: "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
 type: software
-version: "0.2.0"
-date-released: "2026-12-21"
+version: "0.3.0"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"
 authors:
@@ -17,7 +17,11 @@ abstract: >-
   (n >= 1,000,002), the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) (t >= 7)
   together with its congruence branches t = 3x + 1 and t = 3x + 3, and exact logical reductions
   Original ↔ Large ∧ Remainder and Large ↔ HighRemainder matching
-  google-deepmind/formal-conjectures commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35.
+  google-deepmind/formal-conjectures commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Version 0.3.0 adds
+  thirteen theorems: uniform prime-divisor families for every index (large-divisor, strict
+  large-divisor, prime-power, Lucas-witness, radical and squarefree families) and, at index i = 3,
+  the three-power rows n = 3^b + 1, prime-power rows n - 1 = p^c, the odd-part criterion and the
+  off-sixteen rows (4 divides n, 16 does not divide n).
   The full Erdős-Szekeres conjecture erdos_699 remains open.
 keywords:
   - Erdős problems

@@ -1,8 +1,8 @@
-# Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699
+# Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699
 
-**Version 0.2.0** (Lean and Mathlib `v4.37.0`, Lean's module system; the eleven theorems are stated in `Challenge.lean` and declared in `Solution.lean` for registry comparison). The full Erdős–Szekeres conjecture of [Erdős Problem #699](https://www.erdosproblems.com/699) (`Erdos699.erdos_699`, asking whether every $1 \le i < j \le n/2$ admits a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$) and its strict strengthening (`Erdos699.erdos_szekeres_strengthening`) remain **open**. The large-$n$ regime $j^2 < n$ (`Erdos699.erdos_699.variants.of_sq_lt`) is already known classically (Erdős–Szekeres 1978) and formalized in Lean 4 (`Paulee314/erdos699-lean`, `PALOMAR-2026-10-27-000020`).
+**Version 0.3.0** (Lean and Mathlib `v4.37.0`, Lean's module system; the eleven theorems of version 0.2.0 and thirteen new theorems are stated in `Challenge.lean` and declared in `Solution.lean` for registry comparison). The full Erdős–Szekeres conjecture of [Erdős Problem #699](https://www.erdosproblems.com/699) (`Erdos699.erdos_699`, asking whether every $1 \le i < j \le n/2$ admits a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$) and its strict strengthening (`Erdos699.erdos_szekeres_strengthening`) remain **open**. The large-$n$ regime $j^2 < n$ (`Erdos699.erdos_699.variants.of_sq_lt`) is already known classically (Erdős–Szekeres 1978) and formalized in Lean 4 (`Paulee314/erdos699-lean`, `PALOMAR-2026-10-27-000020`).
 
-This repository proves and formalizes in Lean 4 (6 kernel-replayed modules, 7 original theorems + 4 upstream bridge results, standard axioms only, zero `sorry`/`admit`/`native_decide` outside the eleven statement holes of `Challenge.lean`; the eleven public names are declared in `Solution.lean` over their `*_thm` backing theorems) explicit covered families at index $i = 3$ together with exact logical reductions wired byte-for-byte against [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean):
+This repository proves and formalizes in Lean 4 (8 kernel-replayed modules, 24 compared theorems — 7 original index-3 theorems and 4 upstream bridge results from version 0.2.0, and 13 theorems added in version 0.3.0 —, standard axioms only, zero `sorry`/`admit`/`native_decide` outside the 24 statement holes of `Challenge.lean`; the 24 public names are declared in `Solution.lean` over their `*_thm` backing theorems) uniform prime-divisor families for every index and new rows at index $i = 3$ (see **Version 0.3.0** below), as well as the following explicit covered families at index $i = 3$ together with exact logical reductions wired byte-for-byte against [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean):
 
 1. **Central band at $i = 3$ (`Farm699.center`, `Farm699.centerAll`):** for every $n \ge 1{,}000{,}002$ and $3 < j \le \lfloor n/2 \rfloor$ satisfying $10000\,(n - 2j)^6 \le n^5$ (width $\asymp n^{5/6}$ around the center $n/2$), there exists a prime $p \ge 3$ dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 2. **Rational cubic family at $i = 3$ (`Farm699.familyAll`, `Farm699.family`, `Farm699.familyThree`):** for every $t \ge 7$, $3 < j \le \lfloor n/2 \rfloor$ with $8n + 9t = t^3 + 16$ and $24j = t(t-1)(t+5)$, there exists a prime $p \ge 3$ dividing $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$ (with $t \equiv 2 \pmod 3$ empty by modular arithmetic, $t = 3x + 3$ resolved directly by $p = 3$, and $t = 3x + 1$ resolved by showing $n \equiv 1 \pmod 9$ cannot be a power of $2$).
@@ -10,6 +10,41 @@ This repository proves and formalizes in Lean 4 (6 kernel-replayed modules, 7 or
 4. **Exact upstream reductions (`Farm699.exact_reduction`, `Farm699.variant_reduction`, `Farm699.covered_case`, `Farm699.goal_bridge`, `Farm699.split`):** proves `Original ↔ Large ∧ Remainder` and `Large ↔ HighRemainder`, isolating the remaining $n \le j^2$ and uncovered $(n, i, j)$ cases directly against the verbatim upstream propositions `Original` (`Erdos699.erdos_699`) and `Large` (`Erdos699.erdos_699.variants.of_sq_lt`).
 
 **Author:** Nicolas Fernando Martini ([@rolottr](https://github.com/rolottr))  
+
+## Version 0.3.0: uniform families for every index, and new rows at index 3
+
+Two new modules, `Uniform.lean` and `I3Families.lean`, add thirteen theorems (statements in `Challenge.lean`, proofs in `Solution.lean` from their `*_thm` backing theorems). Write `C(n,k)` for `n.choose k` and `g(n,i,j)` for `gcd (C(n,i), C(n,j))`. Every earlier theorem, and every earlier Lean file, is unchanged.
+
+**Uniform families, valid for every index `i` (`Uniform.lean`):**
+
+| Theorem | Statement |
+|---|---|
+| `Farm699.shape_dvd` | for `i ≤ j`, `C(n,i) ∣ C(n,j) * C(j,i)` (the identity behind the Erdős–Szekeres bound) |
+| `Farm699.coprime_dvd_choose` | a divisor of `C(n,i)` coprime to `g(n,i,j)` divides `C(j,i)` |
+| `Farm699.large_divisor_family` | if a divisor `u` of `C(n,i)`, all of whose primes are `≥ ℓ`, exceeds `C(n/2,i)`, then a prime `≥ ℓ` divides `g(n,i,j)` for every `i ≤ j ≤ n/2` |
+| `Farm699.strict_large_divisor` | the same with all primes of `u` above `i`: a prime `> i` divides `g(n,i,j)` |
+| `Farm699.prime_power_family` | if one of `n, n − 1, …, n − i + 1` is a prime power `p^c` with `p > i`, then a prime `> i` divides `g(n,i,j)` for every `i < j ≤ n/2` |
+| `Farm699.lucas_witness` | `p` prime, `n % p = k`, `k < i < p`, `k < j % p`: the prime `p` itself divides `g(n,i,j)` (Lucas' theorem) |
+| `Farm699.radical_family` | `m` squarefree, `m ∣ n`, all primes of `m` above `i`, `i < j < m`: a prime `> i` divides `g(n,i,j)`; proper divisors `m < n` of non-squarefree `n` are covered (for example `n = 12`, `m = 6`, `i = 1`, `2 ≤ j ≤ 5`) |
+| `Farm699.squarefree_family` | the instance `m = n` of `radical_family`: `n` squarefree with no prime factor `≤ i`, a prime `> i` divides `g(n,i,j)` |
+
+The five strict family theorems (`strict_large_divisor`, `prime_power_family`, `lucas_witness`, `radical_family`, `squarefree_family`) give the prime `> i` of the strict strengthening `Erdos699.erdos_szekeres_strengthening` on their rows. They are sufficient conditions on `n` (and, for `large_divisor_family` and `strict_large_divisor`, on a divisor of `C(n,i)`); none closes the conjecture.
+
+**New rows at index 3 (`I3Families.lean`):**
+
+| Theorem | Statement |
+|---|---|
+| `Farm699.three_power_row` | `n = 3^b + 1` with `b ≥ 1`: `3` divides `g(n,3,j)` for every `4 ≤ j ≤ n/2` |
+| `Farm699.prime_power_row` | `n − 1 = p^c` with `p` prime, `c ≥ 1`, `n ≥ 10`: a prime `≥ 3` divides `g(n,3,j)` for every `4 ≤ j ≤ n/2` |
+| `Farm699.odd_part_row` | if `u` is odd, `u * 2^k = C(n,3)` and `C(n/2,3) < u`, then a prime `≥ 3` divides `g(n,3,j)` |
+| `Farm699.off_sixteen` | `n ≥ 8`, `4 ∣ n`, `16 ∤ n`: a prime `≥ 3` divides `g(n,3,j)` |
+| `Farm699.covered_more` | the covered cases of `Bridge.lean` together with the off-sixteen and prime-power rows: `Common n 3 j` |
+
+Proof idea. `coprime_dvd_choose` follows from `shape_dvd` and coprimality; `large_divisor_family` from `u ∣ C(j,i) ≤ C(n/2,i) < u`; `prime_power_family` from `p^c ∣ C(n,i)`, then `p^c ∣ C(j,i)`, then `p^c ∣ j − t` for some `t < i` (a prime power dividing a product of `i ≤ p` consecutive integers divides one factor), which contradicts `0 < j − t ≤ n/2 < p^c`; `radical_family` (and its instance `squarefree_family`) from `j * C(n,j) = n * C(n−1,j−1)`: a prime of `m` that does not divide `j` divides both coefficients, and if every prime of the squarefree `m` divides `j` then `m ∣ j`, contradicting `j < m`. For `three_power_row`, `v₃(C(3^b+1,3)) = b − 1`, so `3^b ∣ j(j−1)(j−2)` if `3` did not divide the gcd, forcing `j ≤ 2` or `j ≥ 3^b > n/2`. For `off_sixteen`, `C(2m,3) = 8 C(m,3) + 2m(m−1)` and `16 ∤ n` implies `16 ∤ C(n,3)`, so the odd part of `C(n,3)` exceeds `C(n/2,3)` and `odd_part_row` applies; `prime_power_row` combines `prime_power_family` (`p ≥ 5`), `three_power_row` (`p = 3`) and, for `p = 2`, `offFour` (`n ≥ 30`) with the single remaining row `n = 17` decided.
+
+Positioning. `off_sixteen` is implied by the published Lean theorems of Jongsma (`32 ∤ n` for `2j + 2 ≤ n` plus the boundary theorem, see **Prior work**); it is included only as an instance of `odd_part_row`. The case `i = 3` is **not** closed: rows in which a large power of two divides `n` and `n − 1` is not a prime power remain open, as does the full conjecture. No earlier public Lean 4 formalization of the uniform families (`large_divisor_family`, `prime_power_family`, `lucas_witness`, `radical_family`, `squarefree_family`), of `three_power_row`, `prime_power_row` or `odd_part_row` was found on 24 December 2026 in the sources checked (erdosproblems.com, erdosproblems.ai, erdosproblemaday.com, google-deepmind/formal-conjectures issues and pull requests, BoltonBailey/formal-conjectures-ai-review, the Palomar Registry, GitHub, Zenodo, arXiv and OEIS); this was not a full literature search. Alongside the Lean proofs, the statements were checked by an exact small-case script (`n ≤ 240`, `i ≤ 16` with uncapped `j ≤ n/2` sweeps and proper-divisor `radical_family` witnesses, Kummer carry valuations cross-checked against Legendre's formula, and 24 planted mathematical and verification-log failure controls rejected by its self-test); the Lean kernel checks are the proof.
+
+Verification of version 0.3.0: `./verify.sh` (now expecting `24` statement holes in `Challenge.lean`, building the eight local modules, kernel-replaying them and auditing the 24 public and 24 backing theorems), `lake comparator --config comparator.json` ("Your solution is okay!" on the 24 named theorems), and a second-kernel dry run (Lean export with the compared-theorem list; `con-ron --verified` accepts the `Solution` export, `nanoda_bin` exits 0).
 **Upstream propositions:** `Original` (`Erdos699.erdos_699`) and `Large` (`Erdos699.erdos_699.variants.of_sq_lt`) extracted verbatim from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean) at commit `ecc6eb8fff91580c0a16ad135adae1d1323b2c35` (identical file blob to commit `052e41081fc7cd924311c33dbde51b56b2d6dd40`, SHA-256 `3e3907f66fd0b70a94e6ae91858700b72703e9f28fb7e6faa135a6a177219e6d`)  
 **Prior work note (checked 20 December 2026; the $i = 3$ results of Jongsma, Lee and Shaik were compared statement by statement on 21 December 2026):** Erdős–Szekeres (1978) posed Problem #699 and proved the $j^2 < n$ region (`erdos_699.variants.of_sq_lt`, formalized in Lean 4 in `Paulee314/erdos699-lean` / `PALOMAR-2026-10-27-000020`). Several 2026 public works address other partial regimes of #699, including $i = 3$ divisibility restrictions ($4 \nmid n$ in `Beltran12138/erdos-699-i3` and `manebimus/erdos-699-i3`; $32 \nmid n$ for $2j + 2 \le n$ and near-central bands for $i \ge 24$ in `dionyziuz/erdos699-palomar` / `PALOMAR-2026-12-14-000063`), power-of-two factor bounds (`arshad3e/erdos-699-index-3`), and computational sweeps (see **Prior work** below). No earlier public Lean 4 formalization settling this $i = 3$ central band ($10000\,(n - 2j)^6 \le n^5$), the rational cubic family (`familyAll` / `family` / `familyThree`), and the exact upstream bridge reductions (`exact_reduction`, `variant_reduction`) was found on 20 December 2026 in the sources checked. Of the $i = 3$ theorems proved here, `offFour` ($4 \nmid n$) is implied by the published Lean theorems of Jongsma (14 December 2026); `centerAll` and the cubic family are not covered in full by the statements of Jongsma, Lee and Shaik that we read (table under **Prior work**).
 
@@ -44,9 +79,11 @@ theorem erdos_699.variants.of_sq_lt :
 
 ## What is Lean 4 kernel-verified
 
-All 6 local modules (`Pinned`, `Witnesses`, `Family699`, `Center699`, `Bridge`, `Solution`) compile cleanly under Lean `v4.37.0` / Mathlib `v4.37.0`, pass `leanchecker` kernel replay, and pass out-of-band axiom auditing with zero `sorry`, zero `admit`, zero `native_decide` in `Solution.lean` and everything it imports (the eleven `sorry` of `Challenge.lean` are the deliberate statement holes), and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All 8 local modules (`Pinned`, `Witnesses`, `Family699`, `Center699`, `Bridge`, `Uniform`, `I3Families`, `Solution`) compile cleanly under Lean `v4.37.0` / Mathlib `v4.37.0`, pass `leanchecker` kernel replay, and pass out-of-band axiom auditing with zero `sorry`, zero `admit`, zero `native_decide` in `Solution.lean` and everything it imports (the 24 `sorry` of `Challenge.lean` are the deliberate statement holes), and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### Summary of proved theorems
+
+The eleven theorems of version 0.2.0 follow; the thirteen theorems of version 0.3.0 are summarised in the two tables of the section **Version 0.3.0** above.
 
 | Theorem | Module | Statement summary |
 |---|---|---|
@@ -124,19 +161,26 @@ Requires [elan](https://github.com/leanprover/elan) (toolchain pinned in `lean-t
 
 `verify.sh` fetches the prebuilt Mathlib cache when `.lake/packages/mathlib/.lake/build` is not already present, exports `LEAN_NUM_THREADS=1`, and runs:
 
-1. `python3 -I -B scripts/check_statements.py` — a Python check that `Challenge.lean` copies the two pinned propositions and the six project definitions word for word from `Pinned.lean`, `Witnesses.lean` and `Bridge.lean`, and that the eleven statements are identical in `Challenge.lean`, `Solution.lean` and the backing `*_thm` theorems of the project files (with four negative controls).
-2. `lake env lean Challenge.lean` — must elaborate with exactly eleven `declaration uses 'sorry'` warnings and no other diagnostic.
-3. `lake build Pinned Witnesses Family699 Center699 Bridge` and `lake build Solution`.
+1. `python3 -I -B scripts/check_statements.py` — a Python check that `Challenge.lean` copies the two pinned propositions and the seven project definitions (nine definitions in total) word for word from `Pinned.lean`, `Witnesses.lean`, `Bridge.lean` and `I3Families.lean`, and that the 24 statements are identical in `Challenge.lean`, `Solution.lean` and the backing `*_thm` theorems of the project files (with four negative controls).
+2. `lake env lean Challenge.lean` — must elaborate with exactly 24 `declaration uses 'sorry'` warnings and no other diagnostic.
+3. `lake build Pinned Witnesses Family699 Center699 Bridge Uniform I3Families` and `lake build Solution`.
 4. `python3 scripts/lean_gate.py`, which performs:
-   1. Heuristic source scan across all 5 local `.lean` files (`Pinned.lean`, `Witnesses.lean`, `Family699.lean`, `Center699.lean`, `Bridge.lean`), `Solution.lean` and `lakefile.toml` (checking for `sorry`, `admit`, `native_decide`, `axiom`, metaprogramming, and disallowed compiler options).
-   2. `lake build Pinned Witnesses Family699 Center699 Bridge Solution`.
+   1. Heuristic source scan across all 8 local `.lean` files (`Pinned.lean`, `Witnesses.lean`, `Family699.lean`, `Center699.lean`, `Bridge.lean`, `Uniform.lean`, `I3Families.lean`, `Solution.lean`) and `lakefile.toml` (checking for `sorry`, `admit`, `native_decide`, `axiom`, metaprogramming, and disallowed compiler options).
+   2. `lake build Pinned Witnesses Family699 Center699 Bridge Uniform I3Families Solution`.
    3. `lake-manifest.json` pinned-revision verification.
-   4. Kernel replay of all 6 local modules via `leanchecker`.
-   5. Out-of-band axiom audit via `scripts/lean/GateAudit.lean` (loading built `.olean` files as data) on all 22 audited declarations (the eleven public theorems `Farm699.family`, `Farm699.familyThree`, `Farm699.familyAll`, `Farm699.center`, `Farm699.offFour`, `Farm699.centerAll`, `Farm699.split`, `Farm699.goal_bridge`, `Farm699.covered_case`, `Farm699.exact_reduction`, `Farm699.variant_reduction` and their backing `*_thm` theorems), confirming only `propext`, `Classical.choice`, and `Quot.sound`.
+   4. Kernel replay of all 8 local modules via `leanchecker`.
+   5. Out-of-band axiom audit via `scripts/lean/GateAudit.lean` (loading built `.olean` files as data) on all 48 audited declarations (the 24 public theorems named in `comparator.json` and their 24 backing `*_thm` theorems), confirming only `propext`, `Classical.choice`, and `Quot.sound`.
 
 GitHub Actions CI (`.github/workflows/verify.yml`) runs `bash verify.sh` on every push, tag, and pull request. `verify.sh` and `scripts/lean_gate.py` live inside this repository; an independent verifier can run its own copy of the audit scripts against the Lean sources.
 
-For registry comparison, `comparator.json` names the eleven public theorems, `Challenge.lean` is the Mathlib-only statement module and `Solution.lean` the solution module (`lake comparator --config comparator.json`); `.github/workflows/palomar-preflight.yml` runs Palomar's mechanical preflight on every push to `main`.
+For registry comparison, `comparator.json` names the 24 public theorems, `Challenge.lean` is the Mathlib-only statement module and `Solution.lean` the solution module (`lake comparator --config comparator.json`); `.github/workflows/palomar-preflight.yml` runs Palomar's mechanical preflight on every push to `main`.
+
+## Changes in 0.3.0
+
+- Added `Uniform.lean` (eight uniform families for every index) and `I3Families.lean` (three-power rows, prime-power rows, odd-part rows, off-sixteen rows and `covered_more` at index 3), with thirteen new statements in `Challenge.lean` and `Solution.lean`, the definition `CoveredMore` copied into `Challenge.lean`, and the thirteen names added to `comparator.json` and `scripts/check_statements.py`.
+- `verify.sh` expects `24` statement holes, builds the two new modules and audits the 24 public and 24 backing theorems; `lakefile.toml` lists the two new libraries and carries version `0.3.0`.
+- No earlier Lean file or theorem was changed: `Pinned.lean`, `Witnesses.lean`, `Family699.lean`, `Center699.lean` and `Bridge.lean` are byte-identical to version 0.2.0, and the eleven earlier statements in `Challenge.lean` and `Solution.lean` are unchanged.
+- Before publication, an independent proof-blind statement check found that the first statement of `radical_family` combined `m ∣ n` with `m > n/2`, which forces `m = n` and made it a duplicate of `squarefree_family`. It now assumes `j < m` instead, covers proper squarefree divisors (for example `n = 12`, `m = 6`, `i = 1`, `2 ≤ j ≤ 5`), and `squarefree_family` is its instance `m = n`; all mechanical checks were re-run on the corrected statement. The same check asked for the upstream commit named in `Challenge.lean` to match `Pinned.lean`, for the hypothesis of `lucas_witness` to be quoted as `n % p = k`, and for the headers of `Challenge.lean` and `Solution.lean` to name `I3Families.lean`; all three were made. Independent cross-family v2 rechecks then passed both the proof-blind statement check (`MATCH / NON-VACUOUS (24/24)`) and the blind adversarial review (`NO OBJECTION FOUND`).
 
 ## Changes in 0.2.0
 
@@ -150,6 +194,8 @@ For registry comparison, `comparator.json` names the eleven public theorems, `Ch
 
 - **Proof discovery and Lean 4 formalization:** Codex (`gpt-6.3-astra`).
 - **Port to Lean/Mathlib v4.37.0 and the module system, `Challenge.lean`/`Solution.lean`, registry metadata and preflight workflow:** GLM 5.4 (version 0.2.0); checked by the same mechanical gate, the textual identity check in `verify.sh` and `lake comparator`, with no separate agent statement check of these additions.
+- **Uniform families and new index-3 rows (`Uniform.lean`, `I3Families.lean`, version 0.3.0):** GLM 5.4; checked by the same mechanical gate, the textual identity check in `verify.sh`, `lake comparator`, second-kernel dry runs (`con-ron`, `nanoda_bin`) and an exact small-case verifier with 24 planted failure controls.
+- **Independent cross-family v0.3.0 statement check and blind adversarial review (24 December 2026):** Gemini sessions independent of the GLM 5.4 author. Round 1 flagged the `m > n/2` degeneracy in the draft `Farm699.radical_family` statement and metadata provenance; after revising `radical_family` to `j < m` and switching `formalization.yaml` to pure source-based provenance, independent Gemini v2 rechecks passed both the proof-blind statement check (`MATCH / NON-VACUOUS (24/24)`) and the blind adversarial review (`NO OBJECTION FOUND`, including standalone verifier re-execution and exact `stdout_sha256` reproduction); scrubbed review summaries are archived under `docs/reviews/`.
 - **Independent blind mathematical review:** cross-family AI referee review (no objection found).
 - **Independent blind Lean statement audit:** cross-family AI statement check against upstream `FormalConjectures/ErdosProblems/699.lean` (pass, zero critical or major issues).
 - **Human review and publication:** Nicolas Fernando Martini reviewed the result, prior-work record, and release packaging and authorized publication.

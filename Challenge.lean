@@ -1,22 +1,26 @@
 module
 
+public import Mathlib.Algebra.IsPrimePow
+public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Squarefree
 
 /-!
-# Challenge: Erdős Problem #699 — covered families at index $i = 3$ and exact upstream reductions
+# Challenge: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
 [Erdős Problem #699](https://www.erdosproblems.com/699) asks whether for all $1 \le i < j \le n / 2$ there is a
 prime $p \ge i$ dividing both $\binom{n}{i}$ and $\binom{n}{j}$, equivalently dividing their greatest
 common divisor. In Lean the statement is `Farm699.Original`, the proposition of
-[`FormalConjectures/ErdosProblems/699.lean`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean)
-of google-deepmind/formal-conjectures (commit `ecc6eb8fff91580c0a16ad135adae1d1323b2c35`), copied word for word, and `Farm699.Large`
+[`FormalConjectures/ErdosProblems/699.lean`](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean)
+of google-deepmind/formal-conjectures (commit `052e41081fc7cd924311c33dbde51b56b2d6dd40`, the commit named in
+`Pinned.lean`; the file is identical at `ecc6eb8fff91580c0a16ad135adae1d1323b2c35`), copied word for word, and `Farm699.Large`
 is its variant with the extra hypothesis $j^2 < n$. The conjecture is open and is **not** claimed here.
 
-This file states eleven results of the repository; each is left as a `sorry` here and proved in
-`Solution.lean`. The definitions they mention are copied word for word from the project files
-(`Pinned.lean`, `Witnesses.lean` and `Bridge.lean`), so that this file depends on Mathlib only.
-Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
+This file states the eleven results of version 0.2.0 and the thirteen results of version 0.3.0;
+each is left as a `sorry` here and proved in `Solution.lean`. The definitions they mention are copied word for word from the project files
+(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean` and `I3Families.lean`), so that this file depends on
+Mathlib only. Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 
 | Declaration | Meaning |
 |---|---|
@@ -168,6 +172,114 @@ theorem exact_reduction : Original ↔ Large ∧ Remainder := by
 
 /-- The statement of `variant_reduction_thm` (`Bridge.lean`), copied word for word. -/
 theorem variant_reduction : Large ↔ HighRemainder := by
+  sorry
+
+/-! ## Version 0.3.0: uniform families for every index, and new rows at index 3
+
+The statements below are copied word for word from `Uniform.lean` and `I3Families.lean` (backing
+theorems `*_thm`). The first two are divisibility lemmas; the next six are sufficient conditions on
+`(n, i, j)` (and on a divisor `u` or `m`) for a prime `> i`, or a prime `≥ ℓ` in `large_divisor_family`,
+to divide `gcd (n.choose i) (n.choose j)`; the last five are rows `n` at index `3` on which a prime
+`≥ 3` (the prime `3` itself for `three_power_row`) divides `gcd (n.choose 3) (n.choose j)`. The full
+conjecture `Original` remains open.
+
+| Declaration | Meaning |
+|---|---|
+| `Farm699.shape_dvd` | for `i ≤ j`, `n.choose i` divides `n.choose j * j.choose i` |
+| `Farm699.coprime_dvd_choose` | a divisor of `n.choose i` coprime to `gcd (n.choose i) (n.choose j)` divides `j.choose i` |
+| `Farm699.large_divisor_family` | a divisor `u` of `n.choose i` with all primes `≥ ℓ` and `u > (n / 2).choose i`: a prime `≥ ℓ` divides the gcd |
+| `Farm699.strict_large_divisor` | the same with all primes of `u` above `i`: a prime `> i` divides the gcd |
+| `Farm699.prime_power_family` | if `n - k = p ^ c` with `p` prime, `i < p`, `k < i`, `c ≥ 1`: a prime `> i` divides the gcd |
+| `Farm699.lucas_witness` | `p` prime, `n % p = k`, `k < i < p`, `k < j % p`: the prime `p` itself divides the gcd |
+| `Farm699.radical_family` | `m` squarefree, `m ∣ n`, primes of `m` above `i`, `i < j < m`: a prime `> i` divides the gcd (proper divisors `m < n` included) |
+| `Farm699.squarefree_family` | the instance `m = n` of `radical_family`: `n` squarefree without prime factor `≤ i`, a prime `> i` divides the gcd |
+| `Farm699.three_power_row` | `n = 3 ^ b + 1` (`b ≥ 1`): `3` divides `gcd (n.choose 3) (n.choose j)` |
+| `Farm699.prime_power_row` | `n - 1 = p ^ c` (`p` prime, `c ≥ 1`, `n ≥ 10`): a prime `≥ 3` divides the gcd |
+| `Farm699.odd_part_row` | odd `u` with `u * 2 ^ k = n.choose 3` and `(n / 2).choose 3 < u`: a prime `≥ 3` divides the gcd |
+| `Farm699.off_sixteen` | `n ≥ 8`, `4 ∣ n`, `16 ∤ n`: a prime `≥ 3` divides the gcd |
+| `Farm699.covered_more` | for `3 < j ≤ n / 2` with `CoveredMore n j`: `Common n 3 j` |
+-/
+
+section I3Families
+
+/-- Copied word for word from `I3Families.lean`. -/
+def CoveredMore (n j : ℕ) : Prop :=
+  Covered n j ∨ (8 ≤ n ∧ 4 ∣ n ∧ ¬ 16 ∣ n) ∨ (10 ≤ n ∧ IsPrimePow (n - 1))
+
+end I3Families
+
+/-! ## The version 0.3.0 statements, copied word for word from the project files -/
+
+/-- The statement of `shape_dvd_thm` (`Uniform.lean`), copied word for word. -/
+theorem shape_dvd (n i j : ℕ) (hij : i ≤ j) : n.choose i ∣ n.choose j * j.choose i := by
+  sorry
+
+/-- The statement of `coprime_dvd_choose_thm` (`Uniform.lean`), copied word for word. -/
+theorem coprime_dvd_choose {n i j u : ℕ} (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hc : Nat.Coprime u (Nat.gcd (n.choose i) (n.choose j))) : u ∣ j.choose i := by
+  sorry
+
+/-- The statement of `large_divisor_family_thm` (`Uniform.lean`), copied word for word. -/
+theorem large_divisor_family (n i j u ℓ : ℕ) (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hpr : ∀ q, Nat.Prime q → q ∣ u → ℓ ≤ q) (hlt : (n / 2).choose i < u) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ ℓ ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `strict_large_divisor_thm` (`Uniform.lean`), copied word for word. -/
+theorem strict_large_divisor (n i j u : ℕ) (hij : i ≤ j) (hu : u ∣ n.choose i)
+    (hpr : ∀ q, Nat.Prime q → q ∣ u → i < q) (hlt : (n / 2).choose i < u) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `prime_power_family_thm` (`Uniform.lean`), copied word for word. -/
+theorem prime_power_family (n i j k p c : ℕ) (hij : i < j) (hj : j ≤ n / 2)
+    (hk : k < i) (hpn : n - k = p ^ c) (hp : p.Prime) (hip : i < p) (hc : 0 < c) :
+    ∃ q : ℕ, q.Prime ∧ i < q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `lucas_witness_thm` (`Uniform.lean`), copied word for word. -/
+theorem lucas_witness (n i j k p : ℕ) (hp : p.Prime) (hip : i < p) (hk : k < i)
+    (hn : n % p = k) (hj : k < j % p) : p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `radical_family_thm` (`Uniform.lean`), copied word for word. -/
+theorem radical_family (n i j m : ℕ) (hi : 1 ≤ i) (hij : i < j)
+    (hm : Squarefree m) (hmn : m ∣ n) (hpr : ∀ q, Nat.Prime q → q ∣ m → i < q)
+    (hjm : j < m) : ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `squarefree_family_thm` (`Uniform.lean`), copied word for word. -/
+theorem squarefree_family (n i j : ℕ) (hi : 1 ≤ i) (hij : i < j) (hj : j ≤ n / 2)
+    (hsq : Squarefree n) (hpr : ∀ q, Nat.Prime q → q ∣ n → i < q) :
+    ∃ p : ℕ, Nat.Prime p ∧ i < p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `three_power_row_thm` (`I3Families.lean`), copied word for word. -/
+theorem three_power_row (b j : ℕ) (hb : 0 < b) (hj : 4 ≤ j) (hj2 : j ≤ (3 ^ b + 1) / 2) :
+    3 ∣ Nat.gcd ((3 ^ b + 1).choose 3) ((3 ^ b + 1).choose j) := by
+  sorry
+
+/-- The statement of `prime_power_row_thm` (`I3Families.lean`), copied word for word. -/
+theorem prime_power_row (n j p c : ℕ) (hn : 10 ≤ n) (hp : p.Prime) (hc : 0 < c)
+    (hpm : n - 1 = p ^ c) (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `odd_part_row_thm` (`I3Families.lean`), copied word for word. -/
+theorem odd_part_row (n j k u : ℕ) (hu : u * 2 ^ k = n.choose 3) (hodd : Odd u)
+    (hlt : (n / 2).choose 3 < u) (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `off_sixteen_thm` (`I3Families.lean`), copied word for word. -/
+theorem off_sixteen (n j : ℕ) (hn : 8 ≤ n) (h4 : 4 ∣ n) (h16 : ¬ 16 ∣ n)
+    (hj : 4 ≤ j) (hj2 : j ≤ n / 2) :
+    ∃ p : ℕ, Nat.Prime p ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `covered_more_thm` (`I3Families.lean`), copied word for word. -/
+theorem covered_more (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2)
+    (hc : CoveredMore n j) : Common n 3 j := by
   sorry
 
 end Farm699

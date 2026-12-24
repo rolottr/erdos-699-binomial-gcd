@@ -18,24 +18,24 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== elaborating Challenge.lean (exactly eleven deliberate sorry warnings, nothing else)"
+echo "== elaborating Challenge.lean (exactly 24 deliberate sorry warnings, nothing else)"
 rc=0
 lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 cat "$tmp/challenge.log"
 [ "$rc" -eq 0 ] || { echo "FAIL: Challenge.lean did not elaborate (exit $rc)"; exit 1; }
 n_sorry="$(grep -cE "declaration uses .sorry." "$tmp/challenge.log" || true)"
-[ "$n_sorry" -eq 11 ] || { echo "FAIL: expected 11 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
+[ "$n_sorry" -eq 24 ] || { echo "FAIL: expected 24 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
 if grep -E "error|warning" "$tmp/challenge.log" | grep -Ev "declaration uses .sorry." | grep -q .; then
   echo "FAIL: unexpected diagnostics in Challenge.lean"
   exit 1
 fi
-echo "PASS: Challenge.lean elaborates with exactly the eleven statement holes"
+echo "PASS: Challenge.lean elaborates with exactly the 24 statement holes"
 
 echo "== building the proof modules and Solution (single-threaded)"
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Pinned Witnesses Family699 Center699 Bridge
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Pinned Witnesses Family699 Center699 Bridge Uniform I3Families
 LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Solution
 
-echo "== running Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit of the eleven public and eleven backing theorems)"
+echo "== running Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit of the 24 public and 24 backing theorems)"
 python3 -B scripts/lean_gate.py \
   --root "$PWD" \
   --module Pinned \
@@ -43,6 +43,8 @@ python3 -B scripts/lean_gate.py \
   --module Family699 \
   --module Center699 \
   --module Bridge \
+  --module Uniform \
+  --module I3Families \
   --module Solution \
   --theorem Farm699.family \
   --theorem Farm699.familyThree \
@@ -55,6 +57,19 @@ python3 -B scripts/lean_gate.py \
   --theorem Farm699.covered_case \
   --theorem Farm699.exact_reduction \
   --theorem Farm699.variant_reduction \
+  --theorem Farm699.shape_dvd \
+  --theorem Farm699.coprime_dvd_choose \
+  --theorem Farm699.large_divisor_family \
+  --theorem Farm699.strict_large_divisor \
+  --theorem Farm699.prime_power_family \
+  --theorem Farm699.lucas_witness \
+  --theorem Farm699.radical_family \
+  --theorem Farm699.squarefree_family \
+  --theorem Farm699.three_power_row \
+  --theorem Farm699.prime_power_row \
+  --theorem Farm699.odd_part_row \
+  --theorem Farm699.off_sixteen \
+  --theorem Farm699.covered_more \
   --theorem Farm699.family_thm \
   --theorem Farm699.familyThree_thm \
   --theorem Farm699.familyAll_thm \
@@ -65,6 +80,19 @@ python3 -B scripts/lean_gate.py \
   --theorem Farm699.goal_bridge_thm \
   --theorem Farm699.covered_case_thm \
   --theorem Farm699.exact_reduction_thm \
-  --theorem Farm699.variant_reduction_thm
+  --theorem Farm699.variant_reduction_thm \
+  --theorem Farm699.shape_dvd_thm \
+  --theorem Farm699.coprime_dvd_choose_thm \
+  --theorem Farm699.large_divisor_family_thm \
+  --theorem Farm699.strict_large_divisor_thm \
+  --theorem Farm699.prime_power_family_thm \
+  --theorem Farm699.lucas_witness_thm \
+  --theorem Farm699.radical_family_thm \
+  --theorem Farm699.squarefree_family_thm \
+  --theorem Farm699.three_power_row_thm \
+  --theorem Farm699.prime_power_row_thm \
+  --theorem Farm699.odd_part_row_thm \
+  --theorem Farm699.off_sixteen_thm \
+  --theorem Farm699.covered_more_thm
 
 echo "RESULT: PASS"

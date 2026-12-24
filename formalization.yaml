@@ -2,14 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
+  name: "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
   description: >-
     Erdős Problem #699 asks whether for all 1 ≤ i < j ≤ n/2 there is a prime p ≥ i dividing both
     binomial coefficients (n choose i) and (n choose j); in Lean the statement is Farm699.Original,
     the proposition erdos_699 of google-deepmind/formal-conjectures at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken word for word. The conjecture is open and is
-    not claimed. This entry proves in Lean 4 eleven partial results at index i = 3 and states them
-    for comparison: every row n ≥ 30 with 4 not dividing n (Farm699.offFour); the central band
+    not claimed. This entry proves in Lean 4 twenty-four partial results and states them for
+    comparison. Eleven date from versions 0.1.0 and 0.2.0 and concern index i = 3: every row
+    n ≥ 30 with 4 not dividing n (Farm699.offFour); the central band
     10000 (n - 2j)^6 ≤ n^5 for every n ≥ 1000002 (Farm699.centerAll, and Farm699.center under
     4 | n); the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) for t ≥ 7
     (Farm699.familyAll, with the branches Farm699.family at t = 3x + 1 and Farm699.familyThree at
@@ -17,7 +18,18 @@ project:
     Remainder) and Farm699.variant_reduction (Large iff HighRemainder), in which Covered collects
     the covered pairs (n, j), Farm699.covered_case closes them at index 3, Farm699.goal_bridge is
     the equivalence between a prime p ≥ i dividing both coefficients and a prime p ≥ i dividing
-    their gcd, and Farm699.split combines the two regions n ≤ j^2 and j^2 < n.
+    their gcd, and Farm699.split combines the two regions n ≤ j^2 and j^2 < n. The thirteen
+    theorems of version 0.3.0 are, for every index i, the identity C(n,i) ∣ C(n,j) C(j,i)
+    (Farm699.shape_dvd), its coprime-divisor corollary (Farm699.coprime_dvd_choose), the
+    large-divisor family (Farm699.large_divisor_family, with a prime ≥ ℓ, and
+    Farm699.strict_large_divisor, with a prime > i), the prime-power family
+    (Farm699.prime_power_family), the Lucas witness (Farm699.lucas_witness) and the radical and
+    squarefree families (Farm699.radical_family, Farm699.squarefree_family), the last four giving
+    a prime > i; and at index 3, each with a prime ≥ 3, the three-power rows n = 3^b + 1
+    (Farm699.three_power_row), the prime-power rows n - 1 = p^c with n ≥ 10
+    (Farm699.prime_power_row), the odd-part criterion (Farm699.odd_part_row), the off-sixteen
+    rows 4 ∣ n, 16 ∤ n (Farm699.off_sixteen) and their combination with the earlier covered cases
+    (Farm699.covered_more).
   authors:
     - "Nicolas Fernando Martini"
   responsible_maintainers:
@@ -30,35 +42,71 @@ classification:
   msc2020: ["11B65", "11A05", "68V20"]
 
 sources:
-  - title: "Index-3 covered families and exact upstream reductions for Erdős Problem #699: the proof formalized in this repository"
-    type: "original-proof"
-    relationship: "other"
-    location: "README.md, Center699.lean, Family699.lean, Witnesses.lean, Bridge.lean, Challenge.lean, Solution.lean"
+  - title: "Sub-Power, Farey, Boundary, Linear-Ratio, and i = 3 Structural Regimes for Erdős Problem #699"
+    contributors:
+      - name: "E. Jongsma"
+        role: "author"
+    type: "other"
+    location: "https://github.com/dionyziuz/erdos699-palomar (registered as PALOMAR-2026-12-14-000063)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
     note: >-
-      The informal account is the README; the Lean proofs are in Center699.lean, Family699.lean,
-      Witnesses.lean and Bridge.lean, with the eleven compared theorems declared in Solution.lean
-      over their backing theorems. Off-four rows: if no odd prime divides the gcd, every odd
-      factor m of 3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract),
-      which for n = 2m with m odd forces 6j = cn with 1 ≤ c ≤ 3 and an integer x with
+      Lean 4 theorems published on 14 December 2026. Two theorems of this entry have statements that
+      follow from them: Farm699.offFour (n ≥ 30, 4 ∤ n, 3 < j ≤ n/2) and Farm699.off_sixteen
+      (n ≥ 8, 4 ∣ n, 16 ∤ n, 4 ≤ j ≤ n/2) are implied by erdos699_i3_not_dvd_32 (3 < j, 2j + 2 ≤ n,
+      32 ∤ n) together with the boundary theorem erdos699_boundary_complete (2j ≤ n ≤ 2j + 1). Both
+      are proved here by separate, self-contained Lean 4 proofs; that repository was not checked by us.
+  - title: "Uniform prime-divisor families for every index, index-3 covered families and exact upstream reductions for Erdős Problem #699: provenance of the results that are not an independent proof of a cited source"
+    authors:
+      - "Nicolas Fernando Martini"
+    type: "other"
+    location: "README.md; Uniform.lean; I3Families.lean; Center699.lean; Family699.lean; Witnesses.lean; Bridge.lean; Challenge.lean; Solution.lean"
+    relationship: "other"
+    note: >-
+      Not a prior publication: this entry records, as the registry's provenance rules require for a
+      source-based record, which results of the formalization are not an independent proof of a cited
+      source. These are the 22 compared theorems other than Farm699.offFour and Farm699.off_sixteen:
+      the index-3 covered families Farm699.family, Farm699.familyThree, Farm699.familyAll,
+      Farm699.center and Farm699.centerAll; the exact reductions Farm699.split, Farm699.goal_bridge,
+      Farm699.covered_case, Farm699.exact_reduction and Farm699.variant_reduction against the upstream
+      propositions; the uniform families for every index Farm699.shape_dvd (the classical binomial
+      identity, stated in Mathlib as Nat.choose_mul), Farm699.coprime_dvd_choose,
+      Farm699.large_divisor_family, Farm699.strict_large_divisor, Farm699.prime_power_family,
+      Farm699.lucas_witness (a direct corollary of the theorem of Lucas as formalized in Mathlib),
+      Farm699.radical_family and Farm699.squarefree_family; and the rows at index 3
+      Farm699.three_power_row, Farm699.prime_power_row, Farm699.odd_part_row and
+      Farm699.covered_more. The informal account is the README; the Lean proofs are in the files named
+      in the location field, with the 24 compared theorems declared in Solution.lean over their
+      backing theorems. Off-four rows: if no odd prime divides the gcd, every odd factor m of
+      3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract), which for
+      n = 2m with m odd forces 6j = cn with 1 ≤ c ≤ 3 and an integer x with
       (n - 1) x = 3c(6 - c), impossible for n ≥ 30, and for odd n forces (n - 2) x = 8.
       Central band: for 4 | n the same extraction at j and at n - j produces integers l, a, b
       and from them X, Y, Z, W with the identity S^2 W = (X - 9)^2 (X + 3) + 36 S (X - 9), where
       S = n - 2; W ≠ 0 and the band hypothesis gives 10 X^3 ≤ S^2 and 72 X ≤ S, a contradiction
       for n ≥ 1000002. Cubic family: n ≡ 1 (mod 9) at t = 3x + 1 is not a power of two, and an
       odd prime factor of n does not divide j; at t = 3x + 3 an explicit cofactor identity gives
-      3. The reductions are elementary. The argument is ours and is not taken from the sources
-      listed below. The results are partial results for one open problem: the conjecture
-      erdos_699 is not proved, and neither is its variant erdos_699.variants.of_sq_lt, which is
-      already known classically. The README records that no earlier public Lean 4 formalization
-      of this i = 3 central band, this cubic family or these exact reductions was found on
-      20 December 2026 in the sources it lists (erdosproblems.com, google-deepmind/formal-conjectures,
-      the Palomar Registry, GitHub, Zenodo and OEIS); two of those repositories record the
-      restriction 4 ∤ n at i = 3 with partial Lean lemmas, and this entry's proof of it is
-      separate and self-contained. A complete Lean 4 theorem for 32 ∤ n with 2j + 2 ≤ n, which
-      implies the restriction 4 ∤ n, was registered by E. Jongsma on 14 December 2026
-      (PALOMAR-2026-12-14-000063); the README compares the index-3 results of Jongsma, Lee and
-      Shaik with this entry. This was not a full literature search, so novelty beyond
-      these sources is not established, and none of the third-party repositories was checked by us.
+      3. Uniform families: a divisor of (n choose i) coprime to the gcd divides (j choose i), so a
+      large divisor bounds (n/2 choose i) from above; a prime power p^c = n - k with p > i divides
+      (n choose i), hence (j choose i), hence one of j, j - 1, ..., j - i + 1; Lucas' theorem gives
+      the prime p itself when the last base-p digit of j exceeds that of n; and a squarefree m
+      with primes above i either has a prime not dividing j, which divides both coefficients, or
+      divides j, which j < m forbids. Three-power and odd-part rows: v_3((3^b + 1) choose 3) = b - 1
+      forces 3^b | j(j - 1)(j - 2); (2m choose 3) = 8 (m choose 3) + 2m(m - 1) and 16 ∤ n give
+      16 ∤ (n choose 3), so the odd part of (n choose 3) exceeds (n/2 choose 3). The reductions are
+      elementary. The results are partial results for one open problem: the conjecture erdos_699
+      is not proved, and neither is its variant erdos_699.variants.of_sq_lt, which is already known
+      classically. The README records that no earlier public Lean 4 formalization of the uniform
+      families, of the three-power, prime-power and odd-part rows, of the i = 3 central band, the
+      cubic family or the exact reductions was found on 24 December 2026 in the sources it lists
+      (erdosproblems.com, erdosproblems.ai, erdosproblemaday.com, google-deepmind/formal-conjectures,
+      BoltonBailey/formal-conjectures-ai-review, the Palomar Registry, GitHub, Zenodo, arXiv and OEIS);
+      this was not a full literature search, and
+      none of the third-party repositories was checked by us. Before publication an independent
+      proof-blind statement check found that the first statement of Farm699.radical_family forced
+      m = n; its hypothesis was replaced by j < m, every mechanical check was re-run, and both
+      independent cross-family v2 rechecks passed (proof-blind statement check MATCH / NON-VACUOUS
+      24/24 and blind adversarial review NO OBJECTION FOUND).
   - title: "Erdős Problem #699"
     contributors:
       - name: "Paul Erdős"
@@ -98,8 +146,21 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       P. Erdős and G. Szekeres, Austral. Math. Soc. Gaz. 5 (1978), 97-99. Poses Problem #699 and
-      proves the gcd lower bound that gives the region j^2 < n; the results of this entry are not
-      from this paper.
+      its strict strengthening, and proves the gcd lower bound that gives the region j^2 < n
+      (Farm699.Large here, which this entry does not re-prove) using the classical binomial
+      identity restated as Farm699.shape_dvd; the results of this entry are not from this paper.
+  - title: "Théorie des fonctions numériques simplement périodiques"
+    contributors:
+      - name: "Édouard Lucas"
+        role: "author"
+    type: "paper"
+    location: "American Journal of Mathematics 1 (1878), 184-240"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      E. Lucas, Amer. J. Math. 1 (1878), 184-240: the congruence of binomial coefficients modulo
+      a prime known as Lucas' theorem. Farm699.lucas_witness is a direct corollary, used here
+      through Mathlib's formalization (Choose.choose_modEq_choose_mod_mul_choose_div_nat).
   - title: "Erdős Problem 699 in Lean: every counterexample has n ≤ j²"
     contributors:
       - name: "P. Lee"
@@ -131,25 +192,38 @@ related_formalizations:
     note: >-
       Lean 4 partial theorems for Erdős Problem #699 (PALOMAR-2026-12-14-000063), including i = 3
       theorems (32 ∤ n with 2j + 2 ≤ n, and the boundary 2j ≤ n ≤ 2j + 1) that imply this entry's
-      Farm699.offFour; the proof of offFour here is a separate one. Not imported and not checked by us.
+      Farm699.offFour and Farm699.off_sixteen; the proofs of both here are separate ones. Not
+      imported and not checked by us.
 
 status:
   scope: >-
-    Eleven compared theorems, stated in Challenge.lean and proved in Solution.lean from backing
-    theorems of the project files: Farm699.family (family_thm), Farm699.familyThree
-    (familyThree_thm), Farm699.familyAll (familyAll_thm), Farm699.center (center_thm),
-    Farm699.offFour (offFour_thm), Farm699.centerAll (centerAll_thm), Farm699.split (split_thm),
-    Farm699.goal_bridge (goal_bridge_thm), Farm699.covered_case (covered_case_thm),
+    Twenty-four compared theorems, stated in Challenge.lean and proved in Solution.lean from backing
+    theorems of the project files: the eleven of version 0.2.0, Farm699.family (family_thm),
+    Farm699.familyThree (familyThree_thm), Farm699.familyAll (familyAll_thm), Farm699.center
+    (center_thm), Farm699.offFour (offFour_thm), Farm699.centerAll (centerAll_thm), Farm699.split
+    (split_thm), Farm699.goal_bridge (goal_bridge_thm), Farm699.covered_case (covered_case_thm),
     Farm699.exact_reduction (exact_reduction_thm) and Farm699.variant_reduction
-    (variant_reduction_thm). Zero sorry in Solution.lean and in every file it imports, zero
-    native_decide, standard axioms only; the eleven sorry in Challenge.lean are the deliberate
-    statement holes. Thirteen further lemmas of the proof files are not part of the Comparator
-    configuration. The result is a partial result for one open problem: the i = 3 cases named
-    above and two exact reductions. The conjecture erdos_699 (Farm699.Original) is not proved;
+    (variant_reduction_thm); and the thirteen of version 0.3.0, Farm699.shape_dvd (shape_dvd_thm),
+    Farm699.coprime_dvd_choose (coprime_dvd_choose_thm), Farm699.large_divisor_family
+    (large_divisor_family_thm), Farm699.strict_large_divisor (strict_large_divisor_thm),
+    Farm699.prime_power_family (prime_power_family_thm), Farm699.lucas_witness
+    (lucas_witness_thm), Farm699.radical_family (radical_family_thm), Farm699.squarefree_family
+    (squarefree_family_thm), Farm699.three_power_row (three_power_row_thm),
+    Farm699.prime_power_row (prime_power_row_thm), Farm699.odd_part_row (odd_part_row_thm),
+    Farm699.off_sixteen (off_sixteen_thm) and Farm699.covered_more (covered_more_thm). Zero
+    sorry in Solution.lean and in every file it imports, zero native_decide, standard axioms
+    only; the 24 sorry in Challenge.lean are the deliberate statement holes. Further lemmas of
+    the proof files are not part of the Comparator configuration. The result is a partial result
+    for one open problem: uniform sufficient-condition families for every index, the i = 3 cases
+    named above and two exact reductions. The off-sixteen rows are implied by the published Lean
+    theorems of E. Jongsma (PALOMAR-2026-12-14-000063) and are included only as an instance of
+    the odd-part criterion. The conjecture erdos_699 (Farm699.Original) is not proved;
     what remains after the reductions is Farm699.Remainder, every triple with n ≤ j^2 outside the
     covered pairs at index 3, and Farm699.HighRemainder; the large-n variant
     erdos_699.variants.of_sq_lt (Farm699.Large) is not re-proved; the strict strengthening
-    erdos_szekeres_strengthening is not addressed; and no bound is claimed to be optimal.
+    erdos_szekeres_strengthening remains open and is not proved (though strict_large_divisor,
+    prime_power_family, lucas_witness, radical_family and squarefree_family give a prime p > i
+    on their respective rows); and no bound is claimed to be optimal.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -168,14 +242,18 @@ automation:
         (scripts/lean_gate.py and scripts/lean/GateAudit.lean); independent blind reviews by other
         agents are recorded below. A GLM 5.4 session (version 0.2.0) ported the project from Lean
         and Mathlib v4.34.1 to v4.37.0 and to the module system, added the Challenge/Solution pair,
-        comparator.json, the preflight workflow and this file. The kernel checks, not the agents,
-        are what the results rest on.
+        comparator.json, the preflight workflow and this file. A second GLM 5.4 session (version
+        0.3.0) added Uniform.lean and I3Families.lean with their Challenge/Solution statements,
+        checked by the same mechanical gate, lake comparator, second-kernel dry runs (con-ron,
+        nanoda_bin) and an exact small-case verifier with planted failures; after the independent
+        statement check it also replaced the hypothesis of Farm699.radical_family by j < m and
+        re-ran every check. The kernel checks, not the agents, are what the results rest on.
       prompting_notes: >-
         The proof was produced by an agent working from the problem statement under the author's
         supervision; the author decided on publication. The Lean proofs and the scripts were
         written by the agents.
   notes: >-
-    All proof obligations of Solution.lean and of the five files it imports are checked by Lean's
+    All proof obligations of Solution.lean and of the seven files it imports are checked by Lean's
     kernel. The match of the upstream propositions is a word-for-word text comparison of
     Pinned.lean and Challenge.lean against the pinned file (SHA-256 digest in NOTICE), not a Lean
     proof; the statement identity between Challenge.lean, Solution.lean and the backing theorems
@@ -183,34 +261,45 @@ automation:
 
 fidelity:
   divergences: >-
-    The entry proves partial results at index i = 3 and two exact reductions, not the conjecture
-    erdos_699, which stays open, and it does not re-prove erdos_699.variants.of_sq_lt, which is
+    The entry proves uniform sufficient-condition families for every index, partial results at
+    index i = 3 and two exact reductions, not the conjecture erdos_699, which stays open, and it
+    does not re-prove erdos_699.variants.of_sq_lt, which is
     known classically. The propositions erdos_699 and erdos_699.variants.of_sq_lt are reproduced
     word for word from FormalConjectures/ErdosProblems/699.lean at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35; the repository does not bridge them to the
     FormalConjectures environment in Lean, and the alignment with them is through the exact
     equivalences Farm699.exact_reduction and Farm699.variant_reduction and the split
     Farm699.split. The project definitions Goal, Region, Covered, Common, Remainder and
-    HighRemainder are restated in Challenge.lean rather than imported; the text is identical to
-    Witnesses.lean and Bridge.lean. The constants 30, 1000002 and 10000 are those the proofs give
-    and are not claimed to be sharp.
+    HighRemainder and CoveredMore are restated in Challenge.lean rather than imported; the text
+    is identical to Witnesses.lean, Bridge.lean and I3Families.lean. The constants 8, 10, 30,
+    1000002 and 10000 are those the proofs give and are not claimed to be sharp.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Independent cross-model blind mathematical review"
     - "Independent cross-model blind Lean statement audit"
+    - "Independent proof-blind statement check of the version 0.3.0 additions"
+    - "Independent blind adversarial review of the version 0.3.0 additions"
     - "Nicolas Fernando Martini"
   notes: >-
     Blind mathematical review (no objection found) and a blind Lean statement audit (pass, zero
     critical or major issues) are recorded for version 0.1.0. The mechanical checks are lake
     build, leanchecker kernel replay of every local module, the out-of-band axiom audit of the
-    audited declarations and of the eleven public theorems (scripts/lean_gate.py), the
-    Challenge/Solution statement identity (scripts/check_statements.py) and the Comparator on
-    the eleven named theorems. The author reviewed the result and authorized publication. The
-    version 0.2.0 port to Lean v4.37.0 and the Challenge/Solution pair were checked by the same
-    mechanical gate; no separate agent statement check was made of them. No human expert has
-    reviewed the Lean source.
+    audited declarations (the 24 public theorems and their 24 backing theorems,
+    scripts/lean_gate.py), the Challenge/Solution statement identity (scripts/check_statements.py)
+    and the Comparator on the 24 named theorems. The author reviewed the result and authorized
+    publication. The version 0.2.0 port to Lean v4.37.0 and the Challenge/Solution pair were
+    checked by the same mechanical gate; no separate agent statement check was made of them. The
+    version 0.3.0 additions (Uniform.lean, I3Families.lean) were checked by an independent
+    proof-blind statement check and by an independent blind adversarial review, both by Gemini
+    sessions independent of the GLM 5.4 author: round 1 found that the first statement of
+    Farm699.radical_family forced m = n, which was corrected before publication (hypothesis j < m)
+    along with pure source-based provenance in formalization.yaml and re-checked mechanically;
+    independent Gemini v2 rechecks then passed both the proof-blind statement check (MATCH /
+    NON-VACUOUS, 24/24) and the blind adversarial review (NO OBJECTION FOUND, reproducing all
+    Gate-0 verifier digests on the frozen release tree, with scrubbed copies archived under
+    docs/reviews/). No human expert has reviewed the Lean source.
 
 alignment:
   namespace: "Farm699"
@@ -270,6 +359,74 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Applies variant_reduction_thm (Bridge.lean)."
+    - source: "For i <= j, (n choose i) divides (n choose j) * (j choose i)"
+      lean: "Farm699.shape_dvd"
+      module: "Solution"
+      status: "proved"
+      note: "Applies shape_dvd_thm (Uniform.lean)."
+    - source: "If u divides (n choose i) and u is coprime to gcd (n choose i) (n choose j), then u divides (j choose i)"
+      lean: "Farm699.coprime_dvd_choose"
+      module: "Solution"
+      status: "proved"
+      note: "Applies coprime_dvd_choose_thm (Uniform.lean)."
+    - source: "If u divides (n choose i), every prime of u is at least l, and (n/2 choose i) < u, then a prime p >= l divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.large_divisor_family"
+      module: "Solution"
+      status: "proved"
+      note: "Applies large_divisor_family_thm (Uniform.lean)."
+    - source: "If u divides (n choose i), every prime of u exceeds i, and (n/2 choose i) < u, then a prime p > i divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.strict_large_divisor"
+      module: "Solution"
+      status: "proved"
+      note: "Applies strict_large_divisor_thm (Uniform.lean)."
+    - source: "If n - k = p^c with p prime, i < p, k < i and c >= 1, then a prime q > i divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.prime_power_family"
+      module: "Solution"
+      status: "proved"
+      note: "Applies prime_power_family_thm (Uniform.lean)."
+    - source: "If p is prime, n % p = k, k < i < p and k < j % p, then p divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.lucas_witness"
+      module: "Solution"
+      status: "proved"
+      note: "Applies lucas_witness_thm (Uniform.lean)."
+    - source: "If m is squarefree, m divides n, every prime of m exceeds i and i < j < m, then a prime p > i divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.radical_family"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Applies radical_family_thm (Uniform.lean). Proper squarefree divisors m < n of
+        non-squarefree n are covered; the first statement of this theorem (m > n/2) forced m = n
+        and was replaced before publication.
+    - source: "If n is squarefree and no prime <= i divides n, then a prime p > i divides gcd (n choose i) (n choose j)"
+      lean: "Farm699.squarefree_family"
+      module: "Solution"
+      status: "proved"
+      note: "Applies squarefree_family_thm (Uniform.lean)."
+    - source: "For n = 3^b + 1 with b >= 1 and 4 <= j <= n/2, 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.three_power_row"
+      module: "Solution"
+      status: "proved"
+      note: "Applies three_power_row_thm (I3Families.lean)."
+    - source: "For n >= 10 with n - 1 = p^c, p prime, c >= 1, and 4 <= j <= n/2, a prime q >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.prime_power_row"
+      module: "Solution"
+      status: "proved"
+      note: "Applies prime_power_row_thm (I3Families.lean)."
+    - source: "If u is odd, u * 2^k = (n choose 3) and (n/2 choose 3) < u, then a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.odd_part_row"
+      module: "Solution"
+      status: "proved"
+      note: "Applies odd_part_row_thm (I3Families.lean)."
+    - source: "For n >= 8 with 4 dividing n and 16 not dividing n, and 4 <= j <= n/2, a prime p >= 3 divides gcd (n choose 3) (n choose j)"
+      lean: "Farm699.off_sixteen"
+      module: "Solution"
+      status: "proved"
+      note: "Applies off_sixteen_thm (I3Families.lean); implied by the published theorems of E. Jongsma."
+    - source: "For 3 < j <= n/2 with CoveredMore n j: Common n 3 j"
+      lean: "Farm699.covered_more"
+      module: "Solution"
+      status: "proved"
+      note: "Applies covered_more_thm (I3Families.lean)."
     - source: "Backing theorem of Farm699.family"
       lean: "Farm699.family_thm"
       module: "Family699"
@@ -365,6 +522,74 @@ alignment:
     - source: "For m > 27 there is no integer x with 0 < mx <= 27"
       lean: "Farm699.tiny"
       module: "Center699"
+      status: "proved"
+    - source: "Backing theorem of Farm699.shape_dvd"
+      lean: "Farm699.shape_dvd_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.coprime_dvd_choose"
+      lean: "Farm699.coprime_dvd_choose_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.large_divisor_family"
+      lean: "Farm699.large_divisor_family_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.strict_large_divisor"
+      lean: "Farm699.strict_large_divisor_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.prime_power_family"
+      lean: "Farm699.prime_power_family_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.lucas_witness"
+      lean: "Farm699.lucas_witness_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.radical_family"
+      lean: "Farm699.radical_family_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.squarefree_family"
+      lean: "Farm699.squarefree_family_thm"
+      module: "Uniform"
+      status: "proved"
+    - source: "Backing theorem of Farm699.three_power_row"
+      lean: "Farm699.three_power_row_thm"
+      module: "I3Families"
+      status: "proved"
+    - source: "Backing theorem of Farm699.prime_power_row"
+      lean: "Farm699.prime_power_row_thm"
+      module: "I3Families"
+      status: "proved"
+    - source: "Backing theorem of Farm699.odd_part_row"
+      lean: "Farm699.odd_part_row_thm"
+      module: "I3Families"
+      status: "proved"
+    - source: "Backing theorem of Farm699.off_sixteen"
+      lean: "Farm699.off_sixteen_thm"
+      module: "I3Families"
+      status: "proved"
+    - source: "Backing theorem of Farm699.covered_more"
+      lean: "Farm699.covered_more_thm"
+      module: "I3Families"
+      status: "proved"
+    - source: "A prime power p^c (c >= 1) dividing a product of i <= p consecutive integers divides one factor"
+      lean: "Farm699.prime_pow_dvd_descFactorial"
+      module: "Uniform"
+      status: "proved"
+    - source: "A prime above i dividing n divides (n choose i)"
+      lean: "Farm699.dvd_choose_of_dvd"
+      module: "Uniform"
+      status: "proved"
+    - source: "A prime dividing n but not j divides (n choose j)"
+      lean: "Farm699.dvd_choose_of_dvd_of_not_dvd"
+      module: "Uniform"
+      status: "proved"
+    - source: "A squarefree number whose prime divisors all divide j divides j"
+      lean: "Farm699.squarefree_dvd_of_primes_dvd"
+      module: "Uniform"
       status: "proved"
 
 acknowledgements: >-

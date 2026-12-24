@@ -12,7 +12,20 @@
     "Farm699.goal_bridge",
     "Farm699.covered_case",
     "Farm699.exact_reduction",
-    "Farm699.variant_reduction"
+    "Farm699.variant_reduction",
+    "Farm699.shape_dvd",
+    "Farm699.coprime_dvd_choose",
+    "Farm699.large_divisor_family",
+    "Farm699.strict_large_divisor",
+    "Farm699.prime_power_family",
+    "Farm699.lucas_witness",
+    "Farm699.radical_family",
+    "Farm699.squarefree_family",
+    "Farm699.three_power_row",
+    "Farm699.prime_power_row",
+    "Farm699.odd_part_row",
+    "Farm699.off_sixteen",
+    "Farm699.covered_more"
   ],
   "permitted_axioms": [
     "propext",
