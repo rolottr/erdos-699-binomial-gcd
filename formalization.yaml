@@ -8,7 +8,8 @@ project:
     binomial coefficients (n choose i) and (n choose j); in Lean the statement is Farm699.Original,
     the proposition erdos_699 of google-deepmind/formal-conjectures at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken word for word. The conjecture is open and is
-    not claimed. This entry proves in Lean 4 thirty partial results and states them for
+    not claimed, and so is its case i = 3. This entry proves in Lean 4 thirty-six partial results and
+    states them for
     comparison. Eleven date from versions 0.1.0 and 0.2.0 and comprise seven index-3 results and
     four upstream bridge results: every row n ≥ 30 with 4 not dividing n (Farm699.offFour, a
     separate proof of a previously covered case implied by E. Jongsma's published Lean 4 theorems
@@ -51,6 +52,14 @@ project:
     prime >= 3 divides gcd (n choose 3) (n choose j) for every 4 <= j <= n/2; and Farm699.covered_r4, which
     combines CoveredMore, the two row families and the pairs of even rows whose gap d = n - 2j fails
     n - 1 | 3(d-1)(d+1). None of the six is an instance of the twenty-four earlier theorems.
+    Version 0.5.0 adds six theorems, none of them an instance of the thirty earlier ones: two full-row
+    families generalising those of version 0.4.0 to every odd multiplier c, the three polynomial identities
+    behind the two arguments, and Farm699.covered_r5. With x = p^e (p >= 5 prime, e >= 1) and c positive and
+    odd: Farm699.half_odd_multiple_prime_power_row (n = 2 c p^e + 2, p^e >= 48 c^2, n >= 16) and
+    Farm699.odd_multiple_prime_power_row (n = c p^e + 1, 4 | n, p^e >= 24 c^2 - 6 c + 1, n >= 16); on every
+    pair 4 <= j <= n/2 of such a row a prime >= 3 divides gcd (n choose 3) (n choose j). Farm699.covered_r5
+    collects CoveredR4 with the contrapositives of the odd-part law and of the half law. The case i = 3 of
+    erdos_699 is not closed and is not claimed.
   authors:
     - "Nicolas Fernando Martini"
   responsible_maintainers:
@@ -88,11 +97,11 @@ sources:
     authors:
       - "Nicolas Fernando Martini"
     type: "other"
-    location: "README.md; Uniform.lean; I3Families.lean; GapLaws.lean; Center699.lean; Family699.lean; Witnesses.lean; Bridge.lean; Challenge.lean; Solution.lean"
+    location: "README.md; Uniform.lean; I3Families.lean; GapLaws.lean; RowFamilies.lean; Center699.lean; Family699.lean; Witnesses.lean; Bridge.lean; Challenge.lean; Solution.lean"
     relationship: "other"
     note: >-
       Not a prior publication: this entry records, as the registry's provenance rules require for a
-      source-based record, the 26 compared theorems that are neither independent proofs of
+      source-based record, the 32 compared theorems that are neither independent proofs of
       Jongsma's theorems (Farm699.offFour, Farm699.off_sixteen) nor direct restatements/corollaries
       of the cited classical sources (Farm699.shape_dvd from Erdős–Szekeres 1978 and
       Farm699.lucas_witness from Lucas 1878 via Mathlib, both credited under adapts below):
@@ -107,9 +116,11 @@ sources:
       Farm699.covered_more (which combines Covered with off_sixteen and prime_power_row only,
       separate from odd_part_row); and the six theorems of version 0.4.0, Farm699.odd_part_gap_law,
       Farm699.even_gap_law, Farm699.half_gap_law, Farm699.half_prime_power_row,
-      Farm699.three_prime_power_row and Farm699.covered_r4. The informal account is the README; the Lean
-      proofs are in the files named in the location field, with the 30 compared theorems declared in
-      Solution.lean over their
+      Farm699.three_prime_power_row and Farm699.covered_r4; and the six theorems of version 0.5.0,
+      Farm699.half_c_identity, Farm699.odd_c_identity_plus, Farm699.odd_c_identity_minus,
+      Farm699.half_odd_multiple_prime_power_row, Farm699.odd_multiple_prime_power_row and
+      Farm699.covered_r5. The informal account is the README; the Lean proofs are in the files named in the
+      location field, with the 36 compared theorems declared in Solution.lean over their
       backing theorems. Off-four rows: if no odd prime divides the gcd, every odd factor m of
       3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract), which for
       n = 2m with m odd forces 6j = cn with 1 ≤ c ≤ 3 and an integer x with
@@ -133,7 +144,14 @@ sources:
       the odd part of n - 2, the half law gives x | d(d - 2)(d + 2) = 8(d' + 1)d'(d' - 1) for d = 2d',
       a prime power dividing a product of three consecutive integers divides one of them, and 4 ≤ j
       gives d ≤ 2x - 6, so d ≤ 2; the plus-or-minus-one law then gives n - 1 | 9 and n ≤ 10, against
-      16 ≤ n. Three prime-power rows: n - 1 = 3x, the plus-or-minus-one law gives x | (d - 1)(d + 1),
+      16 ≤ n. Odd multiplier c (version 0.5.0): on n = 2cx + 2 the half law gives d = 2(xq + t − 1)
+      with t < 3 and q < c, and the identity 4c²(d² − 1) = (2cx + 1)K + 4((q − 2c(t − 1))² − c²) turns the
+      plus-or-minus-one law into 2cx + 1 | 12((q − 2c(t − 1))² − c²), a nonzero multiple of the modulus
+      2cx + 1 of absolute value at most 96c², excluded by p^e ≥ 48c². On n = cx + 1 with 4 | n, Q = (cx − 1)/2 is the
+      odd part of n − 2; the plus-or-minus-one law gives d = tx ± 1 with t odd and t ≤ c − 1, and the
+      identities c³d(d² − 4) = (cx − 1)K + (t ± 3c)(t ± c)(t ∓ c) turn the half law into a divisibility by Q
+      of a nonzero number of absolute value at most 3(4c − 2)(c² − 1) (a bound attained at c = 3, t = 1)
+      or at most 9c(c² − 1), respectively, excluded by p^e ≥ 24c² − 6c + 1. Three prime-power rows: n - 1 = 3x, the plus-or-minus-one law gives x | (d - 1)(d + 1),
       the same divisibility applied to (d + 1)d(d - 1) leaves d = x - 1 or d = x + 1, and the half law
       with (n - 2)/2 = (3x - 1)/2 then gives (n - 2)/2 | 64 or (n - 2)/2 | 80, so n ≤ 12, against
       16 ≤ n. The reductions are
@@ -155,7 +173,53 @@ sources:
       NON-VACUOUS on the Lean statements) and by an independent blind adversarial review that
       re-executed the small-case verifier with a byte-identical digest and raised no objection to the
       Lean proofs, the statements or the kernel evidence; both asked for corrections to the metadata,
-      which were made afterwards and have not been re-reviewed.
+      which were made afterwards and have not been re-reviewed. The editorial review of v0.4.0 in the
+      Palomar Registry (25 December 2026) asked for three corrections to the prose (the formulation and
+      exceptions of the strict strengthening, the scope of the third clause of CoveredR4, and the example
+      (56, 11, 34)); they are made in version 0.5.0 and no Lean statement changed. The version 0.5.0
+      session first drafted a proof that the plus-or-minus-one law and the half law alone exclude every
+      pair of the rows 16 | n, which would have closed the case i = 3; the draft rested on a mis-transcribed
+      half law, the Lean file rejected its key identity, and an exact check found the pair (496, 210) with
+      gap 76 satisfying both laws. Nothing of that draft was stated or exported. No earlier public Lean 4
+      formalization of the six version 0.5.0 statements was found on 25 December 2026 in the sources listed
+      above, and no source read closes the case i = 3.
+  - title: "Erdős Problem #699, index 3: no counterexample up to 10^24 (with a Lean 4 proof of the reduction)"
+    contributors:
+      - name: "A. Shaik"
+        role: "author"
+    type: "other"
+    location: "https://zenodo.org/records/25472381"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Preprint and code of 20–21 December 2026: a Lean 4 / Mathlib proof that a counterexample at i = 3 has a
+      power of 2 dividing n, n − 1 or n − 2 with 16(n − 1)^3 ≤ 27·2^(4e), and an exact check of the rows of
+      that shape up to 10^24. A restriction on n and a computation; it does not prove the case i = 3. Not
+      checked by us.
+  - title: "A Conditional Finiteness Framework for the Cubic Case (i = 3, p >= 3) of Erdős Problem #699"
+    contributors:
+      - name: "N. T. Nguyen"
+        role: "author"
+    type: "other"
+    location: "https://zenodo.org/records/25561221"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Preprint of 23 December 2026: conditional finiteness of counterexamples at i = 3 under a uniform abc
+      conjecture for number fields of degree at most 2. Conditional; not used here and not checked by us.
+  - title: "Proof claim: a counterexample has i = 3 or lies in a finite set of exceptional triples with 4 <= i <= 1475"
+    contributors:
+      - name: "W. van Doorn"
+        role: "author"
+      - name: "S. Rocca"
+        role: "author"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/forum/thread/699/proof-claims#proof-claim-141"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proof claim posted on 25 July 2026, referring to two unreviewed manuscripts. The claimed exceptional
+      set is not determined there. Not checked by us; this entry neither uses nor relies on it.
   - title: "Erdős Problem #699"
     contributors:
       - name: "Paul Erdős"
@@ -213,7 +277,7 @@ sources:
       E. Lucas, Amer. J. Math. 1 (1878), 184-240: the congruence of binomial coefficients modulo
       a prime known as Lucas' theorem. Farm699.lucas_witness derives a direct prime-divisor witness
       corollary from Lucas' theorem using Mathlib's formalization
-      (Choose.choose_modEq_choose_mod_mul_choose_div_nat). For the remaining 29 compared theorems,
+      (Choose.choose_modEq_choose_mod_mul_choose_div_nat). For the remaining 35 compared theorems,
       Lucas (1878) is background context only.
   - title: "Erdős Problem 699 in Lean: every counterexample has n ≤ j²"
     contributors:
@@ -251,7 +315,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Thirty compared theorems, stated in Challenge.lean and proved in Solution.lean from backing
+    Thirty-six compared theorems, stated in Challenge.lean and proved in Solution.lean from backing
     theorems of the project files: the eleven of version 0.2.0, Farm699.family (family_thm),
     Farm699.familyThree (familyThree_thm), Farm699.familyAll (familyAll_thm), Farm699.center
     (center_thm), Farm699.offFour (offFour_thm), Farm699.centerAll (centerAll_thm), Farm699.split
@@ -268,13 +332,36 @@ status:
     version 0.4.0, Farm699.odd_part_gap_law (odd_part_gap_law_thm), Farm699.even_gap_law
     (even_gap_law_thm), Farm699.half_gap_law (half_gap_law_thm), Farm699.half_prime_power_row
     (half_prime_power_row_thm), Farm699.three_prime_power_row (three_prime_power_row_thm) and
-    Farm699.covered_r4 (covered_r4_thm). Zero
+    Farm699.covered_r4 (covered_r4_thm); and the six of
+    version 0.5.0, Farm699.half_c_identity (half_c_identity_thm), Farm699.odd_c_identity_plus
+    (odd_c_identity_plus_thm), Farm699.odd_c_identity_minus (odd_c_identity_minus_thm),
+    Farm699.half_odd_multiple_prime_power_row (half_odd_multiple_prime_power_row_thm),
+    Farm699.odd_multiple_prime_power_row (odd_multiple_prime_power_row_thm) and Farm699.covered_r5
+    (covered_r5_thm). Zero
     sorry in Solution.lean and in every file it imports, zero native_decide, standard axioms
-    only; the 30 sorry in Challenge.lean are the deliberate statement holes.
+    only; the 36 sorry in Challenge.lean are the deliberate statement holes.
+    The six theorems of version 0.5.0 are sufficient conditions with size hypotheses. The lower bounds
+    48 c^2 and 24 c^2 - 6 c + 1 on p^e are those the proofs give and are not claimed to be sharp; c = 1 and
+    c = 3 recover the row families of version 0.4.0 only for p^e above those bounds (version 0.4.0 states them
+    without a bound). Farm699.half_c_identity, Farm699.odd_c_identity_plus and Farm699.odd_c_identity_minus are
+    identities between polynomials with integer coefficients. The two clauses added to CoveredR4 in CoveredR5
+    are the negations of divisibility tests written with truncated subtraction: the product
+    3 * (n - 2j) * (n - 2j - 2) * (n - 2j + 2) is 0 whenever d = n - 2j is at most 2, so the third clause is
+    vacuous there, and 3 * (n - 2j) is 0 at d = 0, so the second clause is vacuous at the central pair
+    j = n/2 (which CoveredR5 therefore settles only through CoveredR4). A pair with d >= 2 lies outside
+    CoveredR5 on an even row 8 <= n only if the divisibility conclusions of all three gap laws hold for it.
+    The case
+    i = 3 of erdos_699 is not closed: no row family of this entry covers every row with 16 | n, and a draft
+    argument of this round claiming the contrary from the +-1 law and the half law alone was refuted before it
+    was stated (the pair (496, 210) with gap 76 satisfies both laws).
     The three gap laws are restrictions on a hypothetical counterexample: their hypotheses include that no
-    prime >= 3 divides the gcd, and no such pair is known. Their contrapositive is the usable form and is the
-    third clause of CoveredR4 (8 <= n, 2 | n and not n - 1 | 3(n-2j-1)(n-2j+1)), which uses truncated
-    subtraction and therefore never applies to the central pair j = n/2 (where the product is 0). The
+    prime >= 3 divides the gcd, and no such pair is known. Their usable form is a contrapositive. The third
+    clause of CoveredR4 (8 <= n, 2 | n and not n - 1 | 3(n-2j-1)(n-2j+1)) is the contrapositive of the
+    plus-or-minus-one law only; it uses truncated subtraction and therefore never applies to the central
+    pair j = n/2 (where the product is 0). The contrapositives of the odd-part law and of the half law are
+    not clauses of CoveredR4: at n = 176, j = 50 the gap is 76, the odd part 11 of n does not divide 3 * 76
+    and the odd part 87 of n - 2 does not divide 3 * 76 * 74 * 78, so those two laws settle the pair, while
+    175 divides 3 * 75 * 77 and the third clause does not apply (CoveredR5, version 0.5.0, adds both). The
     conclusion of Farm699.half_gap_law is trivial for d <= 2 (3d(d - 2)(d + 2) is 0 at d = 0 and d = 2, and
     at d = 1 the truncated difference d - 2 is 0 in Lean), so the law has content for d >= 3 (d >= 4 on
     even rows); Farm699.even_gap_law states d >= 2 itself. The hypotheses 4 <= j and n = 2 * j + d give
@@ -293,10 +380,13 @@ status:
     radical_family; j > n in lucas_witness); when applying them to Erdős Problem #699, the
     intended in-range hypotheses are 0 < n and 1 ≤ i < j ≤ n/2 (with j < m for radical_family,
     and in particular j ≤ n for lucas_witness). The conjecture erdos_699 (Farm699.Original) is not
-    proved; what remains after the reductions is Farm699.Remainder, every triple with n ≤ j^2
-    outside the covered pairs at index 3, and Farm699.HighRemainder; the large-n variant
-    erdos_699.variants.of_sq_lt (Farm699.Large) is not re-proved; the strict strengthening
-    erdos_szekeres_strengthening remains open and is not proved (though strict_large_divisor,
+    proved; the case i = 3 is not proved either. What remains after the reductions is Farm699.Remainder,
+    every triple with n ≤ j^2 outside the covered pairs at index 3, and Farm699.HighRemainder; the large-n
+    variant erdos_699.variants.of_sq_lt (Farm699.Large) is not re-proved; the strict strengthening
+    erdos_szekeres_strengthening (as stated upstream: there is a finite set E of triples such that a prime
+    p > i divides the gcd for every 1 ≤ i < j ≤ n/2 with (n, i, j) not in E) remains open and is not
+    proved; its form with an empty E is false, for example at (n, i, j) = (10, 3, 5), where the gcd is 12
+    (though strict_large_divisor,
     prime_power_family and squarefree_family give a prime p > i across their covered rows, and
     lucas_witness and radical_family give a prime p > i for their covered pairs in range); and no
     bound is claimed to be optimal.
@@ -325,14 +415,18 @@ automation:
         statement check it also replaced the hypothesis of Farm699.radical_family by j < m and
         re-ran every check. A third GLM 5.4 session (version 0.4.0) added GapLaws.lean with its
         Challenge/Solution statements, checked by the same mechanical gate, lake comparator,
-        second-kernel dry runs and an exact small-case verifier with seven planted failure controls.
+        second-kernel dry runs and an exact small-case verifier with seven planted failure controls. A fourth
+        GLM 5.4 session (version 0.5.0) added RowFamilies.lean with its Challenge/Solution statements, checked
+        by the same mechanical gate, lake comparator, second-kernel dry runs and an exact small-case verifier
+        with ten planted failure controls; its first draft (a closure of the case i = 3 from a mis-transcribed
+        gap law) was refuted by the Lean compiler and by the exact check before it was stated.
         The kernel checks, not the agents, are what the results rest on.
       prompting_notes: >-
         The proof was produced by an agent working from the problem statement under the author's
         supervision; the author decided on publication. The Lean proofs and the scripts were
         written by the agents.
   notes: >-
-    All proof obligations of Solution.lean and of the eight files it imports are checked by Lean's
+    All proof obligations of Solution.lean and of the nine files it imports are checked by Lean's
     kernel. The match of the upstream propositions is a word-for-word text comparison of
     Pinned.lean and Challenge.lean against the pinned file (SHA-256 digest in NOTICE), not a Lean
     proof; the statement identity between Challenge.lean, Solution.lean and the backing theorems
@@ -341,7 +435,8 @@ automation:
 fidelity:
   divergences: >-
     The entry proves uniform sufficient-condition families for every index, partial results at
-    index i = 3 and two exact reductions, not the conjecture erdos_699, which stays open, and it
+    index i = 3 (including two further full-row families with a size hypothesis from version 0.5.0) and
+    two exact reductions, not the conjecture erdos_699 nor its case i = 3, which stay open, and it
     does not re-prove erdos_699.variants.of_sq_lt, which is
     known classically. The propositions erdos_699 and erdos_699.variants.of_sq_lt are reproduced
     word for word from FormalConjectures/ErdosProblems/699.lean at commit
@@ -349,15 +444,24 @@ fidelity:
     FormalConjectures environment in Lean, and the alignment with them is through the exact
     equivalences Farm699.exact_reduction and Farm699.variant_reduction and the split
     Farm699.split. The project definitions Goal, Region, Covered, Common, Remainder and
-    HighRemainder, CoveredMore, HalfPrimePowerRow, ThreePrimePowerRow and CoveredR4 are restated in
-    Challenge.lean rather than imported; the text is identical to Witnesses.lean, Bridge.lean,
-    I3Families.lean and GapLaws.lean.
+    HighRemainder, CoveredMore, HalfPrimePowerRow, ThreePrimePowerRow, CoveredR4 and CoveredR5 are
+    restated in Challenge.lean rather than imported; the text is identical to Witnesses.lean, Bridge.lean,
+    I3Families.lean, GapLaws.lean and RowFamilies.lean.
+    For the version 0.5.0 statements: the two row families are full-row sufficient conditions on n with a
+    lower bound on the prime power; they are not necessary conditions and do not cover every row with 4 | n.
+    Farm699.covered_r5 is a pair-level criterion (a disjunction of the version 0.4.0 criterion with the
+    contrapositives of two of the three gap laws); Farm699.covered_r5 covers exactly the pairs of CoveredR4
+    together with the pairs of even rows 8 <= n at which the odd-part law or the half law fails. The definition
+    CoveredR5 is restated in Challenge.lean rather than imported; the text is identical to RowFamilies.lean.
     For the version 0.4.0 statements: Farm699.odd_part_gap_law, Farm699.even_gap_law and
     Farm699.half_gap_law are stated under the hypothesis that no prime >= 3 divides gcd (n choose 3) (n choose j); no such pair is known, and the theorems are
-    restrictions on a hypothetical counterexample, not settled cases. Their contrapositives settle pairs and
-    are collected in the third clause of Farm699.CoveredR4, which uses truncated subtraction
+    restrictions on a hypothetical counterexample, not settled cases. Their contrapositives settle pairs; the
+    contrapositive of the plus-or-minus-one law alone is the third clause of Farm699.CoveredR4, which uses
+    truncated subtraction
     (3 * (n - 2j - 1) * (n - 2j + 1) is 0, hence divisible, at the central pair j = n/2, so that clause never
-    applies to the central pair). The conclusion of Farm699.half_gap_law is trivially true for d <= 2:
+    applies to the central pair); the contrapositives of the odd-part law and of the half law are not clauses
+    of CoveredR4 (from version 0.5.0 they are clauses of CoveredR5). The conclusion of Farm699.half_gap_law is
+    trivially true for d <= 2:
     3d(d - 2)(d + 2) is 0 at d = 0 and d = 2, and at d = 1 the truncated difference d - 2 is 0 in Lean.
     Its non-trivial content therefore starts at d >= 3 (d >= 4 on even rows). Every new statement carries
     the domain hypotheses 4 <= j and n = 2 * j + d (so 0 < n
@@ -381,13 +485,15 @@ review:
     - "Independent blind adversarial review of the version 0.3.0 additions"
     - "Independent proof-blind statement check of the version 0.4.0 additions"
     - "Independent blind adversarial review of the version 0.4.0 additions"
+    - "Independent proof-blind statement check of the version 0.5.0 additions"
+    - "Independent blind adversarial review of the version 0.5.0 additions"
   notes: >-
     Blind mathematical review (no objection found) and a blind Lean statement audit (pass, zero
     critical or major issues) are recorded for version 0.1.0. The mechanical checks are lake
     build, leanchecker kernel replay of every local module, the out-of-band axiom audit of the
-    audited declarations (the 30 public theorems and their 30 backing theorems,
+    audited declarations (the 36 public theorems and their 36 backing theorems,
     scripts/lean_gate.py), the Challenge/Solution statement identity (scripts/check_statements.py)
-    and the Comparator on the 30 named theorems. For versions 0.1.0 to 0.3.1 the author reviewed the
+    and the Comparator on the 36 named theorems. For versions 0.1.0 to 0.3.1 the author reviewed the
     result and authorized publication. The version 0.2.0 port to Lean v4.37.0 and the Challenge/Solution
     pair were checked by the same mechanical gate; no separate agent statement check was made of them.
     The version 0.3.0 additions (Uniform.lean, I3Families.lean) were checked by an independent
@@ -424,7 +530,30 @@ review:
     review also recorded minor wording inaccuracies in the research notes that accompany the
     small-case verifier; those notes are not part of this repository. These reviews are by AI agents:
     no human review has been made of the version 0.4.0 additions, and they must not be published under
-    this entry until a human has reviewed them.
+    this entry until a human has reviewed them. The version 0.5.0 additions (RowFamilies.lean and the six
+    new statements of Challenge.lean and Solution.lean) passed the same mechanical checks (ten local
+    modules kernel-replayed, 36 public and 36 backing theorems audited, 36 named theorems compared) and
+    the second-kernel dry runs (con-ron, nanoda_bin), and were reviewed on 25 December 2026 by two
+    further Gemini sessions independent of the GLM 5.4 author and shown none of its verdicts: a
+    proof-blind statement check, which read only the statement files (Challenge.lean, Pinned.lean,
+    comparator.json, this file, README.md) and the live upstream file, and matched all 36 statements and
+    13 definitions of Challenge.lean to their intended meaning with exact non-vacuity witnesses for each
+    new theorem (MATCH / NON-VACUOUS, 36/36); and a blind adversarial review, which audited the Lean
+    proofs of RowFamilies.lean, Challenge.lean and Solution.lean line by line, confirmed that the eight
+    version-0.4.0 proof files are byte-identical to dd99909, re-ran scripts/check_statements.py and
+    re-executed the small-case verifier outside the author's directory with a byte-identical digest; it
+    raised no objection to the Lean proofs, the statements or the kernel evidence. Both reviews asked
+    for corrections outside the Lean code: two defects in the small-case verifier (which is not part of
+    this repository), a strict inequality and a loose phrase in the proof overviews (the proof gives an
+    upper bound of 3(4c - 2)(c^2 - 1) that is attained at c = 3, t = 1), the description of the pairs
+    outside CoveredR5 (they are central pairs, to which even_gap_law does not apply), an example row
+    that is already a prime_power_row, a duplicated prior-work entry, and two variable names in the
+    alignment statements below. Those corrections were made afterwards in the verifier, this file and
+    the README; no Lean declaration, comparator entry, build file or script changed, and the corrected
+    text has not been re-reviewed (an independent recheck of these corrections is pending). These reviews
+    are by AI agents: no human review has been made of the
+    version 0.5.0 additions either, and they must not be published under this entry until a human has
+    reviewed them.
     No human expert has reviewed the Lean source.
 
 alignment:
@@ -807,6 +936,78 @@ alignment:
     - source: "A squarefree number whose prime divisors all divide j divides j"
       lean: "Farm699.squarefree_dvd_of_primes_dvd"
       module: "Uniform"
+      status: "proved"
+    - source: "4c^2(d^2 - 1) = (2cx + 1) K + 4((q - 2c(t - 1))^2 - c^2) with d = 2(xq + t - 1) and K = 4q^2(2cx - 1) + 16cq(t - 1)"
+      lean: "Farm699.half_c_identity"
+      module: "Solution"
+      status: "proved"
+    - source: "c^3 d(d^2 - 4) = (cx - 1) K + (t + 3c)(t + c)(t - c) with d = tx + 1"
+      lean: "Farm699.odd_c_identity_plus"
+      module: "Solution"
+      status: "proved"
+    - source: "c^3 d(d^2 - 4) = (cx - 1) K + (t - 3c)(t - c)(t + c) with d = tx - 1"
+      lean: "Farm699.odd_c_identity_minus"
+      module: "Solution"
+      status: "proved"
+    - source: "For n = 2 c p^e + 2 with c positive odd, p >= 5 prime, e >= 1, p^e >= 48 c^2 and 16 <= n: a prime q >= 3 divides gcd (n choose 3) (n choose j) for every 4 <= j <= n/2"
+      lean: "Farm699.half_odd_multiple_prime_power_row"
+      module: "Solution"
+      status: "proved"
+    - source: "For n = c p^e + 1 with c positive odd, p >= 5 prime, e >= 1, 4 | n, p^e >= 24 c^2 - 6 c + 1 and 16 <= n: a prime q >= 3 divides gcd (n choose 3) (n choose j) for every 4 <= j <= n/2"
+      lean: "Farm699.odd_multiple_prime_power_row"
+      module: "Solution"
+      status: "proved"
+    - source: "For 3 < j <= n/2 with CoveredR4 n j, or 8 <= n, 2 | n and the odd part of n not dividing 3(n - 2j), or 8 <= n, 2 | n and the odd part of n - 2 not dividing 3(n - 2j)(n - 2j - 2)(n - 2j + 2): Common n 3 j"
+      lean: "Farm699.covered_r5"
+      module: "Solution"
+      status: "proved"
+    - source: "Backing theorem of Farm699.half_c_identity"
+      lean: "Farm699.half_c_identity_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "Backing theorem of Farm699.odd_c_identity_plus"
+      lean: "Farm699.odd_c_identity_plus_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "Backing theorem of Farm699.odd_c_identity_minus"
+      lean: "Farm699.odd_c_identity_minus_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "Backing theorem of Farm699.half_odd_multiple_prime_power_row"
+      lean: "Farm699.half_odd_multiple_prime_power_row_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "Backing theorem of Farm699.odd_multiple_prime_power_row"
+      lean: "Farm699.odd_multiple_prime_power_row_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "Backing theorem of Farm699.covered_r5"
+      lean: "Farm699.covered_r5_thm"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "A nonzero multiple of M of absolute value at most B does not exist when B < M"
+      lean: "Farm699.dvd_abs_bound"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "96 c^2 < 2 c x + 1 when 1 <= c and 48 c^2 <= x"
+      lean: "Farm699.half_row_size_bound"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "With c x - 1 = 2 Q and 24 c^2 - 6 c + 1 <= x: 3(4c - 2)(c^2 - 1) < Q and 9 c (c^2 - 1) < Q"
+      lean: "Farm699.row_size_bound"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "For 1 <= t <= c - 2: (t + 3c)(c^2 - t^2) <= (4c - 2)(c^2 - 1)"
+      lean: "Farm699.bound_plus"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "For 1 <= t <= c - 1: (3c - t)(c^2 - t^2) <= 3c(c^2 - 1)"
+      lean: "Farm699.bound_minus"
+      module: "RowFamilies"
+      status: "proved"
+    - source: "If x is odd and t x is odd, then t is odd"
+      lean: "Farm699.odd_of_odd_mul_odd"
+      module: "RowFamilies"
       status: "proved"
 
 acknowledgements: >-

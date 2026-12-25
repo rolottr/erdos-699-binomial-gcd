@@ -4,11 +4,12 @@ public import Bridge
 public import I3Families
 public import Uniform
 public import GapLaws
+public import RowFamilies
 
 /-!
 # Solution: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
-Proves the thirty theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
+Proves the thirty-six theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
 the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
 `center_thm`, `offFour_thm` and `centerAll_thm` (`Center699.lean`), `split_thm` (`Witnesses.lean`),
 `goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
@@ -17,13 +18,16 @@ the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm
 `squarefree_family_thm` (`Uniform.lean`), `three_power_row_thm`, `prime_power_row_thm`,
 `odd_part_row_thm`, `off_sixteen_thm` and `covered_more_thm` (`I3Families.lean`), and
 `odd_part_gap_law_thm`, `even_gap_law_thm`, `half_gap_law_thm`, `half_prime_power_row_thm`,
-`three_prime_power_row_thm` and `covered_r4_thm` (`GapLaws.lean`), over the
+`three_prime_power_row_thm` and `covered_r4_thm` (`GapLaws.lean`), and `half_c_identity_thm`,
+`odd_c_identity_plus_thm`, `odd_c_identity_minus_thm`, `half_odd_multiple_prime_power_row_thm`,
+`odd_multiple_prime_power_row_thm` and `covered_r5_thm` (`RowFamilies.lean`), over the
 definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region` (`Witnesses.lean`),
 `Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`), `CoveredMore`
-(`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`). The
+(`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`) and `CoveredR5`
+(`RowFamilies.lean`). The
 statements are the same as in `Challenge.lean`, and the definitions they mention are those of the
 files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in this
-file or in anything it imports, and the thirty theorems depend only on `propext`,
+file or in anything it imports, and the thirty-six theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -211,6 +215,53 @@ theorem three_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he
 /-- Proved from `covered_r4_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
 theorem covered_r4 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR4 n j) : Common n 3 j :=
   covered_r4_thm n j hj hn hc
+
+
+/-! ## The version 0.5.0 theorems, from `RowFamilies.lean` -/
+
+/-- Proved from `half_c_identity_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem half_c_identity (c x q t : ℤ) :
+    4 * c ^ 2 * ((2 * (x * q + t - 1)) ^ 2 - 1) =
+      (2 * c * x + 1) * (4 * q ^ 2 * (2 * c * x - 1) + 16 * c * q * (t - 1)) +
+        4 * ((q - 2 * c * (t - 1)) ^ 2 - c ^ 2) :=
+  half_c_identity_thm c x q t
+
+
+/-- Proved from `odd_c_identity_plus_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem odd_c_identity_plus (c x t : ℤ) :
+    c ^ 3 * ((t * x + 1) * ((t * x + 1) ^ 2 - 4)) =
+      (c * x - 1) * (t ^ 3 * ((c * x) ^ 2 + c * x + 1) + 3 * t ^ 2 * c * (c * x + 1) - t * c ^ 2) +
+        (t + 3 * c) * (t + c) * (t - c) :=
+  odd_c_identity_plus_thm c x t
+
+
+/-- Proved from `odd_c_identity_minus_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem odd_c_identity_minus (c x t : ℤ) :
+    c ^ 3 * ((t * x - 1) * ((t * x - 1) ^ 2 - 4)) =
+      (c * x - 1) * (t ^ 3 * ((c * x) ^ 2 + c * x + 1) - 3 * t ^ 2 * c * (c * x + 1) - t * c ^ 2) +
+        (t - 3 * c) * (t - c) * (t + c) :=
+  odd_c_identity_minus_thm c x t
+
+
+/-- Proved from `half_odd_multiple_prime_power_row_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem half_odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd c)
+    (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e) (hn : n = 2 * c * p ^ e + 2)
+    (hx : 48 * c ^ 2 ≤ p ^ e) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  half_odd_multiple_prime_power_row_thm n j c p e hc1 hc hp hp5 he hn hx h16 hj h2
+
+
+/-- Proved from `odd_multiple_prime_power_row_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd c)
+    (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e) (hn : n = c * p ^ e + 1) (h4 : 4 ∣ n)
+    (hx : 24 * c ^ 2 - 6 * c + 1 ≤ p ^ e) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  odd_multiple_prime_power_row_thm n j c p e hc1 hc hp hp5 he hn h4 hx h16 hj h2
+
+
+/-- Proved from `covered_r5_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_r5 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR5 n j) : Common n 3 j :=
+  covered_r5_thm n j hj hn hc
 
 
 end Farm699

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
 type: software
-version: "0.4.0"
+version: "0.5.0"
 date-released: "2026-12-25"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"
@@ -28,7 +28,10 @@ abstract: >-
   hypothetical index-3 counterexamples (the odd part of n divides 3d; on even rows n - 1 divides
   3(d-1)(d+1); the odd part of n - 2 divides 3d(d-2)(d+2), where d = n - 2j), the half prime-power rows
   n = 2 p^e + 2 and the three prime-power rows n = 3 p^e + 1 with 4 | n (p >= 5 prime), and covered_r4.
-  The full Erdős-Szekeres conjecture erdos_699 remains open.
+  Version 0.5.0 adds six theorems: the rows n = 2 c p^e + 2 with c odd and p^e >= 48 c^2 and the rows
+  n = c p^e + 1 with c odd, 4 | n and p^e >= 24 c^2 - 6 c + 1 (p >= 5 prime), the three polynomial
+  identities behind them, and covered_r5 (the contrapositives of all three gap laws). The case i = 3 and
+  the full Erdős-Szekeres conjecture erdos_699 remain open.
 keywords:
   - Erdős problems
   - Erdős #699

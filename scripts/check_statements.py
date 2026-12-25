@@ -4,9 +4,9 @@
 Text comparison (whitespace-normalised), run by verify.sh. Nothing here is a Lean check: the kernel
 checks are `lake build`, `leanchecker` and the out-of-band axiom audit of scripts/lean_gate.py, and the
 statement match between Challenge.lean and Solution.lean that a registry makes is `lake comparator`.
-Six negative controls at the end show that the comparison fails on a changed statement, a missing
+Nine negative controls at the end show that the comparison fails on a changed statement, a missing
 statement, a changed definition and a Solution that differs from the Challenge (including the version 0.4.0
-statements).
+and 0.5.0 statements).
 """
 import re
 import sys
@@ -27,13 +27,17 @@ BACKING = {"family": "Family699.lean", "familyThree": "Family699.lean", "familyA
            "covered_more": "I3Families.lean",
                "odd_part_gap_law": "GapLaws.lean", "even_gap_law": "GapLaws.lean",
                "half_gap_law": "GapLaws.lean", "half_prime_power_row": "GapLaws.lean",
-               "three_prime_power_row": "GapLaws.lean", "covered_r4": "GapLaws.lean"}
+               "three_prime_power_row": "GapLaws.lean", "covered_r4": "GapLaws.lean",
+               "half_c_identity": "RowFamilies.lean", "odd_c_identity_plus": "RowFamilies.lean",
+               "odd_c_identity_minus": "RowFamilies.lean",
+               "half_odd_multiple_prime_power_row": "RowFamilies.lean",
+               "odd_multiple_prime_power_row": "RowFamilies.lean", "covered_r5": "RowFamilies.lean"}
 # definition -> source file
 DEFINITIONS = {"Original": "Pinned.lean", "Large": "Pinned.lean", "Goal": "Witnesses.lean", "Region": "Witnesses.lean",
                "Covered": "Bridge.lean", "Common": "Bridge.lean", "Remainder": "Bridge.lean",
                "HighRemainder": "Bridge.lean", "CoveredMore": "I3Families.lean",
                "HalfPrimePowerRow": "GapLaws.lean", "ThreePrimePowerRow": "GapLaws.lean",
-               "CoveredR4": "GapLaws.lean"}
+               "CoveredR4": "GapLaws.lean", "CoveredR5": "RowFamilies.lean"}
 
 
 def norm(s):
@@ -78,7 +82,7 @@ def prefix_before(text, decl_pattern):
 def check(challenge_text, solution_text, root=ROOT):
     challenge = strip_docs(challenge_text)
 
-    # 1. the two pinned upstream propositions and the twelve project definitions the statements reach:
+    # 1. the two pinned upstream propositions and the thirteen project definitions the statements reach:
     #    Challenge.lean == source file
     for name, source in DEFINITIONS.items():
         src = strip_docs((root / source).read_text(encoding="utf-8"))
@@ -126,6 +130,12 @@ def main():
          lambda t: t.replace("(hc : CoveredR4 n j) : Common n 3 j := by", "(hc : CoveredR4 n j) : ¬ Common n 3 j := by", 1)),
         ("a changed version 0.4.0 definition (8 ≤ n -> 9 ≤ n in CoveredR4)", "challenge",
          lambda t: t.replace("(8 ≤ n ∧ 2 ∣ n ∧ ¬ (n - 1) ∣", "(9 ≤ n ∧ 2 ∣ n ∧ ¬ (n - 1) ∣", 1)),
+        ("a changed version 0.5.0 statement (48 * c ^ 2 -> 47 * c ^ 2 in half_odd_multiple_prime_power_row)", "challenge",
+         lambda t: t.replace("(hx : 48 * c ^ 2 ≤ p ^ e)", "(hx : 47 * c ^ 2 ≤ p ^ e)", 1)),
+        ("a changed version 0.5.0 statement (half_c_identity: - c ^ 2 -> + c ^ 2)", "challenge",
+         lambda t: t.replace("4 * ((q - 2 * c * (t - 1)) ^ 2 - c ^ 2) := by", "4 * ((q - 2 * c * (t - 1)) ^ 2 + c ^ 2) := by", 1)),
+        ("a changed version 0.5.0 definition (CoveredR5: 3 * (n - 2 * j) -> 3 * (n - 2 * j + 1))", "challenge",
+         lambda t: t.replace("Odd u ∧ ¬ u ∣ 3 * (n - 2 * j)) ∨", "Odd u ∧ ¬ u ∣ 3 * (n - 2 * j + 1)) ∨", 1)),
     ]
     for label, which, mutate in controls:
         c2 = mutate(challenge_text) if which == "challenge" else challenge_text

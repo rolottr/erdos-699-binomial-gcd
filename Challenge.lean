@@ -17,10 +17,11 @@ of google-deepmind/formal-conjectures (commit `052e41081fc7cd924311c33dbde51b56b
 `Pinned.lean`; the file is identical at `ecc6eb8fff91580c0a16ad135adae1d1323b2c35`), copied word for word, and `Farm699.Large`
 is its variant with the extra hypothesis $j^2 < n$. The conjecture is open and is **not** claimed here.
 
-This file states the eleven results of version 0.2.0, the thirteen results of version 0.3.0 and the six
-results of version 0.4.0;
+This file states the eleven results of version 0.2.0, the thirteen results of version 0.3.0, the six
+results of version 0.4.0 and the six results of version 0.5.0;
 each is left as a `sorry` here and proved in `Solution.lean`. The definitions they mention are copied word for word from the project files
-(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean` and `GapLaws.lean`), so that this file depends on
+(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean`, `GapLaws.lean` and `RowFamilies.lean`),
+so that this file depends on
 Mathlib only. Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 
 | Declaration | Meaning |
@@ -358,6 +359,79 @@ theorem three_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he
 
 /-- The statement of `covered_r4_thm` (`GapLaws.lean`), copied word for word. -/
 theorem covered_r4 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR4 n j) : Common n 3 j := by
+  sorry
+
+
+/-! ## Version 0.5.0: two further row families, and all three gap-law contrapositives
+
+The statements below are copied word for word from `RowFamilies.lean` (backing theorems `*_thm`).  Write
+$x = p^e$ for a prime power with $p \ge 5$.  The first three statements are the polynomial identities behind
+the two row arguments.  The next two are full rows on which every pair is settled: they generalise the half
+prime-power rows ($c = 1$) and the three prime-power rows ($c = 3$) of version 0.4.0 to every odd `c`, at the
+price of a lower bound on $p^e$.  `covered_r5` collects `CoveredR4` with the contrapositives of the odd-part law
+and of the half law.  The case $i = 3$ of the conjecture is **not** closed, and the full conjecture `Original`
+remains open.
+
+| Declaration | Meaning |
+|---|---|
+| `Farm699.half_c_identity` | `4c²(d² − 1) = (2cx + 1)·K + 4((q − 2c(t − 1))² − c²)` for `d = 2(xq + t − 1)` |
+| `Farm699.odd_c_identity_plus` | `c³·d(d² − 4) = (cx − 1)·K + (t + 3c)(t + c)(t − c)` for `d = tx + 1` |
+| `Farm699.odd_c_identity_minus` | `c³·d(d² − 4) = (cx − 1)·K + (t − 3c)(t − c)(t + c)` for `d = tx − 1` |
+| `Farm699.half_odd_multiple_prime_power_row` | `n = 2c·p^e + 2`, `c` odd, `p^e ≥ 48c²`, `16 ≤ n`: a prime `≥ 3` divides the gcd for every `4 ≤ j ≤ n / 2` |
+| `Farm699.odd_multiple_prime_power_row` | `n = c·p^e + 1`, `c` odd, `4 ∣ n`, `p^e ≥ 24c² − 6c + 1`, `16 ≤ n`: a prime `≥ 3` divides the gcd for every `4 ≤ j ≤ n / 2` |
+| `Farm699.covered_r5` | for `3 < j ≤ n / 2` with `CoveredR5 n j`: `Common n 3 j` |
+-/
+
+section RowFamilies
+
+/-- Copied word for word from `RowFamilies.lean`. -/
+def CoveredR5 (n j : ℕ) : Prop :=
+  CoveredR4 n j ∨
+  (8 ≤ n ∧ 2 ∣ n ∧ ∃ u k : ℕ, u * 2 ^ k = n ∧ Odd u ∧ ¬ u ∣ 3 * (n - 2 * j)) ∨
+  (8 ≤ n ∧ 2 ∣ n ∧ ∃ u k : ℕ, u * 2 ^ k = n - 2 ∧ Odd u ∧
+    ¬ u ∣ 3 * (n - 2 * j) * (n - 2 * j - 2) * (n - 2 * j + 2))
+
+end RowFamilies
+
+/-! ## The version 0.5.0 statements, copied word for word from `RowFamilies.lean` -/
+
+/-- The statement of `half_c_identity_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem half_c_identity (c x q t : ℤ) :
+    4 * c ^ 2 * ((2 * (x * q + t - 1)) ^ 2 - 1) =
+      (2 * c * x + 1) * (4 * q ^ 2 * (2 * c * x - 1) + 16 * c * q * (t - 1)) +
+        4 * ((q - 2 * c * (t - 1)) ^ 2 - c ^ 2) := by
+  sorry
+
+/-- The statement of `odd_c_identity_plus_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem odd_c_identity_plus (c x t : ℤ) :
+    c ^ 3 * ((t * x + 1) * ((t * x + 1) ^ 2 - 4)) =
+      (c * x - 1) * (t ^ 3 * ((c * x) ^ 2 + c * x + 1) + 3 * t ^ 2 * c * (c * x + 1) - t * c ^ 2) +
+        (t + 3 * c) * (t + c) * (t - c) := by
+  sorry
+
+/-- The statement of `odd_c_identity_minus_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem odd_c_identity_minus (c x t : ℤ) :
+    c ^ 3 * ((t * x - 1) * ((t * x - 1) ^ 2 - 4)) =
+      (c * x - 1) * (t ^ 3 * ((c * x) ^ 2 + c * x + 1) - 3 * t ^ 2 * c * (c * x + 1) - t * c ^ 2) +
+        (t - 3 * c) * (t - c) * (t + c) := by
+  sorry
+
+/-- The statement of `half_odd_multiple_prime_power_row_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem half_odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd c)
+    (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e) (hn : n = 2 * c * p ^ e + 2)
+    (hx : 48 * c ^ 2 ≤ p ^ e) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `odd_multiple_prime_power_row_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd c)
+    (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e) (hn : n = c * p ^ e + 1) (h4 : 4 ∣ n)
+    (hx : 24 * c ^ 2 - 6 * c + 1 ≤ p ^ e) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `covered_r5_thm` (`RowFamilies.lean`), copied word for word. -/
+theorem covered_r5 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR5 n j) : Common n 3 j := by
   sorry
 
 end Farm699

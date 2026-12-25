@@ -1,6 +1,6 @@
 name = "erdos_formal"
-version = "0.4.0"
-defaultTargets = ["Pinned", "Witnesses", "Family699", "Center699", "Bridge", "Uniform", "I3Families", "GapLaws", "Challenge", "Solution"]
+version = "0.5.0"
+defaultTargets = ["Pinned", "Witnesses", "Family699", "Center699", "Bridge", "Uniform", "I3Families", "GapLaws", "RowFamilies", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -30,6 +30,9 @@ name = "I3Families"
 
 [[lean_lib]]
 name = "GapLaws"
+
+[[lean_lib]]
+name = "RowFamilies"
 
 [[lean_lib]]
 name = "Challenge"

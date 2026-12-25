@@ -31,7 +31,13 @@
     "Farm699.half_gap_law",
     "Farm699.half_prime_power_row",
     "Farm699.three_prime_power_row",
-    "Farm699.covered_r4"
+    "Farm699.covered_r4",
+    "Farm699.half_c_identity",
+    "Farm699.odd_c_identity_plus",
+    "Farm699.odd_c_identity_minus",
+    "Farm699.half_odd_multiple_prime_power_row",
+    "Farm699.odd_multiple_prime_power_row",
+    "Farm699.covered_r5"
   ],
   "permitted_axioms": [
     "propext",
