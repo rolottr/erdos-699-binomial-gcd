@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
 type: software
-version: "0.3.1"
-date-released: "2026-12-24"
+version: "0.4.0"
+date-released: "2026-12-25"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"
 authors:
@@ -24,7 +24,10 @@ abstract: >-
   squarefree, Lucas-witness, and radical criteria) and, at index i = 3, the three-power rows
   n = 3^b + 1, prime-power rows n - 1 = p^c, off-sixteen rows (4 divides n, 16 does not divide n;
   implied by Jongsma), covered_more (combining Covered with off-sixteen and prime-power rows),
-  and separately the general odd-part criterion.
+  and separately the general odd-part criterion. Version 0.4.0 adds six theorems: three gap laws on
+  hypothetical index-3 counterexamples (the odd part of n divides 3d; on even rows n - 1 divides
+  3(d-1)(d+1); the odd part of n - 2 divides 3d(d-2)(d+2), where d = n - 2j), the half prime-power rows
+  n = 2 p^e + 2 and the three prime-power rows n = 3 p^e + 1 with 4 | n (p >= 5 prime), and covered_r4.
   The full Erdős-Szekeres conjecture erdos_699 remains open.
 keywords:
   - Erdős problems

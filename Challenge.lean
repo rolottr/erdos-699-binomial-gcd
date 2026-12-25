@@ -17,9 +17,10 @@ of google-deepmind/formal-conjectures (commit `052e41081fc7cd924311c33dbde51b56b
 `Pinned.lean`; the file is identical at `ecc6eb8fff91580c0a16ad135adae1d1323b2c35`), copied word for word, and `Farm699.Large`
 is its variant with the extra hypothesis $j^2 < n$. The conjecture is open and is **not** claimed here.
 
-This file states the eleven results of version 0.2.0 and the thirteen results of version 0.3.0;
+This file states the eleven results of version 0.2.0, the thirteen results of version 0.3.0 and the six
+results of version 0.4.0;
 each is left as a `sorry` here and proved in `Solution.lean`. The definitions they mention are copied word for word from the project files
-(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean` and `I3Families.lean`), so that this file depends on
+(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean` and `GapLaws.lean`), so that this file depends on
 Mathlib only. Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 
 | Declaration | Meaning |
@@ -280,6 +281,83 @@ theorem off_sixteen (n j : ℕ) (hn : 8 ≤ n) (h4 : 4 ∣ n) (h16 : ¬ 16 ∣ n
 /-- The statement of `covered_more_thm` (`I3Families.lean`), copied word for word. -/
 theorem covered_more (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2)
     (hc : CoveredMore n j) : Common n 3 j := by
+  sorry
+
+
+/-! ## Version 0.4.0: gap laws and two new row families
+
+For a pair `(n, j)` with `n = 2 * j + d`, call `d` the *gap* of the pair.  The statements below are copied
+word for word from `GapLaws.lean` (backing theorems `*_thm`).  The first three are laws satisfied by every
+hypothetical counterexample at index $i = 3$ (a pair for which no prime $\ge 3$ divides
+$\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$): the odd part of `n` divides `3 * d`; on an even row
+`n - 1` divides `3 * (d - 1) * (d + 1)`; the odd part of `n - 2` divides `3 * d * (d - 2) * (d + 2)`.
+The next two are full rows on which every pair is settled, and `covered_r4` collects them with `CoveredMore`
+and the pairs of even rows whose gap fails the `±1` congruence.  The full conjecture `Original` remains open.
+
+| Declaration | Meaning |
+|---|---|
+| `Farm699.odd_part_gap_law` | `u * 2 ^ k = n` with `u` odd, `n = 2 * j + d`: `u ∣ 3 * d` |
+| `Farm699.even_gap_law` | `n` even, `8 ≤ n`, `n = 2 * j + d`: `2 ≤ d` and `n - 1 ∣ 3 * (d - 1) * (d + 1)` |
+| `Farm699.half_gap_law` | `u * 2 ^ k = n - 2` with `u` odd, `n = 2 * j + d`: `u ∣ 3 * d * (d - 2) * (d + 2)` |
+| `Farm699.half_prime_power_row` | `n = 2 * p ^ e + 2` with `p ≥ 5` prime, `e ≥ 1`, `16 ≤ n`: a prime `≥ 3` divides the gcd for every `4 ≤ j ≤ n / 2` |
+| `Farm699.three_prime_power_row` | `n = 3 * p ^ e + 1` with `p ≥ 5` prime, `e ≥ 1`, `4 ∣ n`, `16 ≤ n`: a prime `≥ 3` divides the gcd for every `4 ≤ j ≤ n / 2` |
+| `Farm699.covered_r4` | for `3 < j ≤ n / 2` with `CoveredR4 n j`: `Common n 3 j` |
+-/
+
+section GapLaws
+
+/-- Copied word for word from `GapLaws.lean`. -/
+def HalfPrimePowerRow (n : ℕ) : Prop :=
+  ∃ p e : ℕ, 5 ≤ p ∧ p.Prime ∧ 0 < e ∧ n = 2 * p ^ e + 2
+
+/-- Copied word for word from `GapLaws.lean`. -/
+def ThreePrimePowerRow (n : ℕ) : Prop :=
+  ∃ p e : ℕ, 5 ≤ p ∧ p.Prime ∧ 0 < e ∧ n = 3 * p ^ e + 1 ∧ 4 ∣ n
+
+/-- Copied word for word from `GapLaws.lean`. -/
+def CoveredR4 (n j : ℕ) : Prop :=
+  CoveredMore n j ∨ (16 ≤ n ∧ (HalfPrimePowerRow n ∨ ThreePrimePowerRow n)) ∨
+  (8 ≤ n ∧ 2 ∣ n ∧ ¬ (n - 1) ∣ 3 * (n - 2 * j - 1) * (n - 2 * j + 1))
+
+end GapLaws
+
+/-! ## The version 0.4.0 statements, copied word for word from `GapLaws.lean` -/
+
+/-- The statement of `odd_part_gap_law_thm` (`GapLaws.lean`), copied word for word. -/
+theorem odd_part_gap_law (n j d u k : ℕ) (hj : 4 ≤ j) (hd : n = 2 * j + d)
+    (hu : u * 2 ^ k = n) (hodd : Odd u)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    u ∣ 3 * d := by
+  sorry
+
+/-- The statement of `even_gap_law_thm` (`GapLaws.lean`), copied word for word. -/
+theorem even_gap_law (n j d : ℕ) (hn : 8 ≤ n) (hj : 4 ≤ j) (he : 2 ∣ n)
+    (hd : n = 2 * j + d)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    2 ≤ d ∧ (n - 1) ∣ 3 * (d - 1) * (d + 1) := by
+  sorry
+
+/-- The statement of `half_gap_law_thm` (`GapLaws.lean`), copied word for word. -/
+theorem half_gap_law (n j d u k : ℕ) (hj : 4 ≤ j) (hd : n = 2 * j + d)
+    (hu : u * 2 ^ k = n - 2) (hodd : Odd u)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    u ∣ 3 * d * (d - 2) * (d + 2) := by
+  sorry
+
+/-- The statement of `half_prime_power_row_thm` (`GapLaws.lean`), copied word for word. -/
+theorem half_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (hn : n = 2 * p ^ e + 2) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `three_prime_power_row_thm` (`GapLaws.lean`), copied word for word. -/
+theorem three_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (hn : n = 3 * p ^ e + 1) (h4 : 4 ∣ n) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `covered_r4_thm` (`GapLaws.lean`), copied word for word. -/
+theorem covered_r4 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR4 n j) : Common n 3 j := by
   sorry
 
 end Farm699

@@ -3,24 +3,27 @@ module
 public import Bridge
 public import I3Families
 public import Uniform
+public import GapLaws
 
 /-!
 # Solution: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
-Proves the twenty-four theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
+Proves the thirty theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
 the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
 `center_thm`, `offFour_thm` and `centerAll_thm` (`Center699.lean`), `split_thm` (`Witnesses.lean`),
 `goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
 (`Bridge.lean`), `shape_dvd_thm`, `coprime_dvd_choose_thm`, `large_divisor_family_thm`,
 `strict_large_divisor_thm`, `prime_power_family_thm`, `lucas_witness_thm`, `radical_family_thm` and
-`squarefree_family_thm` (`Uniform.lean`), and `three_power_row_thm`, `prime_power_row_thm`,
-`odd_part_row_thm`, `off_sixteen_thm` and `covered_more_thm` (`I3Families.lean`), over the
+`squarefree_family_thm` (`Uniform.lean`), `three_power_row_thm`, `prime_power_row_thm`,
+`odd_part_row_thm`, `off_sixteen_thm` and `covered_more_thm` (`I3Families.lean`), and
+`odd_part_gap_law_thm`, `even_gap_law_thm`, `half_gap_law_thm`, `half_prime_power_row_thm`,
+`three_prime_power_row_thm` and `covered_r4_thm` (`GapLaws.lean`), over the
 definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region` (`Witnesses.lean`),
-`Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`) and `CoveredMore`
-(`I3Families.lean`). The
+`Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`), `CoveredMore`
+(`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`). The
 statements are the same as in `Challenge.lean`, and the definitions they mention are those of the
 files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in this
-file or in anything it imports, and the twenty-four theorems depend only on `propext`,
+file or in anything it imports, and the thirty theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -164,6 +167,51 @@ theorem off_sixteen (n j : ℕ) (hn : 8 ≤ n) (h4 : 4 ∣ n) (h16 : ¬ 16 ∣ n
 theorem covered_more (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2)
     (hc : CoveredMore n j) : Common n 3 j :=
   covered_more_thm n j hj hn hc
+
+/-! ## The version 0.4.0 theorems, from `GapLaws.lean` -/
+
+/-- Proved from `odd_part_gap_law_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem odd_part_gap_law (n j d u k : ℕ) (hj : 4 ≤ j) (hd : n = 2 * j + d)
+    (hu : u * 2 ^ k = n) (hodd : Odd u)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    u ∣ 3 * d :=
+  odd_part_gap_law_thm n j d u k hj hd hu hodd bad
+
+
+/-- Proved from `even_gap_law_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem even_gap_law (n j d : ℕ) (hn : 8 ≤ n) (hj : 4 ≤ j) (he : 2 ∣ n)
+    (hd : n = 2 * j + d)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    2 ≤ d ∧ (n - 1) ∣ 3 * (d - 1) * (d + 1) :=
+  even_gap_law_thm n j d hn hj he hd bad
+
+
+/-- Proved from `half_gap_law_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem half_gap_law (n j d u k : ℕ) (hj : 4 ≤ j) (hd : n = 2 * j + d)
+    (hu : u * 2 ^ k = n - 2) (hodd : Odd u)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j)) :
+    u ∣ 3 * d * (d - 2) * (d + 2) :=
+  half_gap_law_thm n j d u k hj hd hu hodd bad
+
+
+/-- Proved from `half_prime_power_row_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem half_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (hn : n = 2 * p ^ e + 2) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  half_prime_power_row_thm n j p e hp hp5 he hn h16 hj h2
+
+
+/-- Proved from `three_prime_power_row_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem three_prime_power_row (n j p e : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (hn : n = 3 * p ^ e + 1) (h4 : 4 ∣ n) (h16 : 16 ≤ n) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  three_prime_power_row_thm n j p e hp hp5 he hn h4 h16 hj h2
+
+
+/-- Proved from `covered_r4_thm` (`GapLaws.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_r4 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR4 n j) : Common n 3 j :=
+  covered_r4_thm n j hj hn hc
+
 
 end Farm699
 

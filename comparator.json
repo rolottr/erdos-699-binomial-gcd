@@ -25,7 +25,13 @@
     "Farm699.prime_power_row",
     "Farm699.odd_part_row",
     "Farm699.off_sixteen",
-    "Farm699.covered_more"
+    "Farm699.covered_more",
+    "Farm699.odd_part_gap_law",
+    "Farm699.even_gap_law",
+    "Farm699.half_gap_law",
+    "Farm699.half_prime_power_row",
+    "Farm699.three_prime_power_row",
+    "Farm699.covered_r4"
   ],
   "permitted_axioms": [
     "propext",
