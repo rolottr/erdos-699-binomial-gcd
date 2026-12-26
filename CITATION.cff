@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699"
 type: software
-version: "0.6.0"
+version: "0.6.1"
 date-released: "2026-12-26"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-699-binomial-gcd"

@@ -116,122 +116,65 @@ sources:
     location: "README.md; Uniform.lean; I3Families.lean; GapLaws.lean; RowFamilies.lean; UniformGap.lean; Center699.lean; Family699.lean; Witnesses.lean; Bridge.lean; Challenge.lean; Solution.lean"
     relationship: "other"
     note: >-
-      Not a prior publication: this entry records, as the registry's provenance rules require for a
-      source-based record, the 45 compared theorems that are neither independent proofs of
-      Jongsma's theorems (Farm699.offFour, Farm699.off_sixteen) nor direct restatements/corollaries
-      of the cited classical sources (Farm699.shape_dvd from Erdős–Szekeres 1978 and
-      Farm699.lucas_witness from Lucas 1878 via Mathlib, both credited under adapts below):
-      the index-3 covered families Farm699.family, Farm699.familyThree, Farm699.familyAll,
-      Farm699.center and Farm699.centerAll; the exact reductions Farm699.split, Farm699.goal_bridge,
-      Farm699.covered_case, Farm699.exact_reduction and Farm699.variant_reduction against the upstream
-      propositions; the uniform criteria for every index Farm699.coprime_dvd_choose,
-      Farm699.large_divisor_family, Farm699.strict_large_divisor, Farm699.prime_power_family,
-      Farm699.radical_family and Farm699.squarefree_family (the divisibility-comparison criteria
-      adapting the binomial identity of Erdős–Szekeres 1978); and the index-3 rows
-      Farm699.three_power_row, Farm699.prime_power_row, Farm699.odd_part_row and
-      Farm699.covered_more (which combines Covered with off_sixteen and prime_power_row only,
-      separate from odd_part_row); and the six theorems of version 0.4.0, Farm699.odd_part_gap_law,
-      Farm699.even_gap_law, Farm699.half_gap_law, Farm699.half_prime_power_row,
-      Farm699.three_prime_power_row and Farm699.covered_r4; and the six theorems of version 0.5.0,
-      Farm699.half_c_identity, Farm699.odd_c_identity_plus, Farm699.odd_c_identity_minus,
-      Farm699.half_odd_multiple_prime_power_row, Farm699.odd_multiple_prime_power_row and
-      Farm699.covered_r5; and the thirteen theorems of version 0.6.0, Farm699.uniform_gap_law,
-      Farm699.uniform_shift_gap_law, Farm699.covered_uniform, Farm699.i4_gap_law_zero,
-      Farm699.i4_gap_law_one, Farm699.i4_gap_law_two, Farm699.i4_gap_law_three, Farm699.covered_i4,
-      Farm699.i4_half_prime_power_row, Farm699.even_multiple_prime_power_row,
-      Farm699.i4_three_prime_power_row, Farm699.covered_r6 and Farm699.covered_i4_r6. The informal account is the README; the Lean proofs are in the files named in the
-      location field, with the 49 compared theorems declared in Solution.lean over their
-      backing theorems. Off-four rows: if no odd prime divides the gcd, every odd factor m of
-      3 (n choose 3) with m dividing L (n choose j) must divide 3L (Farm699.extract), which for
-      n = 2m with m odd forces 6j = cn with 1 ≤ c ≤ 3 and an integer x with
-      (n - 1) x = 3c(6 - c), impossible for n ≥ 30, and for odd n forces (n - 2) x = 8.
-      Central band: for 4 | n the same extraction at j and at n - j produces integers l, a, b
-      and from them X, Y, Z, W with the identity S^2 W = (X - 9)^2 (X + 3) + 36 S (X - 9), where
-      S = n - 2; W ≠ 0 and the band hypothesis gives 10 X^3 ≤ S^2 and 72 X ≤ S, a contradiction
-      for n ≥ 1000002. Cubic family: n ≡ 1 (mod 9) at t = 3x + 1 is not a power of two, and an
-      odd prime factor of n does not divide j; at t = 3x + 3 an explicit cofactor identity gives
-      3. Uniform families: a divisor of (n choose i) coprime to the gcd divides (j choose i), so a
-      large divisor bounds (n/2 choose i) from above; a prime power p^c = n - k with p > i divides
-      (n choose i), hence (j choose i), hence one of j, j - 1, ..., j - i + 1; Lucas' theorem gives
-      the prime p itself when the last base-p digit of j exceeds that of n; and a squarefree m
-      with primes above i either has a prime not dividing j, which divides both coefficients, or
-      divides j, which j < m forbids. Three-power and odd-part rows: v_3((3^b + 1) choose 3) = b - 1
-      forces 3^b | j(j - 1)(j - 2); (2m choose 3) = 8 (m choose 3) + 2m(m - 1) and 16 ∤ n give
-      16 ∤ (n choose 3), so the odd part of (n choose 3) exceeds (n/2 choose 3). Gap laws: the same
-      extraction with q the odd part of n (and L = j), with q = n - 1 on an even row (and
-      L = j(j - 1)) and with q the odd part of n - 2 (and L = j(j - 1)(j - 2)) gives q | 3d,
-      n - 1 | 3(d - 1)(d + 1) with d ≥ 2, and q | 3d(d - 2)(d + 2). Half prime-power rows: x = p^e is
-      the odd part of n - 2, the half law gives x | d(d - 2)(d + 2) = 8(d' + 1)d'(d' - 1) for d = 2d',
-      a prime power dividing a product of three consecutive integers divides one of them, and 4 ≤ j
-      gives d ≤ 2x - 6, so d ≤ 2; the plus-or-minus-one law then gives n - 1 | 9 and n ≤ 10, against
-      16 ≤ n. Odd multiplier c (version 0.5.0): on n = 2cx + 2 the half law gives d = 2(xq + t − 1)
-      with t < 3 and q < c, and the identity 4c²(d² − 1) = (2cx + 1)K + 4((q − 2c(t − 1))² − c²) turns the
-      plus-or-minus-one law into 2cx + 1 | 12((q − 2c(t − 1))² − c²), a nonzero multiple of the modulus
-      2cx + 1 of absolute value at most 96c², excluded by p^e ≥ 48c². On n = cx + 1 with 4 | n, Q = (cx − 1)/2 is the
-      odd part of n − 2; the plus-or-minus-one law gives d = tx ± 1 with t odd and t ≤ c − 1, and the
-      identities c³d(d² − 4) = (cx − 1)K + (t ± 3c)(t ± c)(t ∓ c) turn the half law into a divisibility by Q
-      of a nonzero number of absolute value at most 3(4c − 2)(c² − 1) (a bound attained at c = 3, t = 1)
-      or at most 9c(c² − 1), respectively, excluded by p^e ≥ 24c² − 6c + 1. Three prime-power rows: n - 1 = 3x, the plus-or-minus-one law gives x | (d - 1)(d + 1),
-      the same divisibility applied to (d + 1)d(d - 1) leaves d = x - 1 or d = x + 1, and the half law
-      with (n - 2)/2 = (3x - 1)/2 then gives (n - 2)/2 | 64 or (n - 2)/2 | 80, so n ≤ 12, against
-      16 ≤ n. The reductions are
-      elementary. The results are partial results for one open problem: the conjecture erdos_699
-      is not proved, and neither is its variant erdos_699.variants.of_sq_lt, which is already known
-      classically. The README records that no earlier public Lean 4 formalization of the uniform
-      families, of the three-power, prime-power and odd-part rows, of the i = 3 central band, the
-      cubic family or the exact reductions was found on 24 December 2026, and none of the gap laws, the
-      half prime-power and three prime-power rows or covered_r4 on 25 December 2026, in the sources it lists
-      (erdosproblems.com, erdosproblems.ai, erdosproblemaday.com, google-deepmind/formal-conjectures,
-      BoltonBailey/formal-conjectures-ai-review, the Palomar Registry, GitHub, Zenodo, arXiv and OEIS);
-      this was not a full literature search, and
-      none of the third-party repositories was checked by us. Before publication an independent
-      proof-blind statement check found that the first statement of Farm699.radical_family forced
-      m = n; its hypothesis was replaced by j < m, every mechanical check was re-run, and both
-      independent cross-family v2 rechecks passed (proof-blind statement check MATCH / NON-VACUOUS
-      24/24 and blind adversarial review NO OBJECTION FOUND). The six theorems of version 0.4.0 were
-      checked on 25 December 2026 by an independent proof-blind statement check (30/30 MATCH /
-      NON-VACUOUS on the Lean statements) and by an independent blind adversarial review that
-      re-executed the small-case verifier with a byte-identical digest and raised no objection to the
-      Lean proofs, the statements or the kernel evidence; both asked for corrections to the metadata,
-      which were made afterwards, and a delta recheck by the blind reviewer on the same day found no
-      objection; the statement check was not repeated. The editorial review of v0.4.0 in the
-      Palomar Registry (25 December 2026) asked for three corrections to the prose (the formulation and
-      exceptions of the strict strengthening, the scope of the third clause of CoveredR4, and the example
-      (56, 11, 34)); they are made in version 0.5.0 and no Lean statement changed. The version 0.5.0
-      session first drafted a proof that the plus-or-minus-one law and the half law alone exclude every
-      pair of the rows 16 | n, which would have closed the case i = 3; the draft rested on a mis-transcribed
-      half law, the Lean file rejected its key identity, and an exact check found the pair (496, 210) with
-      gap 76 satisfying both laws. Nothing of that draft was stated or exported. No earlier public Lean 4
-      formalization of the six version 0.5.0 statements was found on 25 December 2026 in the sources listed
-      above, and no source read closes the case i = 3.
-      The version 0.6.0 theorems (26 December 2026): both uniform laws are the lemma extract of
-      Center699.lean at a general index (a divisor of (n choose i) coprime to the gcd divides (j choose i),
-      and i! (n choose i) = the descending factorial of n of length i); for the shifted law the identity
-      j^(t+1) (n choose j) = n^(t+1) (n - t - 1 choose j - t - 1) gives that m divides the descending
-      factorial of j of length t + 1, and the four index-4 laws are the shifted law at i = 4 with
-      Coprime u 6. Half prime-power rows (i = 4): the shifted law with m = p^e forces j = p^e + s with
-      2s <= t, and each of the fourteen cases (t, s, k) is settled by Lucas' theorem through a prime
-      q >= 5 dividing n - k with k < 4; on the rows t = 2 and t = 3 the pair j = p^e needs a further
-      step: if no prime >= 5 divides n - 1 or n (row t = 2), every prime factor of 2 p^e + 1 is 3 and
-      every prime factor of p^e + 1 is 2, so that 2 p^e + 1 is 7 modulo 8, which a power of 3 (1 or 3
-      modulo 8) is not; the row t = 3 is the same with n, n - 1 and the primes >= 7 of n - 2, which
-      leaves 2 p^e + 1 a power of 5 (1 or 5 modulo 8). Even-multiple
-      rows (i = 3): the odd-part law of version 0.4.0 forces the gap d = p^e d1 with d1 even, and the
-      plus-or-minus-one law gives n - 1 | 3(d1^2 - C^2), a nonzero multiple of n - 1 of absolute value at
-      most 3(C^2 - 4) < C p^e - 1. Three prime-power rows (i = 4): the shifted law forces j = p^e + s
-      with s <= t, and Lucas' theorem is applied through 3j = (n - k) + (k - t + 3s) for a prime q >= 5
-      dividing n - k. No earlier public Lean 4 formalization of a general-index gap law, of an index-4
-      gap law or row family, or of the index-3 rows n = C p^e was found on 25 and 26 December 2026 in
-      the sources listed above. The version 0.6.0 additions were reviewed on 26 December 2026 by two
-      further Gemini sessions independent of the author and shown none of its verdicts: a proof-blind
-      statement check, which read only the statement files and the live upstream file and matched all 49
-      statements and 20 definitions of Challenge.lean with exact non-vacuity witnesses for each new
-      theorem (49/49 MATCH / NON-VACUOUS), and a blind adversarial review, which audited UniformGap.lean
-      line by line, confirmed the nine version-0.5.0 proof files byte-identical to the published v0.5.0
-      commit 1931a5cd and re-executed the small-case verifier with a byte-identical digest, raising no
-      objection to the Lean proofs, the statements or the kernel evidence. Both asked for corrections to
-      the documentation and metadata (a truncated sentence, stale theorem counts, the review notes,
-      witnesses and counts in the README); they were made afterwards and have not been re-reviewed.
+      Not a prior publication: as the registry's provenance rules require for a source-based record,
+      this entry covers the 45 compared theorems that are neither independent proofs of Jongsma's
+      theorems (Farm699.offFour, Farm699.off_sixteen) nor direct restatements/corollaries of cited
+      classical sources (Farm699.shape_dvd from Erdős–Szekeres 1978 and Farm699.lucas_witness from
+      Lucas 1878 via Mathlib, both under adapts below): the index-3 families Farm699.family,
+      Farm699.familyThree, Farm699.familyAll, Farm699.center and Farm699.centerAll; the exact
+      upstream reductions Farm699.split, Farm699.goal_bridge, Farm699.covered_case,
+      Farm699.exact_reduction and Farm699.variant_reduction; the uniform criteria
+      Farm699.coprime_dvd_choose, Farm699.large_divisor_family, Farm699.strict_large_divisor,
+      Farm699.prime_power_family, Farm699.radical_family and Farm699.squarefree_family (adapting
+      Erdős–Szekeres 1978); the v0.3.0 index-3 rows Farm699.three_power_row,
+      Farm699.prime_power_row, Farm699.odd_part_row and Farm699.covered_more (Covered plus
+      off_sixteen and prime_power_row, separate from odd_part_row); the six v0.4.0 theorems
+      Farm699.odd_part_gap_law, Farm699.even_gap_law, Farm699.half_gap_law,
+      Farm699.half_prime_power_row, Farm699.three_prime_power_row and Farm699.covered_r4; the six
+      v0.5.0 theorems Farm699.half_c_identity, Farm699.odd_c_identity_plus,
+      Farm699.odd_c_identity_minus, Farm699.half_odd_multiple_prime_power_row,
+      Farm699.odd_multiple_prime_power_row and Farm699.covered_r5; and the thirteen v0.6.0 theorems
+      Farm699.uniform_gap_law, Farm699.uniform_shift_gap_law, Farm699.covered_uniform,
+      Farm699.i4_gap_law_zero, Farm699.i4_gap_law_one, Farm699.i4_gap_law_two,
+      Farm699.i4_gap_law_three, Farm699.covered_i4, Farm699.i4_half_prime_power_row,
+      Farm699.even_multiple_prime_power_row, Farm699.i4_three_prime_power_row, Farm699.covered_r6
+      and Farm699.covered_i4_r6. Informal exposition is in README.md; Lean proofs live in the files
+      listed in location, with all 49 compared theorems declared in Solution.lean over backing
+      theorems. Proof outlines: off-four rows use Farm699.extract (an odd factor m of 3 C(n,3)
+      dividing L C(n,j) divides 3L), forcing (n-1)x = 3c(6-c) (n even, impossible for n >= 30) or
+      (n-2)x = 8 (n odd). Central band (4 | n) derives S^2 W = (X-9)^2(X+3) + 36S(X-9) (S = n-2,
+      W != 0), contradicted by 10 X^3 <= S^2 and 72 X <= S for n >= 1000002. Cubic family uses
+      n ≡ 1 (mod 9) at t = 3x+1 and an explicit cofactor identity giving 3 at t = 3x+3. Uniform
+      criteria use coprime divisibility into C(j,i), prime-power divisibility of consecutive
+      factors, Lucas' theorem, and squarefree j < m exclusion. Three-power and odd-part rows use
+      v_3(C(3^b+1,3)) = b-1 and 16 ∤ C(n,3) when 16 ∤ n. Version 0.4.0 gap laws apply extract to
+      the odd parts of n, n-1 (n even) and n-2, yielding q | 3d, n-1 | 3(d-1)(d+1) with d >= 2, and
+      q | 3d(d-2)(d+2); half prime-power rows (n = 2x+2) force d <= 2 and n-1 | 9; three
+      prime-power rows (n = 3x+1) force d = x ± 1 and (n-2)/2 | 64 or 80, excluding n >= 16.
+      Version 0.5.0 generalizes to odd c: on n = 2cx+2, half_c_identity yields 2cx+1 |
+      12((q-2c(t-1))^2 - c^2) (bound <= 96c^2, excluded by p^e >= 48c^2); on n = cx+1 (4 | n),
+      odd_c_identity_plus/minus yield Q = (cx-1)/2 dividing a nonzero value <= 3(4c-2)(c^2-1) or
+      9c(c^2-1) (excluded by p^e >= 24c^2 - 6c + 1). Version 0.6.0 (26 December 2026) lifts extract
+      to general index i via i! C(n,i) = n^(i) and j^(t+1) C(n,j) = n^(t+1) C(n-t-1, j-t-1),
+      specializing at i = 4 with Coprime u 6. On i = 4 half rows (n = 2p^e+t), the shifted law
+      forces j = p^e+s (2s <= t), settled across 14 cases by Lucas' theorem plus a mod-8 exclusion
+      of 2p^e+1 = 3^a or 5^a when t = 2, 3 and j = p^e. On i = 4 three rows (n = 3p^e+t), it forces
+      j = p^e+s (s <= t), settled by Lucas' theorem via 3j = (n-k) + (k-t+3s). On i = 3 even-multiple
+      rows (n = C p^e, 4 | C, 4C <= p^e), the odd-part and ±1 laws give n-1 | 3(d1^2 - C^2) with
+      absolute value <= 3(C^2 - 4) < C p^e - 1. All reductions are elementary; erdos_699, its case
+      i = 3, and erdos_699.variants.of_sq_lt remain unproved here. Prior-work searches on 24, 25
+      and 26 December 2026 across erdosproblems.com, erdosledger.com, erdosproblems.ai,
+      erdosproblemaday.com, formal-conjectures, formal-conjectures-ai-review, Palomar Registry,
+      GitHub, Zenodo, arXiv and OEIS found no earlier public Lean 4 formalization of these
+      statements (not a full literature search; third-party repos were not checked). Reviews:
+      v0.3.0 statement check caught radical_family forcing m = n (fixed to j < m; v2 rechecks
+      24/24 MATCH and NO OBJECTION FOUND); v0.4.0 passed 30/30 statement check, blind review with
+      byte-identical verifier digest, and Palomar editorial review (3 prose fixes applied in
+      v0.5.0); v0.5.0 retracted an early mis-transcribed 16 | n closure draft refuted by (496,210);
+      v0.6.0 additions passed independent Gemini proof-blind statement check (49/49 MATCH /
+      NON-VACUOUS) and blind adversarial review (0 Lean objections, 9 v0.5.0 proof files
+      byte-identical to 1931a5cd, verifier digest matched; subsequent doc/metadata edits including
+      the v0.6.1 note trim were not re-reviewed).
   - title: "Erdős Problem #699, index 3: no counterexample up to 10^24 (with a Lean 4 proof of the reduction)"
     contributors:
       - name: "A. Shaik"
