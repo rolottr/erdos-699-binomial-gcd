@@ -5,11 +5,12 @@ public import I3Families
 public import Uniform
 public import GapLaws
 public import RowFamilies
+public import UniformGap
 
 /-!
 # Solution: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
-Proves the thirty-six theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
+Proves the forty-nine theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
 the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
 `center_thm`, `offFour_thm` and `centerAll_thm` (`Center699.lean`), `split_thm` (`Witnesses.lean`),
 `goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
@@ -20,14 +21,19 @@ the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm
 `odd_part_gap_law_thm`, `even_gap_law_thm`, `half_gap_law_thm`, `half_prime_power_row_thm`,
 `three_prime_power_row_thm` and `covered_r4_thm` (`GapLaws.lean`), and `half_c_identity_thm`,
 `odd_c_identity_plus_thm`, `odd_c_identity_minus_thm`, `half_odd_multiple_prime_power_row_thm`,
-`odd_multiple_prime_power_row_thm` and `covered_r5_thm` (`RowFamilies.lean`), over the
+`odd_multiple_prime_power_row_thm` and `covered_r5_thm` (`RowFamilies.lean`), and `uniform_gap_law_thm`,
+`uniform_shift_gap_law_thm`, `covered_uniform_thm`, `i4_gap_law_zero_thm`, `i4_gap_law_one_thm`,
+`i4_gap_law_two_thm`, `i4_gap_law_three_thm`, `covered_i4_thm`, `i4_half_prime_power_row_thm`,
+`even_multiple_prime_power_row_thm`, `i4_three_prime_power_row_thm`, `covered_r6_thm` and
+`covered_i4_r6_thm` (`UniformGap.lean`), over the
 definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region` (`Witnesses.lean`),
 `Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`), `CoveredMore`
-(`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`) and `CoveredR5`
-(`RowFamilies.lean`). The
+(`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`), `CoveredR5`
+(`RowFamilies.lean`), and `CoveredU`, `CoveredI4`, `EvenMultiplePrimePowerRow`, `CoveredR6`,
+`HalfPrimePowerRowI4`, `ThreePrimePowerRowI4` and `CoveredI4R6` (`UniformGap.lean`). The
 statements are the same as in `Challenge.lean`, and the definitions they mention are those of the
 files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in this
-file or in anything it imports, and the thirty-six theorems depend only on `propext`,
+file or in anything it imports, and the forty-nine theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -262,6 +268,96 @@ theorem odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd
 /-- Proved from `covered_r5_thm` (`RowFamilies.lean`); the statement is that of `Challenge.lean`. -/
 theorem covered_r5 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR5 n j) : Common n 3 j :=
   covered_r5_thm n j hj hn hc
+
+
+/-! ## The version 0.6.0 theorems, from `UniformGap.lean` -/
+
+/-- Proved from `uniform_gap_law_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem uniform_gap_law (n i j m : ℕ) (hij : i ≤ j) (hm : m ∣ n.descFactorial i)
+    (hpr : ∀ q, q.Prime → q ∣ m → i < q)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    m ∣ j.descFactorial i :=
+  uniform_gap_law_thm n i j m hij hm hpr bad
+
+
+/-- Proved from `uniform_shift_gap_law_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem uniform_shift_gap_law (n i j t m : ℕ) (hti : t < i) (hij : i ≤ j) (hm : m ∣ n - t)
+    (hpr : ∀ q, q.Prime → q ∣ m → i < q)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    m ∣ j.descFactorial (t + 1) :=
+  uniform_shift_gap_law_thm n i j t m hti hij hm hpr bad
+
+
+/-- Proved from `covered_uniform_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_uniform (n i j : ℕ) (hij : i ≤ j) (hc : CoveredU n i j) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  covered_uniform_thm n i j hij hc
+
+
+/-- Proved from `i4_gap_law_zero_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_gap_law_zero (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j :=
+  i4_gap_law_zero_thm n j u hj hu hc bad
+
+
+/-- Proved from `i4_gap_law_one_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_gap_law_one (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 1) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) :=
+  i4_gap_law_one_thm n j u hj hu hc bad
+
+
+/-- Proved from `i4_gap_law_two_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_gap_law_two (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 2) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) * (j - 2) :=
+  i4_gap_law_two_thm n j u hj hu hc bad
+
+
+/-- Proved from `i4_gap_law_three_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_gap_law_three (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 3) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) * (j - 2) * (j - 3) :=
+  i4_gap_law_three_thm n j u hj hu hc bad
+
+
+/-- Proved from `covered_i4_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_i4 (n j : ℕ) (hj : 4 ≤ j) (hc : CoveredI4 n j) :
+    ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  covered_i4_thm n j hj hc
+
+
+/-- Proved from `i4_half_prime_power_row_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_half_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (ht : t < 4) (hn : n = 2 * p ^ e + t) (hj : 5 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  i4_half_prime_power_row_thm n j p e t hp hp5 he ht hn hj h2
+
+
+/-- Proved from `even_multiple_prime_power_row_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem even_multiple_prime_power_row (n j C p e : ℕ) (hC : 4 ∣ C) (hp : p.Prime) (hp5 : 5 ≤ p)
+    (he : 0 < e) (hx : 4 * C ≤ p ^ e) (hn : n = C * p ^ e) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  even_multiple_prime_power_row_thm n j C p e hC hp hp5 he hx hn hj h2
+
+
+/-- Proved from `i4_three_prime_power_row_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem i4_three_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (ht : t < 4) (hn : n = 3 * p ^ e + t) (hj : 5 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  i4_three_prime_power_row_thm n j p e t hp hp5 he ht hn hj h2
+
+
+/-- Proved from `covered_r6_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_r6 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR6 n j) : Common n 3 j :=
+  covered_r6_thm n j hj hn hc
+
+
+/-- Proved from `covered_i4_r6_thm` (`UniformGap.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_i4_r6 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R6 n j) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  covered_i4_r6_thm n j hj h2 hc
 
 
 end Farm699

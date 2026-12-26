@@ -18,24 +18,24 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== elaborating Challenge.lean (exactly 36 deliberate sorry warnings, nothing else)"
+echo "== elaborating Challenge.lean (exactly 49 deliberate sorry warnings, nothing else)"
 rc=0
 lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 cat "$tmp/challenge.log"
 [ "$rc" -eq 0 ] || { echo "FAIL: Challenge.lean did not elaborate (exit $rc)"; exit 1; }
 n_sorry="$(grep -cE "declaration uses .sorry." "$tmp/challenge.log" || true)"
-[ "$n_sorry" -eq 36 ] || { echo "FAIL: expected 36 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
+[ "$n_sorry" -eq 49 ] || { echo "FAIL: expected 49 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
 if grep -E "error|warning" "$tmp/challenge.log" | grep -Ev "declaration uses .sorry." | grep -q .; then
   echo "FAIL: unexpected diagnostics in Challenge.lean"
   exit 1
 fi
-echo "PASS: Challenge.lean elaborates with exactly the 36 statement holes"
+echo "PASS: Challenge.lean elaborates with exactly the 49 statement holes"
 
 echo "== building the proof modules and Solution (single-threaded)"
-LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Pinned Witnesses Family699 Center699 Bridge Uniform I3Families GapLaws RowFamilies
+LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Pinned Witnesses Family699 Center699 Bridge Uniform I3Families GapLaws RowFamilies UniformGap
 LEAN_NUM_THREADS="$LEAN_NUM_THREADS" lake build Solution
 
-echo "== running Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit of the 36 public and 36 backing theorems)"
+echo "== running Lean 4 gate (source scan, build, pinned packages, leanchecker kernel replay, out-of-band axiom audit of the 49 public and 49 backing theorems)"
 python3 -B scripts/lean_gate.py \
   --root "$PWD" \
   --module Pinned \
@@ -47,6 +47,7 @@ python3 -B scripts/lean_gate.py \
   --module I3Families \
   --module GapLaws \
   --module RowFamilies \
+  --module UniformGap \
   --module Solution \
   --theorem Farm699.family \
   --theorem Farm699.familyThree \
@@ -84,6 +85,19 @@ python3 -B scripts/lean_gate.py \
   --theorem Farm699.half_odd_multiple_prime_power_row \
   --theorem Farm699.odd_multiple_prime_power_row \
   --theorem Farm699.covered_r5 \
+  --theorem Farm699.uniform_gap_law \
+  --theorem Farm699.uniform_shift_gap_law \
+  --theorem Farm699.covered_uniform \
+  --theorem Farm699.i4_gap_law_zero \
+  --theorem Farm699.i4_gap_law_one \
+  --theorem Farm699.i4_gap_law_two \
+  --theorem Farm699.i4_gap_law_three \
+  --theorem Farm699.covered_i4 \
+  --theorem Farm699.i4_half_prime_power_row \
+  --theorem Farm699.even_multiple_prime_power_row \
+  --theorem Farm699.i4_three_prime_power_row \
+  --theorem Farm699.covered_r6 \
+  --theorem Farm699.covered_i4_r6 \
   --theorem Farm699.family_thm \
   --theorem Farm699.familyThree_thm \
   --theorem Farm699.familyAll_thm \
@@ -119,6 +133,19 @@ python3 -B scripts/lean_gate.py \
   --theorem Farm699.odd_c_identity_minus_thm \
   --theorem Farm699.half_odd_multiple_prime_power_row_thm \
   --theorem Farm699.odd_multiple_prime_power_row_thm \
-  --theorem Farm699.covered_r5_thm
+  --theorem Farm699.covered_r5_thm \
+  --theorem Farm699.uniform_gap_law_thm \
+  --theorem Farm699.uniform_shift_gap_law_thm \
+  --theorem Farm699.covered_uniform_thm \
+  --theorem Farm699.i4_gap_law_zero_thm \
+  --theorem Farm699.i4_gap_law_one_thm \
+  --theorem Farm699.i4_gap_law_two_thm \
+  --theorem Farm699.i4_gap_law_three_thm \
+  --theorem Farm699.covered_i4_thm \
+  --theorem Farm699.i4_half_prime_power_row_thm \
+  --theorem Farm699.even_multiple_prime_power_row_thm \
+  --theorem Farm699.i4_three_prime_power_row_thm \
+  --theorem Farm699.covered_r6_thm \
+  --theorem Farm699.covered_i4_r6_thm
 
 echo "RESULT: PASS"

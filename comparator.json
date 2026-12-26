@@ -37,7 +37,20 @@
     "Farm699.odd_c_identity_minus",
     "Farm699.half_odd_multiple_prime_power_row",
     "Farm699.odd_multiple_prime_power_row",
-    "Farm699.covered_r5"
+    "Farm699.covered_r5",
+    "Farm699.uniform_gap_law",
+    "Farm699.uniform_shift_gap_law",
+    "Farm699.covered_uniform",
+    "Farm699.i4_gap_law_zero",
+    "Farm699.i4_gap_law_one",
+    "Farm699.i4_gap_law_two",
+    "Farm699.i4_gap_law_three",
+    "Farm699.covered_i4",
+    "Farm699.i4_half_prime_power_row",
+    "Farm699.even_multiple_prime_power_row",
+    "Farm699.i4_three_prime_power_row",
+    "Farm699.covered_r6",
+    "Farm699.covered_i4_r6"
   ],
   "permitted_axioms": [
     "propext",

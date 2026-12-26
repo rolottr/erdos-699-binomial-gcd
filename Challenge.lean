@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Squarefree
 
@@ -18,10 +20,10 @@ of google-deepmind/formal-conjectures (commit `052e41081fc7cd924311c33dbde51b56b
 is its variant with the extra hypothesis $j^2 < n$. The conjecture is open and is **not** claimed here.
 
 This file states the eleven results of version 0.2.0, the thirteen results of version 0.3.0, the six
-results of version 0.4.0 and the six results of version 0.5.0;
+results of version 0.4.0, the six results of version 0.5.0 and the thirteen results of version 0.6.0;
 each is left as a `sorry` here and proved in `Solution.lean`. The definitions they mention are copied word for word from the project files
-(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean`, `GapLaws.lean` and `RowFamilies.lean`),
-so that this file depends on
+(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean`, `GapLaws.lean`, `RowFamilies.lean` and
+`UniformGap.lean`), so that this file depends on
 Mathlib only. Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 
 | Declaration | Meaning |
@@ -432,6 +434,151 @@ theorem odd_multiple_prime_power_row (n j c p e : ℕ) (hc1 : 1 ≤ c) (hc : Odd
 
 /-- The statement of `covered_r5_thm` (`RowFamilies.lean`), copied word for word. -/
 theorem covered_r5 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR5 n j) : Common n 3 j := by
+  sorry
+
+
+/-! ## Version 0.6.0: uniform gap laws for every index, index-4 gap laws, and full rows at index $i = 3$ and $i = 4$
+
+The statements below are copied word for word from `UniformGap.lean` (backing theorems `*_thm`).  Write $x = p^e$.
+The first two statements are gap laws at a general index: on a hypothetical counterexample $(n, i, j)$ a divisor of
+the falling factorial $n (n-1) \cdots (n-i+1)$, or of one factor $n - t$ of it, whose prime factors all exceed $i$
+divides the falling factorial of $j$ (of the same length, or of length $t + 1$). The three gap laws of version 0.4.0
+are the instances of the shifted law at $i = 3$ without their factor $3$. `covered_uniform` is the contrapositive of
+the shifted law for every index, and `covered_i4` the contrapositive of the four index-4 laws. The statements
+`i4_half_prime_power_row` and `i4_three_prime_power_row` are full rows at index $4$: on $n = 2 p^e + t$ and on
+$n = 3 p^e + t$, with $p \ge 5$ prime, $e \ge 1$ and $t < 4$, every pair $5 \le j \le n/2$ is settled (a prime
+$\ge 4$ divides the gcd). `even_multiple_prime_power_row` is a full row at index $3$: on $n = C p^e$ with
+$4 \mid C$ and $4C \le p^e$ every pair $4 \le j \le n/2$ is settled (a prime $\ge 3$ divides the gcd). The last
+two statements collect these rows with the pair-level criteria: `covered_i4_r6` with `CoveredI4` at index $4$, and
+`covered_r6` with `CoveredR5` at index $3$. The case $i = 3$ of the conjecture is **not** closed, and the full
+conjecture `Original` remains open.
+
+| Declaration | Meaning |
+|---|---|
+| `Farm699.uniform_gap_law` | `m ∣ n.descFactorial i`, primes of `m` above `i`, no prime `≥ i` in the gcd: `m ∣ j.descFactorial i` |
+| `Farm699.uniform_shift_gap_law` | `t < i`, `m ∣ n - t`, primes of `m` above `i`, no prime `≥ i` in the gcd: `m ∣ j.descFactorial (t + 1)` |
+| `Farm699.covered_uniform` | for `i ≤ j` with `CoveredU n i j`: a prime `≥ i` divides `gcd (n.choose i) (n.choose j)` |
+| `Farm699.i4_gap_law_zero` | `u ∣ n`, `Coprime u 6`, no prime `≥ 4` in the gcd at index 4: `u ∣ j` |
+| `Farm699.i4_gap_law_one` | `u ∣ n - 1`: `u ∣ j * (j - 1)` |
+| `Farm699.i4_gap_law_two` | `u ∣ n - 2`: `u ∣ j * (j - 1) * (j - 2)` |
+| `Farm699.i4_gap_law_three` | `u ∣ n - 3`: `u ∣ j * (j - 1) * (j - 2) * (j - 3)` |
+| `Farm699.covered_i4` | for `4 ≤ j` with `CoveredI4 n j`: a prime `≥ 4` divides `gcd (n.choose 4) (n.choose j)` |
+| `Farm699.i4_half_prime_power_row` | `n = 2 * p ^ e + t` with `p` a prime `≥ 5`, `e ≥ 1`, `t < 4`: a prime `≥ 4` divides the gcd at index 4 for every `5 ≤ j ≤ n / 2` |
+| `Farm699.even_multiple_prime_power_row` | `n = C * p ^ e` with `4 ∣ C`, `p` a prime `≥ 5`, `e ≥ 1`, `4 * C ≤ p ^ e`: a prime `≥ 3` divides the gcd at index 3 for every `4 ≤ j ≤ n / 2` |
+| `Farm699.i4_three_prime_power_row` | `n = 3 * p ^ e + t` with `p` a prime `≥ 5`, `e ≥ 1`, `t < 4`: a prime `≥ 4` divides the gcd at index 4 for every `5 ≤ j ≤ n / 2` |
+| `Farm699.covered_r6` | for `3 < j ≤ n / 2` with `CoveredR6 n j`: a prime `≥ 3` divides `gcd (n.choose 3) (n.choose j)` |
+| `Farm699.covered_i4_r6` | for `5 ≤ j ≤ n / 2` with `CoveredI4R6 n j`: a prime `≥ 4` divides `gcd (n.choose 4) (n.choose j)` |
+-/
+
+section UniformGap
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def CoveredU (n i j : ℕ) : Prop :=
+  ∃ t m, t < i ∧ m ∣ n - t ∧ (∀ q, q.Prime → q ∣ m → i < q) ∧ ¬ m ∣ j.descFactorial (t + 1)
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def CoveredI4 (n j : ℕ) : Prop :=
+  (∃ u, u ∣ n ∧ Nat.Coprime u 6 ∧ ¬ u ∣ j) ∨
+    (∃ u, u ∣ n - 1 ∧ Nat.Coprime u 6 ∧ ¬ u ∣ j * (j - 1)) ∨
+    (∃ u, u ∣ n - 2 ∧ Nat.Coprime u 6 ∧ ¬ u ∣ j * (j - 1) * (j - 2)) ∨
+    ∃ u, u ∣ n - 3 ∧ Nat.Coprime u 6 ∧ ¬ u ∣ j * (j - 1) * (j - 2) * (j - 3)
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def EvenMultiplePrimePowerRow (n : ℕ) : Prop :=
+  ∃ C p e, 4 ∣ C ∧ 5 ≤ p ∧ p.Prime ∧ 0 < e ∧ 4 * C ≤ p ^ e ∧ n = C * p ^ e
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def CoveredR6 (n j : ℕ) : Prop := CoveredR5 n j ∨ EvenMultiplePrimePowerRow n
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def HalfPrimePowerRowI4 (n : ℕ) : Prop :=
+  ∃ p e t, 5 ≤ p ∧ p.Prime ∧ 0 < e ∧ t < 4 ∧ n = 2 * p ^ e + t
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def ThreePrimePowerRowI4 (n : ℕ) : Prop :=
+  ∃ p e t, 5 ≤ p ∧ p.Prime ∧ 0 < e ∧ t < 4 ∧ n = 3 * p ^ e + t
+
+/-- Copied word for word from `UniformGap.lean`. -/
+def CoveredI4R6 (n j : ℕ) : Prop :=
+  CoveredI4 n j ∨ HalfPrimePowerRowI4 n ∨ ThreePrimePowerRowI4 n
+
+end UniformGap
+
+/-! ## The version 0.6.0 statements, copied word for word from `UniformGap.lean` -/
+
+/-- The statement of `uniform_gap_law_thm` (`UniformGap.lean`), copied word for word. -/
+theorem uniform_gap_law (n i j m : ℕ) (hij : i ≤ j) (hm : m ∣ n.descFactorial i)
+    (hpr : ∀ q, q.Prime → q ∣ m → i < q)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    m ∣ j.descFactorial i := by
+  sorry
+
+/-- The statement of `uniform_shift_gap_law_thm` (`UniformGap.lean`), copied word for word. -/
+theorem uniform_shift_gap_law (n i j t m : ℕ) (hti : t < i) (hij : i ≤ j) (hm : m ∣ n - t)
+    (hpr : ∀ q, q.Prime → q ∣ m → i < q)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    m ∣ j.descFactorial (t + 1) := by
+  sorry
+
+/-- The statement of `covered_uniform_thm` (`UniformGap.lean`), copied word for word. -/
+theorem covered_uniform (n i j : ℕ) (hij : i ≤ j) (hc : CoveredU n i j) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `i4_gap_law_zero_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_gap_law_zero (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j := by
+  sorry
+
+/-- The statement of `i4_gap_law_one_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_gap_law_one (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 1) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) := by
+  sorry
+
+/-- The statement of `i4_gap_law_two_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_gap_law_two (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 2) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) * (j - 2) := by
+  sorry
+
+/-- The statement of `i4_gap_law_three_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_gap_law_three (n j u : ℕ) (hj : 4 ≤ j) (hu : u ∣ n - 3) (hc : Nat.Coprime u 6)
+    (bad : ¬ ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    u ∣ j * (j - 1) * (j - 2) * (j - 3) := by
+  sorry
+
+/-- The statement of `covered_i4_thm` (`UniformGap.lean`), copied word for word. -/
+theorem covered_i4 (n j : ℕ) (hj : 4 ≤ j) (hc : CoveredI4 n j) :
+    ∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j) := by
+  sorry
+
+/-- The statement of `i4_half_prime_power_row_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_half_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (ht : t < 4) (hn : n = 2 * p ^ e + t) (hj : 5 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) := by
+  sorry
+
+/-- The statement of `even_multiple_prime_power_row_thm` (`UniformGap.lean`), copied word for word. -/
+theorem even_multiple_prime_power_row (n j C p e : ℕ) (hC : 4 ∣ C) (hp : p.Prime) (hp5 : 5 ≤ p)
+    (he : 0 < e) (hx : 4 * C ≤ p ^ e) (hn : n = C * p ^ e) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `i4_three_prime_power_row_thm` (`UniformGap.lean`), copied word for word. -/
+theorem i4_three_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (he : 0 < e)
+    (ht : t < 4) (hn : n = 3 * p ^ e + t) (hj : 5 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) := by
+  sorry
+
+/-- The statement of `covered_r6_thm` (`UniformGap.lean`), copied word for word. -/
+theorem covered_r6 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR6 n j) : Common n 3 j := by
+  sorry
+
+/-- The statement of `covered_i4_r6_thm` (`UniformGap.lean`), copied word for word. -/
+theorem covered_i4_r6 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R6 n j) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) := by
   sorry
 
 end Farm699
