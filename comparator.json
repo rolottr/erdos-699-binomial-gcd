@@ -50,7 +50,16 @@
     "Farm699.even_multiple_prime_power_row",
     "Farm699.i4_three_prime_power_row",
     "Farm699.covered_r6",
-    "Farm699.covered_i4_r6"
+    "Farm699.covered_i4_r6",
+    "Farm699.lucas_witness_self",
+    "Farm699.large_divisor_successor_row",
+    "Farm699.large_odd_divisor_row",
+    "Farm699.large_odd_divisor_row_of_bound",
+    "Farm699.i5_half_prime_power_row",
+    "Farm699.i5_half_power_midpoint",
+    "Farm699.covered_r7",
+    "Farm699.covered_i4_r7",
+    "Farm699.covered_i5_r7"
   ],
   "permitted_axioms": [
     "propext",

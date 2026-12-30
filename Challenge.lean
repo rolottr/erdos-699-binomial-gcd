@@ -20,10 +20,11 @@ of google-deepmind/formal-conjectures (commit `052e41081fc7cd924311c33dbde51b56b
 is its variant with the extra hypothesis $j^2 < n$. The conjecture is open and is **not** claimed here.
 
 This file states the eleven results of version 0.2.0, the thirteen results of version 0.3.0, the six
-results of version 0.4.0, the six results of version 0.5.0 and the thirteen results of version 0.6.0;
+results of version 0.4.0, the six results of version 0.5.0, the thirteen results of version 0.6.0 and the nine results
+of version 0.7.0;
 each is left as a `sorry` here and proved in `Solution.lean`. The definitions they mention are copied word for word from the project files
-(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean`, `GapLaws.lean`, `RowFamilies.lean` and
-`UniformGap.lean`), so that this file depends on
+(`Pinned.lean`, `Witnesses.lean`, `Bridge.lean`, `I3Families.lean`, `GapLaws.lean`, `RowFamilies.lean`,
+`UniformGap.lean` and `RoughRows.lean`), so that this file depends on
 Mathlib only. Below, $g(n, j)$ is $\gcd\bigl(\binom{n}{3}, \binom{n}{j}\bigr)$.
 
 | Declaration | Meaning |
@@ -579,6 +580,118 @@ theorem covered_r6 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR6 n
 /-- The statement of `covered_i4_r6_thm` (`UniformGap.lean`), copied word for word. -/
 theorem covered_i4_r6 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R6 n j) :
     ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) := by
+  sorry
+
+
+/-! ## Version 0.7.0: a Lucas witness at the index itself, large-divisor successor rows, large odd-divisor rows, and
+half prime-power rows at index 5
+
+The statements below are copied word for word from `RoughRows.lean` (backing theorems `*_thm`).  Write $x = p^e$ and
+$g(n, i, j)$ for `gcd (n.choose i) (n.choose j)`. `lucas_witness_self` is a pair-level criterion for a prime index: if
+$n \bmod i^2 < i$ and $n \bmod i < j \bmod i$, then the prime $i$ itself divides $g(n, i, j)$.
+`large_divisor_successor_row` is a full-row family for every index $i \ge 2$: if $n = C u$, the primes of $u$ and of a
+divisor $v$ of $n - 1$ all exceed $i$, and $C^2 + 4 \le 4v$, then a prime $\ge i$ divides $g(n, i, j)$ for every
+$2 \le i < j \le n/2$. `large_odd_divisor_row` and `large_odd_divisor_row_of_bound` are full rows at index 3: on
+$n = C u$ with $4 \mid C$, $u$ odd, $3 \nmid u$ or $3 \mid C$, and the inequality $3 (C-2)(C^2-4) < (n-1)(n/2-1)$
+(resp. the bound $8C + 24 \le u^2$), a prime $\ge 3$ divides $g(n, 3, j)$ for every $4 \le j \le n/2$.
+`i5_half_prime_power_row` is a full row at index 5 ($n = 2 p^e + t$, $p \ge 7$ prime, $e \ge 1$, $t < 2$: a prime
+$\ge 5$ divides $g(n, 5, j)$ for every $6 \le j \le n/2$) and `i5_half_power_midpoint` settles the pair
+$j = p^e$ on $n = 2 p^e + t$ with $t < 4$. The last three statements collect these rows with the earlier pair-level
+criteria: `covered_r7` with `CoveredR6` at index 3, `covered_i4_r7` with `CoveredI4R6` at index 4, and
+`covered_i5_r7` with `CoveredU` at index 5. The case $i = 3$ of the conjecture is **not** closed, and the full
+conjecture `Original` remains open.
+
+| Declaration | Meaning |
+|---|---|
+| `Farm699.lucas_witness_self` | `i` prime, `n % i ^ 2 < i`, `n % i < j % i`: a prime `≥ i` divides `gcd (n.choose i) (n.choose j)` |
+| `Farm699.large_divisor_successor_row` | `n = C * u`, primes of `u` and of `v ∣ n - 1` above `i`, `C ^ 2 + 4 ≤ 4 * v`, `2 ≤ i < j ≤ n / 2`: a prime `≥ i` divides `gcd (n.choose i) (n.choose j)` |
+| `Farm699.large_odd_divisor_row` | `n = C * u`, `4 ∣ C`, `u` odd, `3 ∤ u` or `3 ∣ C`, `3 * (C - 2) * (C ^ 2 - 4) < (n - 1) * (n / 2 - 1)`: a prime `≥ 3` divides the gcd at index 3 for every `4 ≤ j ≤ n / 2` |
+| `Farm699.large_odd_divisor_row_of_bound` | the same with the bound `8 * C + 24 ≤ u ^ 2` |
+| `Farm699.i5_half_prime_power_row` | `n = 2 * p ^ e + t` with `p` a prime `≥ 7`, `e ≥ 1`, `t < 2`: a prime `≥ 5` divides the gcd at index 5 for every `6 ≤ j ≤ n / 2` |
+| `Farm699.i5_half_power_midpoint` | `n = 2 * p ^ e + t` with `p` a prime `≥ 7`, `e ≥ 1`, `t < 4`: a prime `≥ 5` divides `gcd (n.choose 5) (n.choose (p ^ e))` |
+| `Farm699.covered_r7` | for `3 < j ≤ n / 2` with `CoveredR7 n j`: a prime `≥ 3` divides `gcd (n.choose 3) (n.choose j)` |
+| `Farm699.covered_i4_r7` | for `5 ≤ j ≤ n / 2` with `CoveredI4R7 n j`: a prime `≥ 4` divides `gcd (n.choose 4) (n.choose j)` |
+| `Farm699.covered_i5_r7` | for `6 ≤ j ≤ n / 2` with `CoveredI5R7 n j`: a prime `≥ 5` divides `gcd (n.choose 5) (n.choose j)` |
+-/
+
+section RoughRows
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def LargeDivisorSuccessorRow (i n : ℕ) : Prop :=
+  ∃ u v C, n = C * u ∧ (∀ q, q.Prime → q ∣ u → i < q) ∧ v ∣ n - 1 ∧ (∀ q, q.Prime → q ∣ v → i < q) ∧
+    C ^ 2 + 4 ≤ 4 * v
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def LargeOddDivisorRow (n : ℕ) : Prop :=
+  ∃ C u, n = C * u ∧ 4 ∣ C ∧ Odd u ∧ (¬ 3 ∣ u ∨ 3 ∣ C) ∧ 8 * C + 24 ≤ u ^ 2
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def HalfPrimePowerRowI5 (n : ℕ) : Prop :=
+  ∃ p e t, 7 ≤ p ∧ p.Prime ∧ 0 < e ∧ t < 2 ∧ n = 2 * p ^ e + t
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def CoveredR7 (n j : ℕ) : Prop := CoveredR6 n j ∨ LargeOddDivisorRow n ∨ LargeDivisorSuccessorRow 3 n
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def CoveredI4R7 (n j : ℕ) : Prop := CoveredI4R6 n j ∨ LargeDivisorSuccessorRow 4 n
+
+/-- Copied word for word from `RoughRows.lean`. -/
+def CoveredI5R7 (n j : ℕ) : Prop := CoveredU n 5 j ∨ LargeDivisorSuccessorRow 5 n ∨ HalfPrimePowerRowI5 n
+
+end RoughRows
+
+/-! ## The version 0.7.0 statements, copied word for word from `RoughRows.lean` -/
+
+/-- The statement of `lucas_witness_self_thm` (`RoughRows.lean`), copied word for word. -/
+theorem lucas_witness_self (n i j : ℕ) (hi : i.Prime) (hn : n % i ^ 2 < i) (hj : n % i < j % i) :
+    ∃ q : ℕ, q.Prime ∧ i ≤ q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `large_divisor_successor_row_thm` (`RoughRows.lean`), copied word for word. -/
+theorem large_divisor_successor_row (n i j u v C : ℕ) (hi : 2 ≤ i) (hij : i < j) (h2 : j ≤ n / 2)
+    (hn : n = C * u) (hpr : ∀ q, q.Prime → q ∣ u → i < q)
+    (hv : v ∣ n - 1) (hprv : ∀ q, q.Prime → q ∣ v → i < q) (hs : C ^ 2 + 4 ≤ 4 * v) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  sorry
+
+/-- The statement of `large_odd_divisor_row_thm` (`RoughRows.lean`), copied word for word. -/
+theorem large_odd_divisor_row (n j C u : ℕ) (hn : n = C * u) (hC : 4 ∣ C) (hodd : Odd u)
+    (h3 : ¬ 3 ∣ u ∨ 3 ∣ C)
+    (hs : 3 * (C - 2) * (C ^ 2 - 4) < (n - 1) * (n / 2 - 1))
+    (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `large_odd_divisor_row_of_bound_thm` (`RoughRows.lean`), copied word for word. -/
+theorem large_odd_divisor_row_of_bound (n j C u : ℕ) (hn : n = C * u) (hC : 4 ∣ C) (hodd : Odd u)
+    (h3 : ¬ 3 ∣ u ∨ 3 ∣ C) (hb : 8 * C + 24 ≤ u ^ 2) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  sorry
+
+/-- The statement of `i5_half_prime_power_row_thm` (`RoughRows.lean`), copied word for word. -/
+theorem i5_half_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (he : 0 < e)
+    (ht : t < 2) (hn : n = 2 * p ^ e + t) (hj : 6 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose j) := by
+  sorry
+
+/-- The statement of `i5_half_power_midpoint_thm` (`RoughRows.lean`), copied word for word. -/
+theorem i5_half_power_midpoint (n p e t : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (he : 0 < e) (ht : t < 4)
+    (hn : n = 2 * p ^ e + t) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose (p ^ e)) := by
+  sorry
+
+/-- The statement of `covered_r7_thm` (`RoughRows.lean`), copied word for word. -/
+theorem covered_r7 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR7 n j) : Common n 3 j := by
+  sorry
+
+/-- The statement of `covered_i4_r7_thm` (`RoughRows.lean`), copied word for word. -/
+theorem covered_i4_r7 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R7 n j) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) := by
+  sorry
+
+/-- The statement of `covered_i5_r7_thm` (`RoughRows.lean`), copied word for word. -/
+theorem covered_i5_r7 (n j : ℕ) (hj : 6 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI5R7 n j) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose j) := by
   sorry
 
 end Farm699

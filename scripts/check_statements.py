@@ -4,9 +4,9 @@
 Text comparison (whitespace-normalised), run by verify.sh. Nothing here is a Lean check: the kernel
 checks are `lake build`, `leanchecker` and the out-of-band axiom audit of scripts/lean_gate.py, and the
 statement match between Challenge.lean and Solution.lean that a registry makes is `lake comparator`.
-Fifteen negative controls at the end show that the comparison fails on a changed statement, a missing
+Twenty-three negative controls at the end show that the comparison fails on a changed statement, a missing
 statement, a changed definition and a Solution that differs from the Challenge (including the version 0.4.0,
-0.5.0 and 0.6.0 statements).
+0.5.0, 0.6.0 and 0.7.0 statements).
 """
 import re
 import sys
@@ -38,7 +38,12 @@ BACKING = {"family": "Family699.lean", "familyThree": "Family699.lean", "familyA
                  "i4_gap_law_three": "UniformGap.lean", "covered_i4": "UniformGap.lean",
                  "i4_half_prime_power_row": "UniformGap.lean", "even_multiple_prime_power_row": "UniformGap.lean",
                  "i4_three_prime_power_row": "UniformGap.lean", "covered_r6": "UniformGap.lean",
-                 "covered_i4_r6": "UniformGap.lean"}
+                 "covered_i4_r6": "UniformGap.lean",
+                 "lucas_witness_self": "RoughRows.lean", "large_divisor_successor_row": "RoughRows.lean",
+                 "large_odd_divisor_row": "RoughRows.lean", "large_odd_divisor_row_of_bound": "RoughRows.lean",
+                 "i5_half_prime_power_row": "RoughRows.lean", "i5_half_power_midpoint": "RoughRows.lean",
+                 "covered_r7": "RoughRows.lean", "covered_i4_r7": "RoughRows.lean",
+                 "covered_i5_r7": "RoughRows.lean"}
 # definition -> source file
 DEFINITIONS = {"Original": "Pinned.lean", "Large": "Pinned.lean", "Goal": "Witnesses.lean", "Region": "Witnesses.lean",
                "Covered": "Bridge.lean", "Common": "Bridge.lean", "Remainder": "Bridge.lean",
@@ -48,7 +53,10 @@ DEFINITIONS = {"Original": "Pinned.lean", "Large": "Pinned.lean", "Goal": "Witne
                  "CoveredU": "UniformGap.lean", "CoveredI4": "UniformGap.lean",
                  "EvenMultiplePrimePowerRow": "UniformGap.lean", "CoveredR6": "UniformGap.lean",
                  "HalfPrimePowerRowI4": "UniformGap.lean", "ThreePrimePowerRowI4": "UniformGap.lean",
-                 "CoveredI4R6": "UniformGap.lean"}
+                 "CoveredI4R6": "UniformGap.lean",
+                 "LargeDivisorSuccessorRow": "RoughRows.lean", "LargeOddDivisorRow": "RoughRows.lean",
+                 "HalfPrimePowerRowI5": "RoughRows.lean", "CoveredR7": "RoughRows.lean",
+                 "CoveredI4R7": "RoughRows.lean", "CoveredI5R7": "RoughRows.lean"}
 
 
 def norm(s):
@@ -93,7 +101,7 @@ def prefix_before(text, decl_pattern):
 def check(challenge_text, solution_text, root=ROOT):
     challenge = strip_docs(challenge_text)
 
-    # 1. the two pinned upstream propositions and the twenty project definitions the statements reach:
+    # 1. the two pinned upstream propositions and the twenty-six project definitions the statements reach:
     #    Challenge.lean == source file
     for name, source in DEFINITIONS.items():
         src = strip_docs((root / source).read_text(encoding="utf-8"))
@@ -160,6 +168,25 @@ def main():
          lambda t: t.replace("(ht : t < 4) (hn : n = 3 * p ^ e + t) (hj : 5 ≤ j)", "(ht : t < 4) (hn : n = 2 * p ^ e + t) (hj : 5 ≤ j)", 1)),
         ("a changed version 0.6.0 definition (CoveredR6: CoveredR5 -> CoveredR4)", "challenge",
          lambda t: t.replace("def CoveredR6 (n j : ℕ) : Prop := CoveredR5 n j ∨", "def CoveredR6 (n j : ℕ) : Prop := CoveredR4 n j ∨", 1)),
+        ("a changed version 0.7.0 statement (lucas_witness_self: i ^ 2 -> i in the modulus)", "challenge",
+         lambda t: t.replace("(hn : n % i ^ 2 < i) (hj : n % i < j % i)", "(hn : n % i < i) (hj : n % i < j % i)", 1)),
+        ("Solution differing from Challenge (C ^ 2 + 4 ≤ 4 * v -> C ^ 2 + 4 < 4 * v in large_divisor_successor_row)", "solution",
+         lambda t: t.replace("(hprv : ∀ q, q.Prime → q ∣ v → i < q) (hs : C ^ 2 + 4 ≤ 4 * v)",
+                             "(hprv : ∀ q, q.Prime → q ∣ v → i < q) (hs : C ^ 2 + 4 < 4 * v)", 1)),
+        ("a changed version 0.7.0 statement (large_odd_divisor_row: 3 ∣ C -> 2 ∣ C)", "challenge",
+         lambda t: t.replace("(h3 : ¬ 3 ∣ u ∨ 3 ∣ C)\n    (hs : 3 * (C - 2) * (C ^ 2 - 4) < (n - 1) * (n / 2 - 1))",
+                             "(h3 : ¬ 3 ∣ u ∨ 2 ∣ C)\n    (hs : 3 * (C - 2) * (C ^ 2 - 4) < (n - 1) * (n / 2 - 1))", 1)),
+        ("a changed version 0.7.0 statement (large_odd_divisor_row_of_bound: 8 * C + 24 -> 4 * C + 24)", "challenge",
+         lambda t: t.replace("(hb : 8 * C + 24 ≤ u ^ 2) (hj : 4 ≤ j)", "(hb : 4 * C + 24 ≤ u ^ 2) (hj : 4 ≤ j)", 1)),
+        ("a changed version 0.7.0 statement (i5_half_prime_power_row: t < 2 -> t < 3)", "challenge",
+         lambda t: t.replace("(ht : t < 2) (hn : n = 2 * p ^ e + t) (hj : 6 ≤ j)",
+                             "(ht : t < 3) (hn : n = 2 * p ^ e + t) (hj : 6 ≤ j)", 1)),
+        ("a changed version 0.7.0 statement (i5_half_power_midpoint: t < 4 -> t < 5)", "challenge",
+         lambda t: t.replace("(ht : t < 4)\n    (hn : n = 2 * p ^ e + t) :", "(ht : t < 5)\n    (hn : n = 2 * p ^ e + t) :", 1)),
+        ("a changed version 0.7.0 definition (CoveredR7: CoveredR6 -> CoveredR4)", "challenge",
+         lambda t: t.replace("def CoveredR7 (n j : ℕ) : Prop := CoveredR6 n j ∨", "def CoveredR7 (n j : ℕ) : Prop := CoveredR4 n j ∨", 1)),
+        ("a changed version 0.7.0 definition (HalfPrimePowerRowI5: t < 2 -> t < 4)", "challenge",
+         lambda t: t.replace("p.Prime ∧ 0 < e ∧ t < 2 ∧ n = 2 * p ^ e + t", "p.Prime ∧ 0 < e ∧ t < 4 ∧ n = 2 * p ^ e + t", 1)),
     ]
     for label, which, mutate in controls:
         c2 = mutate(challenge_text) if which == "challenge" else challenge_text

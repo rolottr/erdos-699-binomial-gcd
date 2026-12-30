@@ -6,11 +6,12 @@ public import Uniform
 public import GapLaws
 public import RowFamilies
 public import UniformGap
+public import RoughRows
 
 /-!
 # Solution: Erdős Problem #699 — covered families at index $i = 3$, uniform families for every index, and exact upstream reductions
 
-Proves the forty-nine theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
+Proves the fifty-eight theorems stated in `Challenge.lean`. Each proof applies a backing theorem of
 the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm` (`Family699.lean`),
 `center_thm`, `offFour_thm` and `centerAll_thm` (`Center699.lean`), `split_thm` (`Witnesses.lean`),
 `goal_bridge_thm`, `covered_case_thm`, `exact_reduction_thm` and `variant_reduction_thm`
@@ -25,15 +26,19 @@ the project to its arguments: `family_thm`, `familyThree_thm` and `familyAll_thm
 `uniform_shift_gap_law_thm`, `covered_uniform_thm`, `i4_gap_law_zero_thm`, `i4_gap_law_one_thm`,
 `i4_gap_law_two_thm`, `i4_gap_law_three_thm`, `covered_i4_thm`, `i4_half_prime_power_row_thm`,
 `even_multiple_prime_power_row_thm`, `i4_three_prime_power_row_thm`, `covered_r6_thm` and
-`covered_i4_r6_thm` (`UniformGap.lean`), over the
+`covered_i4_r6_thm` (`UniformGap.lean`), and `lucas_witness_self_thm`, `large_divisor_successor_row_thm`,
+`large_odd_divisor_row_thm`, `large_odd_divisor_row_of_bound_thm`, `i5_half_prime_power_row_thm`,
+`i5_half_power_midpoint_thm`, `covered_r7_thm`, `covered_i4_r7_thm` and `covered_i5_r7_thm`
+(`RoughRows.lean`), over the
 definitions `Original` and `Large` (`Pinned.lean`), `Goal` and `Region` (`Witnesses.lean`),
 `Covered`, `Common`, `Remainder` and `HighRemainder` (`Bridge.lean`), `CoveredMore`
 (`I3Families.lean`) and `HalfPrimePowerRow`, `ThreePrimePowerRow` and `CoveredR4` (`GapLaws.lean`), `CoveredR5`
 (`RowFamilies.lean`), and `CoveredU`, `CoveredI4`, `EvenMultiplePrimePowerRow`, `CoveredR6`,
-`HalfPrimePowerRowI4`, `ThreePrimePowerRowI4` and `CoveredI4R6` (`UniformGap.lean`). The
+`HalfPrimePowerRowI4`, `ThreePrimePowerRowI4` and `CoveredI4R6` (`UniformGap.lean`), and `LargeDivisorSuccessorRow`,
+`LargeOddDivisorRow`, `HalfPrimePowerRowI5`, `CoveredR7`, `CoveredI4R7` and `CoveredI5R7` (`RoughRows.lean`). The
 statements are the same as in `Challenge.lean`, and the definitions they mention are those of the
 files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in this
-file or in anything it imports, and the forty-nine theorems depend only on `propext`,
+file or in anything it imports, and the fifty-eight theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -358,6 +363,69 @@ theorem covered_r6 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR6 n
 theorem covered_i4_r6 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R6 n j) :
     ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
   covered_i4_r6_thm n j hj h2 hc
+
+
+/-! ## The version 0.7.0 theorems, from `RoughRows.lean` -/
+
+/-- Proved from `lucas_witness_self_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem lucas_witness_self (n i j : ℕ) (hi : i.Prime) (hn : n % i ^ 2 < i) (hj : n % i < j % i) :
+    ∃ q : ℕ, q.Prime ∧ i ≤ q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  lucas_witness_self_thm n i j hi hn hj
+
+
+/-- Proved from `large_divisor_successor_row_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem large_divisor_successor_row (n i j u v C : ℕ) (hi : 2 ≤ i) (hij : i < j) (h2 : j ≤ n / 2)
+    (hn : n = C * u) (hpr : ∀ q, q.Prime → q ∣ u → i < q)
+    (hv : v ∣ n - 1) (hprv : ∀ q, q.Prime → q ∣ v → i < q) (hs : C ^ 2 + 4 ≤ 4 * v) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  large_divisor_successor_row_thm n i j u v C hi hij h2 hn hpr hv hprv hs
+
+
+/-- Proved from `large_odd_divisor_row_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem large_odd_divisor_row (n j C u : ℕ) (hn : n = C * u) (hC : 4 ∣ C) (hodd : Odd u)
+    (h3 : ¬ 3 ∣ u ∨ 3 ∣ C)
+    (hs : 3 * (C - 2) * (C ^ 2 - 4) < (n - 1) * (n / 2 - 1))
+    (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  large_odd_divisor_row_thm n j C u hn hC hodd h3 hs hj h2
+
+
+/-- Proved from `large_odd_divisor_row_of_bound_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem large_odd_divisor_row_of_bound (n j C u : ℕ) (hn : n = C * u) (hC : 4 ∣ C) (hodd : Odd u)
+    (h3 : ¬ 3 ∣ u ∨ 3 ∣ C) (hb : 8 * C + 24 ≤ u ^ 2) (hj : 4 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  large_odd_divisor_row_of_bound_thm n j C u hn hC hodd h3 hb hj h2
+
+
+/-- Proved from `i5_half_prime_power_row_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem i5_half_prime_power_row (n j p e t : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (he : 0 < e)
+    (ht : t < 2) (hn : n = 2 * p ^ e + t) (hj : 6 ≤ j) (h2 : j ≤ n / 2) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose j) :=
+  i5_half_prime_power_row_thm n j p e t hp hp7 he ht hn hj h2
+
+
+/-- Proved from `i5_half_power_midpoint_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem i5_half_power_midpoint (n p e t : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (he : 0 < e) (ht : t < 4)
+    (hn : n = 2 * p ^ e + t) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose (p ^ e)) :=
+  i5_half_power_midpoint_thm n p e t hp hp7 he ht hn
+
+
+/-- Proved from `covered_r7_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_r7 (n j : ℕ) (hj : 3 < j) (hn : j ≤ n / 2) (hc : CoveredR7 n j) : Common n 3 j :=
+  covered_r7_thm n j hj hn hc
+
+
+/-- Proved from `covered_i4_r7_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_i4_r7 (n j : ℕ) (hj : 5 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI4R7 n j) :
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  covered_i4_r7_thm n j hj h2 hc
+
+
+/-- Proved from `covered_i5_r7_thm` (`RoughRows.lean`); the statement is that of `Challenge.lean`. -/
+theorem covered_i5_r7 (n j : ℕ) (hj : 6 ≤ j) (h2 : j ≤ n / 2) (hc : CoveredI5R7 n j) :
+    ∃ q : ℕ, q.Prime ∧ 5 ≤ q ∧ q ∣ Nat.gcd (n.choose 5) (n.choose j) :=
+  covered_i5_r7_thm n j hj h2 hc
 
 
 end Farm699
